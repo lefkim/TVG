@@ -691,3 +691,8 @@ a.r{color:inherit}
 }
 #lb .cap .sub{display:block;font-weight:400;opacity:.8;margin-top:2px}
 .hero.poster .ph.hasim{height:auto}
+/* 전시별 작가 소개 (인스타 소개글) */
+.nt-list{display:grid;grid-template-columns:1fr;gap:30px 48px}
+@media(min-width:900px){.nt-list{grid-template-columns:1fr 1fr}}
+.nt-it h4{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--navy);margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid var(--hair)}
+.nt-it p{font-size:13.5px;line-height:1.9;color:var(--ink)}

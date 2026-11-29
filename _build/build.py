@@ -425,6 +425,12 @@ def page_exhibition(e, prev, nxt, lang='ko'):
         credit = nm(e.get('photo_credit') or '', lang)
         note = (f'<p class="note">사진 ⓒ {credit}</p>' if lang == 'ko' else f'<p class="note">Photos ⓒ {credit}</p>') if credit else ''
         body += f'<section class="block tight wide"><span class="eyebrow">Installation Views</span><div class="installs">{ivs}</div>{note}</section>'
+    if e.get('notes'):
+        hd = '작가와 작품' if lang == 'ko' else 'The Artists'
+        items = ''.join(f'<div class="nt-it"><h4>{nm(n["artist"], lang)}</h4><p>{n["html_en"] if lang == "en" and n.get("html_en") else n["html"]}</p></div>'
+                        for n in e['notes'])
+        tr = '<p class="note" style="margin-top:18px">Translated from the Korean.</p>' if lang == 'en' else ''
+        body += f'<section class="block mid notes"><span class="eyebrow">{hd}</span><div class="nt-list">{items}</div>{tr}</section>'
     for s in e.get('artist_sections') or []:
         a = BYSLUG[s]
         hi = a.get('highlights_en') if lang == 'en' and a.get('highlights_en') else a.get('highlights', [])
