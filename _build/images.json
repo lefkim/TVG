@@ -1323,6 +1323,15 @@
   ],
   "w": 2400
  },
+ "/images/exhibitions/2024-12-hwang-chorong/poster.jpg": {
+  "h": 1696,
+  "v": [
+   400,
+   800,
+   1201
+  ],
+  "w": 1201
+ },
  "/images/exhibitions/2024-12-hwang-chorong/view-01.jpg": {
   "h": 1600,
   "v": [
@@ -1361,6 +1370,16 @@
    1400
   ],
   "w": 1512
+ },
+ "/images/exhibitions/2024-12-hwang-chorong/view-05.jpg": {
+  "h": 1512,
+  "v": [
+   400,
+   800,
+   1400,
+   2016
+  ],
+  "w": 2016
  },
  "/images/exhibitions/2024-12-hwang-chorong/work-01.jpg": {
   "h": 2400,

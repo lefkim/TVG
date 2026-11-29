@@ -82,7 +82,13 @@
  "installs": [
   "/images/exhibitions/2024-12-hwang-chorong/view-01.jpg",
   "/images/exhibitions/2024-12-hwang-chorong/view-02.jpg",
+  "/images/exhibitions/2024-12-hwang-chorong/view-05.jpg",
   "/images/exhibitions/2024-12-hwang-chorong/view-03.jpg",
   "/images/exhibitions/2024-12-hwang-chorong/view-04.jpg"
- ]
+ ],
+ "hero": {
+  "src": "/images/exhibitions/2024-12-hwang-chorong/poster.jpg",
+  "mode": "poster",
+  "ratio": "1201/1696"
+ }
 }
