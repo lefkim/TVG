@@ -416,7 +416,7 @@ def page_exhibition(e, prev, nxt, lang='ko'):
         body += f'<section class="block mid"><p class="lead">{lead}</p></section>'
     works = [w for w in (e.get('works') or []) if not w.get('hide')]
     NOTE = {n['artist']: (n.get('html_en') if lang == 'en' and n.get('html_en') else n['html']) for n in (e.get('notes') or [])}
-    for w in works: w['_note'] = NOTE.get(w.get('artist'), '')
+    for w in works: w['_note'] = (w.get('note_en') if lang == 'en' and w.get('note_en') else w.get('note')) or NOTE.get(w.get('artist'), '')
     if works:
         vw = ' data-viewer' if len(works) >= 3 else ''
         body += (f'<section class="block wide" style="padding-top:0"><span class="eyebrow">Works</span><div class="works"{vw}>'

@@ -22,13 +22,62 @@
    "image": "/images/exhibitions/2024-12-hwang-chorong/work-01.jpg",
    "artist": "황초롱",
    "medium": "캔버스에 유채",
-   "medium_en": "Oil on canvas"
+   "medium_en": "Oil on canvas",
+   "title": "책 읽는 소녀",
+   "title_en": "Girl Reading",
+   "size": "162×130.3cm",
+   "size_en": "162 × 130.3 cm",
+   "year": "2024"
+  },
+  {
+   "image": "/images/exhibitions/2024-12-hwang-chorong/work-10.jpg",
+   "artist": "황초롱",
+   "medium": "캔버스에 유채",
+   "medium_en": "Oil on canvas",
+   "title": "바람의 선율",
+   "title_en": "Melody of the Wind",
+   "size": "91×116.8cm",
+   "size_en": "91 × 116.8 cm",
+   "year": "2024",
+   "note": "〈바람의 선율〉은 실제로 그 앞에 섰을 때, 구도와 색채, 인물 표현의 대담함과 독특함을 느끼게 하는 작품입니다. 큰 화면에서 정중앙의 자리에 위치한 소녀는 눈을 감은 채 악기를 연주하고 있습니다. 소녀는 방 안에 있지만, 분명하게 나뉘어진 이분 구도 속에서 사실상 실내와 바깥의 경계에 있다고 할 수 있습니다. 빛과 바람, 그리고 화면 속에 존재하는 음악은 함께 어우러져 소녀의 정신을 어딘가 먼 자유의 공간으로 데려가는 듯합니다.",
+   "note_en": "Standing in front of <i>Melody of the Wind</i>, one feels the boldness and singularity of its composition, color and figure. At the very center of the large canvas, a girl plays an instrument with her eyes closed. She is in a room, yet within the clearly divided two-part composition she stands, in effect, at the border between inside and outside. Light, wind and the music present in the picture come together, as if carrying her spirit off to some distant space of freedom."
+  },
+  {
+   "image": "/images/exhibitions/2024-12-hwang-chorong/work-07.jpg",
+   "artist": "황초롱",
+   "medium": "캔버스에 유채",
+   "medium_en": "Oil on canvas",
+   "title": "푸른 색면과 오렌지",
+   "title_en": "Blue Plane and Orange",
+   "size": "90.9×72.7cm",
+   "size_en": "90.9 × 72.7 cm",
+   "year": "2024",
+   "note": "황초롱 작가의 작품에서 가장 먼저 눈길을 끄는 것은 화면에서 큰 비중을 차지하는 인물의 존재, 그리고 그 주변을 구성하는 강렬하고 불규칙적인 색면의 조합입니다. 〈푸른 색면과 오렌지〉도 이러한 특징을 잘 보여줍니다. 이 작품은 사색적이면서도 생동감 넘치는 공간을 짜임새 있게 담아내고 있습니다. 특히 우측으로 비켜 배치된 인물의 시선은 묘한 흡입력으로 관람자와의 교감을 이끌어냅니다. 인물은 손에 오렌지 한 알을 쥐고 있으며, 이는 의자 아래의 오렌지로 연결됩니다. 작품 속 사물들은 흩어져 있는 듯하면서도 긴밀히 연결되어 전체적으로 훌륭한 화면 조형을 이룹니다.",
+   "note_en": "What first catches the eye in Hwang Cho Rong’s work is the presence of a figure taking up much of the picture, and the intense, irregular planes of color around it. <i>Blue Plane and Orange</i> shows this well, holding a space at once contemplative and full of life in a tight composition. The gaze of the figure, set off to the right, draws the viewer in with a strange pull. The figure holds an orange, which links to the oranges beneath the chair. The objects in the work seem scattered yet are closely connected, together forming a fine pictorial composition."
   },
   {
    "image": "/images/exhibitions/2024-12-hwang-chorong/work-02.jpg",
    "artist": "황초롱",
    "medium": "캔버스에 유채",
-   "medium_en": "Oil on canvas"
+   "medium_en": "Oil on canvas",
+   "title": "내면의 초상",
+   "title_en": "Inner Portrait",
+   "size": "60.6×72.7cm",
+   "size_en": "60.6 × 72.7 cm",
+   "year": "2023",
+   "note": "화면 전반의 부드럽고 온화한 색채가 차가운 계절 속에서 온기를 전하는 듯합니다. 이 작품은 어딘가를 바라보고 있는 인물의 모습과 평온한 분위기를 섬세하게 담아내고 있습니다. 황초롱 작가의 작품에서 색면의 배열은 인물의 감정 및 상황과 연결됩니다. 차분한 가운데에서도 화면의 중앙부에 채색된 진홍색과 붉은 사과는 내면의 숨은 열정을 암시하고 있습니다.",
+   "note_en": "The soft, gentle color across the canvas seems to carry warmth into the cold season. The work delicately captures a figure gazing somewhere and a calm atmosphere. In Hwang Cho Rong’s paintings, the arrangement of color planes is tied to the figure’s feelings and situation. Amid the calm, the crimson at the center of the picture and the red apples hint at a hidden inner passion."
+  },
+  {
+   "image": "/images/exhibitions/2024-12-hwang-chorong/work-11.jpg",
+   "artist": "황초롱",
+   "title": "소녀와 이젤",
+   "title_en": "Girl and Easel",
+   "year": "2024",
+   "medium": "캔버스에 유채",
+   "medium_en": "Oil on canvas",
+   "size": "53×45.5cm",
+   "size_en": "53 × 45.5 cm"
   },
   {
    "image": "/images/exhibitions/2024-12-hwang-chorong/work-03.jpg",
@@ -55,12 +104,6 @@
    "medium_en": "Oil on canvas"
   },
   {
-   "image": "/images/exhibitions/2024-12-hwang-chorong/work-07.jpg",
-   "artist": "황초롱",
-   "medium": "캔버스에 유채",
-   "medium_en": "Oil on canvas"
-  },
-  {
    "image": "/images/exhibitions/2024-12-hwang-chorong/work-08.jpg",
    "artist": "황초롱",
    "medium": "캔버스에 유채",
@@ -68,12 +111,6 @@
   },
   {
    "image": "/images/exhibitions/2024-12-hwang-chorong/work-09.jpg",
-   "artist": "황초롱",
-   "medium": "캔버스에 유채",
-   "medium_en": "Oil on canvas"
-  },
-  {
-   "image": "/images/exhibitions/2024-12-hwang-chorong/work-10.jpg",
    "artist": "황초롱",
    "medium": "캔버스에 유채",
    "medium_en": "Oil on canvas"
