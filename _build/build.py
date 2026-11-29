@@ -230,6 +230,13 @@ def cv_block(title, rows):
     lis = ''.join(f'<li><span>{y}</span>{t}</li>' for y, t in rows)
     return f'<div class="cv-block"><h4>{title}</h4><ul>{lis}</ul></div>'
 
+def brand_section(B):
+    if not B: return ''
+    dls = ''.join(f'<a href="{u}" class="more dl" download>{n}</a>' for n, u in B['files'])
+    return (f'\n<section class="block tight wide"><span class="eyebrow">{B["title"]}</span>'
+            f'<div class="two brandsec"><div class="brand-mark"><img src="/assets/brand/tvg-mark.svg" alt="{B["alt"]}" width="575" height="403"></div>'
+            f'<div><p class="lead">{B["story"]}</p><p class="tnote">{B["usage"]}</p><div class="btn2">{dls}</div></div></div></section>')
+
 # ─────────────────────────── 페이지
 def page_home():
     st = SITE['home'].get('state', 'auto')
@@ -425,7 +432,7 @@ def page_about():
     body = f'''<section class="block wide">
   <h1 class="pg">화랑 소개 &nbsp;ABOUT</h1>
   <div class="about-text">{ps}{sign}</div>
-</section>'''
+</section>''' + brand_section(ABOUT.get('brand'))
     alts = [('ko', '/about/'), ('en', '/en/about/')]
     page('/about/', '화랑 소개 — 테오화랑', ABOUT['paras'][0][:120], body, 'about', alternates=alts)
 
@@ -439,7 +446,7 @@ def page_about_en():
     body = f'''<section class="block wide">
   <h1 class="pg">ABOUT</h1>
   <div class="about-text">{ps}{sign}{more}</div>
-</section>'''
+</section>''' + brand_section(E.get('brand'))
     style = '''<style>
 html[lang=en] .about-text p{font-family:'Libre Baskerville',Georgia,serif;font-size:14px;line-height:1.95}
 html[lang=en] .about-text p.first{font-size:15.5px}

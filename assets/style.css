@@ -645,3 +645,9 @@ footer.site{border-top:1.5px solid var(--navy);padding:34px var(--pad) 30px;marg
 a.r{color:inherit}
 .together a.r span:nth-child(2){border-bottom:1px solid transparent;justify-self:start;transition:border-color .2s}
 .together a.r:hover span:nth-child(2){border-bottom-color:var(--gold)}
+
+/* 로고 내려받기 (화랑 소개) */
+.brandsec{align-items:center}
+.brand-mark{background:#F4F4F7;display:flex;align-items:center;justify-content:center;padding:48px 24px}
+.brand-mark img{display:block;width:100%;max-width:260px;height:auto}
+.brandsec .lead{margin-top:0}

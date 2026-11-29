@@ -25,5 +25,29 @@
    ]
   }
  ],
- "note": "Other pages on this site are currently available in Korean."
+ "note": "Other pages on this site are currently available in Korean.",
+ "brand": {
+  "title": "LOGO",
+  "story": "The TVG Gallery mark is the back of a canvas. The navy frame is the stretcher that holds a painting; the gold T is the cross brace behind it, and Theo&#8217;s initial. Just as Theo supported his brother&#8217;s painting from behind, the gallery means to support artists&#8217; work.",
+  "usage": "Please keep clear space of at least a quarter of the mark&#8217;s height around it, and do not change its proportions or colors.<br>Navy #1B2166 · Gold #F0B01E",
+  "alt": "TVG Gallery logo",
+  "files": [
+   [
+    "SVG",
+    "/assets/brand/tvg-mark.svg"
+   ],
+   [
+    "PNG (transparent)",
+    "/assets/brand/tvg-mark.png"
+   ],
+   [
+    "PDF",
+    "/assets/brand/tvg-mark.pdf"
+   ],
+   [
+    "Logo kit (ZIP)",
+    "/assets/brand/tvg-brand-kit.zip"
+   ]
+  ]
+ }
 }

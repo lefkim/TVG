@@ -9,5 +9,29 @@
  "sign": {
   "date": "2023년 7월 28일",
   "who_html": "테오화랑 대표 &nbsp;김준희<a class=\"hj\" href=\"https://contemporarylef.vercel.app/lef\" target=\"_blank\" rel=\"noopener\" aria-label=\"김준희 소개\">(金埈熙)</a>"
+ },
+ "brand": {
+  "title": "로고 &nbsp;LOGO",
+  "story": "테오화랑의 로고는 캔버스의 뒷면입니다. 남색 틀은 그림을 받치는 나무틀이고, 금색 T는 그 뒤에서 화면을 버티는 십자 버팀목이자 테오(Theo)의 머리글자입니다. 화가의 그림을 뒤에서 받쳤던 화상 테오처럼, 작가의 작업을 뒤에서 돕겠다는 뜻을 담았습니다.",
+  "usage": "로고 둘레에는 로고 높이의 4분의 1 이상 여백을 두고, 비율과 색을 바꾸지 말아 주세요.<br>남색 #1B2166 · 금색 #F0B01E",
+  "alt": "테오화랑 로고",
+  "files": [
+   [
+    "SVG",
+    "/assets/brand/tvg-mark.svg"
+   ],
+   [
+    "PNG (투명 배경)",
+    "/assets/brand/tvg-mark.png"
+   ],
+   [
+    "PDF",
+    "/assets/brand/tvg-mark.pdf"
+   ],
+   [
+    "로고 묶음 (ZIP)",
+    "/assets/brand/tvg-brand-kit.zip"
+   ]
+  ]
  }
 }
