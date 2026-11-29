@@ -277,7 +277,8 @@ def work_item(w, lang='ko'):
     if w.get('medium'): cap += tx(w, 'medium', lang) + '<br>'
     if w.get('size'): cap += tx(w, 'size', lang) + '<br>'
     if w.get('collection'): cap += f'<span class="coll">{tx(w, "collection", lang)}</span><br>'
-    return f'<div class="work">{pic}<div class="cap">{cap}</div></div>'
+    note = f'<div class="wnote" hidden>{w["_note"]}</div>' if w.get('_note') else ''
+    return f'<div class="work">{pic}<div class="cap">{cap}</div>{note}</div>'
 
 def cv_block(title, rows):
     lis = ''.join(f'<li><span>{y}</span>{t}</li>' for y, t in rows)
@@ -414,6 +415,8 @@ def page_exhibition(e, prev, nxt, lang='ko'):
     if lead:
         body += f'<section class="block mid"><p class="lead">{lead}</p></section>'
     works = [w for w in (e.get('works') or []) if not w.get('hide')]
+    NOTE = {n['artist']: (n.get('html_en') if lang == 'en' and n.get('html_en') else n['html']) for n in (e.get('notes') or [])}
+    for w in works: w['_note'] = NOTE.get(w.get('artist'), '')
     if works:
         vw = ' data-viewer' if len(works) >= 3 else ''
         body += (f'<section class="block wide" style="padding-top:0"><span class="eyebrow">Works</span><div class="works"{vw}>'
@@ -425,12 +428,6 @@ def page_exhibition(e, prev, nxt, lang='ko'):
         credit = nm(e.get('photo_credit') or '', lang)
         note = (f'<p class="note">사진 ⓒ {credit}</p>' if lang == 'ko' else f'<p class="note">Photos ⓒ {credit}</p>') if credit else ''
         body += f'<section class="block tight wide"><span class="eyebrow">Installation Views</span><div class="installs">{ivs}</div>{note}</section>'
-    if e.get('notes'):
-        hd = '작가와 작품' if lang == 'ko' else 'The Artists'
-        items = ''.join(f'<div class="nt-it"><h4>{nm(n["artist"], lang)}</h4><p>{n["html_en"] if lang == "en" and n.get("html_en") else n["html"]}</p></div>'
-                        for n in e['notes'])
-        tr = '<p class="note" style="margin-top:18px">Translated from the Korean.</p>' if lang == 'en' else ''
-        body += f'<section class="block mid notes"><span class="eyebrow">{hd}</span><div class="nt-list">{items}</div>{tr}</section>'
     for s in e.get('artist_sections') or []:
         a = BYSLUG[s]
         hi = a.get('highlights_en') if lang == 'en' and a.get('highlights_en') else a.get('highlights', [])

@@ -23,12 +23,12 @@ if(ko){ko.onclick=()=>{if(!go('ko'))lang('ko')};en.onclick=()=>{if(!go('en'))lan
   document.querySelectorAll('.works[data-viewer]').forEach(works=>{
     const ko=document.documentElement.lang!=='en';
     const items=[...works.querySelectorAll('.work')].map(w=>{const wim=w.querySelector('.wim'),img=wim&&wim.querySelector('img');
-      return wim&&{wim,src:img.getAttribute('src'),srcset:img.getAttribute('srcset')||'',cap:w.querySelector('.cap').innerHTML.replace(/<br>$/,'')}}).filter(Boolean);
+      return wim&&{wim,src:img.getAttribute('src'),srcset:img.getAttribute('srcset')||'',cap:w.querySelector('.cap').innerHTML.replace(/<br>$/,''),note:(w.querySelector('.wnote')||{}).innerHTML||''}}).filter(Boolean);
     const N=items.length; if(N<2) return;
     const v=document.createElement('div'); v.className='wv';
     v.innerHTML='<div class="wv-stage"><div class="wv-fig"><img alt=""></div><div class="wv-cap" aria-live="polite"></div>'
-      +'<button class="wv-arw p" aria-label="'+(ko?'이전 작품':'Previous')+'">&#8592;</button><button class="wv-arw n" aria-label="'+(ko?'다음 작품':'Next')+'">&#8594;</button></div><div class="wv-strip"></div>';
-    const fig=v.querySelector('.wv-fig'),im=fig.querySelector('img'),cap=v.querySelector('.wv-cap'),strip=v.querySelector('.wv-strip');
+      +'<button class="wv-arw p" aria-label="'+(ko?'이전 작품':'Previous')+'">&#8592;</button><button class="wv-arw n" aria-label="'+(ko?'다음 작품':'Next')+'">&#8594;</button></div><div class="wv-strip"></div><div class="wv-note"></div>';
+    const fig=v.querySelector('.wv-fig'),im=fig.querySelector('img'),cap=v.querySelector('.wv-cap'),strip=v.querySelector('.wv-strip'),note=v.querySelector('.wv-note');
     let cur=0;
     items.forEach((it,k)=>{const b=document.createElement('button');b.className='wv-th';b.setAttribute('aria-label',(ko?'작품 ':'Work ')+(k+1));
       const t=it.srcset.split(',')[0].trim().split(' ')[0]||it.src;
@@ -37,6 +37,7 @@ if(ko){ko.onclick=()=>{if(!go('ko'))lang('ko')};en.onclick=()=>{if(!go('en'))lan
       const set=()=>{im.srcset=it.srcset;im.sizes='(min-width:1000px) 60vw, 92vw';im.src=it.src;im.alt=it.wim.querySelector('img').alt;};
       if(first) set(); else {im.classList.add('fade');setTimeout(()=>{im.onload=()=>im.classList.remove('fade');set();},140);}
       cap.innerHTML=(it.cap||'<span class="none">'+(ko?'작품 정보 준비 중':'Details to come')+'</span>')+'<div class="wv-n">'+pad(cur+1)+' / '+pad(N)+'</div>';
+      if(note.dataset.k!==it.note){note.dataset.k=it.note;note.innerHTML=it.note?'<p>'+it.note+'</p>':'';}
       items.forEach((x,i)=>x.th.classList.toggle('on',i===cur));
       if(!first){const s=strip,b=it.th;if(b.offsetLeft<s.scrollLeft||b.offsetLeft+b.offsetWidth>s.scrollLeft+s.clientWidth)s.scrollTo({left:b.offsetLeft-s.clientWidth/2,behavior:'smooth'});}}
     v.querySelector('.p').onclick=()=>show(cur-1); v.querySelector('.n').onclick=()=>show(cur+1);
