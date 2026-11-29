@@ -258,14 +258,15 @@ def art_card(a, lang='ko'):
             + (f'<div class="yr">b. {a["born"]}</div>' if a.get('born') else '') + '</a>')
 
 def work_item(w, lang='ko'):
-    title = tx(w, 'title', lang)
+    title = tx(w, 'title', lang) or ''
     if w.get('image'):
-        pic = wim(w['image'], title, '(min-width:1000px) 320px, (min-width:700px) 46vw, 92vw')
+        pic = wim(w['image'], title or '', '(min-width:1000px) 320px, (min-width:700px) 46vw, 92vw')
     else:
         pic = f'<div class="ph" data-ph="{U[lang]["ph_work"]}"></div>'
     who = (nm(w['artist'], lang) + ' ') if w.get('artist') else ''
-    t = f'《{title}》' if lang == 'ko' else f'<i>{title}</i>'
-    cap = f'<b>{who}{t}, {w["year"]}</b>'
+    t = (f'《{title}》' if lang == 'ko' else f'<i>{title}</i>') if title else ''
+    yr = f', {w["year"]}' if w.get('year') else ''
+    cap = f'<b>{who}{t}{yr}</b>' if (who or t) else ''
     if w.get('medium'): cap += tx(w, 'medium', lang) + '<br>'
     if w.get('size'): cap += tx(w, 'size', lang) + '<br>'
     if w.get('collection'): cap += f'<span class="coll">{tx(w, "collection", lang)}</span><br>'
@@ -379,7 +380,7 @@ def page_exhibition(e, prev, nxt, lang='ko'):
   </section>'''
     if h.get('src'):
         if h.get('mode') == 'poster':
-            fig = img(h['src'], '1838/2600', 'center', title, lazy=False, sizes='(min-width:700px) 400px, 76vw', zoom=title)
+            fig = img(h['src'], h.get('ratio', '1838/2600'), 'center', title, lazy=False, sizes='(min-width:700px) 400px, 76vw', zoom=title)
             body += f'<figure class="exfig poster wide">{fig}</figure>'
         else:
             fig = img(h['src'], '3/2', h.get('pos', 'center 58%'), title, lazy=False, sizes='(min-width:1000px) 1000px, 100vw', zoom=title)

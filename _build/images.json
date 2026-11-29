@@ -240,6 +240,15 @@
   ],
   "w": 1701
  },
+ "/images/exhibitions/2023-04-chilhwa/poster.jpg": {
+  "h": 1512,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1512
+ },
  "/images/exhibitions/2023-04-chilhwa/view-01.jpg": {
   "h": 1600,
   "v": [
@@ -320,6 +329,157 @@
    1400
   ],
   "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-01.jpg": {
+  "h": 1770,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 2130
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-02.jpg": {
+  "h": 1746,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 2124
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-03.jpg": {
+  "h": 1736,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-04.jpg": {
+  "h": 1704,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-05.jpg": {
+  "h": 2184,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1440
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-06.jpg": {
+  "h": 2400,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 2030
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-07.jpg": {
+  "h": 1686,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-08.jpg": {
+  "h": 2025,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1695
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-09.jpg": {
+  "h": 2010,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1686
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-10.jpg": {
+  "h": 910,
+  "v": [
+   400,
+   800
+  ],
+  "w": 1228
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-11.jpg": {
+  "h": 946,
+  "v": [
+   400,
+   800
+  ],
+  "w": 1284
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-12.jpg": {
+  "h": 1920,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1866
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-13.jpg": {
+  "h": 1717,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 2576
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-14.jpg": {
+  "h": 1717,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 2576
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-15.jpg": {
+  "h": 2076,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 2268
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-16.jpg": {
+  "h": 2076,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 2268
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-17.jpg": {
+  "h": 2076,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 2268
  },
  "/images/exhibitions/2023-09-20230902/view-01.jpg": {
   "h": 1198,
