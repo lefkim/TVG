@@ -695,3 +695,19 @@ a.r{color:inherit}
 .wv-note{max-width:720px}
 .wv-note p{font-size:13.5px;line-height:1.95;color:var(--muted);margin-top:14px}
 .work .wnote[hidden]{display:none}
+
+/* booklet */
+.book{margin:22px auto 0;max-width:1100px;outline:none}
+.book-stage{position:relative;margin:0 auto;background:#f2f1ee;padding:clamp(18px,4vw,48px) clamp(12px,4vw,56px)}
+.book-fallback{display:block;width:50%;margin-left:50%;height:auto}
+.book-flip{margin:0 auto}
+.bk-pg{background:#fff;overflow:hidden}
+.bk-pg img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.book .stf__parent{margin:0 auto}
+.book-ctl{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:18px;font-size:12px;letter-spacing:.08em;color:var(--navy)}
+.book-ctl button{background:none;border:1px solid var(--navy);color:var(--navy);width:38px;height:38px;font-size:15px;cursor:pointer}
+.book-ctl button:hover{background:var(--navy);color:#fff}
+.book.at-start .bk-prev,.book.at-end .bk-next{opacity:.25;pointer-events:none}
+.bk-num{min-width:84px;text-align:center;font-variant-numeric:tabular-nums}
+.book-cap{text-align:center;margin-top:12px}
+@media(max-width:700px){.book-hint{display:none}.book-fallback{width:100%;margin:0}}

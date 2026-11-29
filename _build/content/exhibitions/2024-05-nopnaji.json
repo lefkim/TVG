@@ -40,5 +40,21 @@
   ]
  ],
  "title_en": "Heights — Light and Light",
- "lead_en": "<i>Breathing Stone</i>, made in 1977, is here; its title says it all. Works in bronze, wood and marble hold their place in time, breathing light and air. Kim Chungjung has been doing this for fifty-six years, since his first exhibition in 1968."
+ "lead_en": "<i>Breathing Stone</i>, made in 1977, is here; its title says it all. Works in bronze, wood and marble hold their place in time, breathing light and air. Kim Chungjung has been doing this for fifty-six years, since his first exhibition in 1968.",
+ "book": {
+  "title": "《높낮이 — 빛과 빛》 전시 책자",
+  "title_en": "<i>Heights — Light and Light</i>, exhibition booklet",
+  "dir": "/images/books/2024-05-nopnaji/",
+  "n": 20,
+  "w": 1100,
+  "h": 954,
+  "blank": [
+   1,
+   18
+  ],
+  "hard": [
+   0,
+   19
+  ]
+ }
 }

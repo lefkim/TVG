@@ -382,6 +382,22 @@ def page_exhibitions(lang='ko'):
     if lang == 'ko': page('/exhibitions/', '전시 — 테오화랑', '테오화랑 전시 아카이브', body, 'exhibitions', pair=True)
     else: page('/en/exhibitions/', 'Exhibitions — TVG Gallery', 'Exhibition archive of TVG Gallery, Seoul', body, 'exhibitions', lang='en', pair=True)
 
+def book_section(e, lang):
+    B = e.get('book')
+    if not B: return ''
+    import json as _j
+    pages = [f"{B['dir']}{i:02d}.jpg" for i in range(B['n'])]
+    data = _j.dumps({'pages': pages, 'w': B['w'], 'h': B['h'], 'hard': B.get('hard', []), 'blank': B.get('blank', [])})
+    t = (B.get('title_en') if lang == 'en' else B.get('title')) or ''
+    eb = 'Booklet' if lang == 'en' else '전시 책자'
+    hint = 'Drag a corner or use the arrows to turn the pages.' if lang == 'en' else '모서리를 끌거나 화살표를 눌러 넘겨 보세요.'
+    first = pages[0]
+    return (f'<section class="block tight wide"><span class="eyebrow">{eb}</span>'
+            f'<div class="book" data-book=\'{data}\' data-l="{'Cover|Back' if lang == 'en' else '표지|뒷표지'}"><div class="book-stage"><img class="book-fallback" src="{first}" alt="{t}"></div>'
+            f'<div class="book-ctl"><button type="button" class="bk-prev" aria-label="prev">←</button>'
+            f'<span class="bk-num"></span><button type="button" class="bk-next" aria-label="next">→</button></div>'
+            f'<p class="note book-cap">{t}<span class="book-hint"> · {hint}</span></p></div></section>')
+
 def page_exhibition(e, prev, nxt, lang='ko'):
     u = U[lang]; ph = phase(e); h = e.get('hero') or {}
     title = etitle(e, lang)
@@ -428,6 +444,7 @@ def page_exhibition(e, prev, nxt, lang='ko'):
         credit = nm(e.get('photo_credit') or '', lang)
         note = (f'<p class="note">사진 ⓒ {credit}</p>' if lang == 'ko' else f'<p class="note">Photos ⓒ {credit}</p>') if credit else ''
         body += f'<section class="block tight wide"><span class="eyebrow">Installation Views</span><div class="installs">{ivs}</div>{note}</section>'
+    body += book_section(e, lang)
     for s in e.get('artist_sections') or []:
         a = BYSLUG[s]
         hi = a.get('highlights_en') if lang == 'en' and a.get('highlights_en') else a.get('highlights', [])
@@ -527,6 +544,8 @@ def page_artist(a, lang='ko'):
     if a.get('works'):
         body += ('<section class="block wide" style="padding-top:0"><span class="eyebrow">Works</span><div class="works">'
                  + ''.join(work_item(w, lang) for w in a['works']) + '</div></section>')
+    for _e in [x for x in EXH if a['slug'] in (x.get('artists') or []) and x.get('book')]:
+        body += book_section(_e, lang)
     if mine:
         def ttl(e):
             t = etitle(e, lang)
