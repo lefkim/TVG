@@ -69,6 +69,16 @@
       "size": "71 × 91.5 cm"
     },
     {
+      "image": "/images/exhibitions/2025-06-project-hongsan-2/work-kwon-drip-a.jpg",
+      "title": "홍산-무지개 (뒷면)",
+      "title_en": "Hongsan – Rainbow (reverse)",
+      "artist": "권순왕",
+      "year": "2025",
+      "medium": "캔버스에 아크릴",
+      "medium_en": "Acrylic on canvas",
+      "size": "71 × 91.5 cm"
+    },
+    {
       "image": "/images/exhibitions/2025-06-project-hongsan-2/work-kwon-veiled.jpg",
       "artist": "권순왕",
       "title": "가려진 지속 - 홍산",
@@ -79,14 +89,14 @@
       "size": "71 × 91.5 cm"
     },
     {
-      "image": "/images/exhibitions/2025-06-project-hongsan-2/work-kwon-drip-a.jpg",
-      "artist": "권순왕",
-      "hide": true
-    },
-    {
       "image": "/images/exhibitions/2025-06-project-hongsan-2/work-kwon-drip-b.jpg",
+      "title": "가려진 지속 - 홍산 (뒷면)",
+      "title_en": "Veiled Persistence – Hongsan (reverse)",
       "artist": "권순왕",
-      "hide": true
+      "year": "2025",
+      "medium": "캔버스에 아크릴",
+      "medium_en": "Acrylic on canvas",
+      "size": "71 × 91.5 cm"
     },
     {
       "image": "/images/exhibitions/2025-06-project-hongsan-2/work-lee-cave.jpg",
