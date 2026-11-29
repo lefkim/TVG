@@ -38,7 +38,7 @@ JAR    = open(os.path.join(ROOT, 'templates', 'jar_path.svg'), encoding='utf-8')
 # ─────────────────────────── 이미지
 MANIFEST_P = os.path.join(ROOT, 'images.json')
 MANIFEST = json.load(open(MANIFEST_P, encoding='utf-8'))
-WIDTHS = [400, 800, 1400]
+WIDTHS = [400, 800, 1400, 2200]   # 2200: 큰 화면·레티나용 (2026.11.30 추가)
 _dirty = False
 
 def _derive_new(src):
@@ -53,13 +53,15 @@ def _derive_new(src):
     im = Image.open(cands[0]); W, H = im.size
     outs = []
     for w in WIDTHS:
-        if w > W and outs: break
+        if w > W and outs:
+            if W - outs[-1] < 300: break   # 원본이 바로 아래 단계와 비슷하면 생략
+            w = W
         w = min(w, W)
         op = os.path.join(OUT, 'images', f'{base}-{w}.jpg')
         os.makedirs(os.path.dirname(op), exist_ok=True)
         if not CHECK and not os.path.exists(op):
             im2 = im.copy(); im2.thumbnail((w, w * 4), Image.LANCZOS)
-            im2.convert('RGB').save(op, 'JPEG', quality=80, optimize=True, progressive=True)
+            im2.convert('RGB').save(op, 'JPEG', quality=(84 if w > 1400 else 80), optimize=True, progressive=True)
         outs.append(w)
         if w >= W: break
     MANIFEST[src] = {'w': W, 'h': H, 'v': outs}
