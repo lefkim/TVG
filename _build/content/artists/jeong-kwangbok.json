@@ -22,14 +22,16 @@
    "title": "Lacquer Meta Human series",
    "year": "2023",
    "medium": "나무에 옻칠, 인조모(人造毛)",
-   "size": "122 × 160 cm"
+   "size": "122 × 160 cm",
+   "medium_en": "Lacquer on wood, synthetic fur"
   },
   {
    "image": "/images/exhibitions/2024-02-when-that-light/work-bible.jpg",
    "title": "Bible series",
    "year": "2023",
    "medium": "나무에 옻칠, 종이",
-   "size": "122 × 160 cm"
+   "size": "122 × 160 cm",
+   "medium_en": "Lacquer on wood, paper"
   }
  ],
  "cv": [
@@ -190,5 +192,167 @@
    ]
   ]
  ],
- "_trail_nl": true
+ "_trail_nl": true,
+ "lead_en": [
+  "Jeong Kwangbok is a lacquer painter who studied lacquer art at Tsinghua University in China and served as a lacquer adviser to the Korea Institute of Science and Technology (KIST). Working across Korea, China and Japan, he has treated lacquer not as a craft material but as a language of painting.",
+  "His pictures are decided where <i>ye</i> (藝), a sense of form, meets <i>gi</i> (技), a craftsman’s skill. Inheriting his predecessors’ techniques while carrying them into the present—<i>beopgo changsin</i>, learning from the old to make the new—he brings opposing elements, straight and curved lines, figuration and abstraction, into harmony on a single jet-black surface."
+ ],
+ "cv_en": [
+  [
+   "Solo Exhibitions",
+   [
+    [
+     "2026",
+     "<i>Summer Salon</i>, Gangseo Atrium"
+    ],
+    [
+     "2026",
+     "<i>Lacquer Realism</i>, CHEYUL GALLERY"
+    ],
+    [
+     "2026",
+     "KHNP Gallery (organized by Rau Gallery)"
+    ],
+    [
+     "2025",
+     "<i>New Echoes</i>, SAN BANCHO Gallery, Japan"
+    ],
+    [
+     "2023",
+     "<i>Lacquer Painting, Traditional and Contemporary</i>, KEIO GALLERY, Japan"
+    ],
+    [
+     "2023",
+     "<i>A Transparent Story, 漆</i>, CHEYUL GALLERY"
+    ],
+    [
+     "2023",
+     "<i>When that light hits the sky</i>, TVG Gallery, Seoul"
+    ],
+    [
+     "2021",
+     "<i>Opening Chil 漆</i>, TVG Gallery, Seoul"
+    ],
+    [
+     "2021",
+     "<i>Light Inscribed in Jet Black — Lacquer Painting</i>, Nine Wells Gallery"
+    ],
+    [
+     "2021",
+     "<i>Light Inscribed in Jet Black — Lacquer Painting</i>, GALLERY INSART"
+    ],
+    [
+     "2020",
+     "<i>Light Inscribed in Jet Black — Lacquer Painting</i>, Celltrion Gangnam"
+    ],
+    [
+     "2019",
+     "<i>Between Tradition and the Contemporary</i>, 陰陽+REST, Japan"
+    ],
+    [
+     "2019",
+     "<i>Light Inscribed in Jet Black — Lacquer Painting</i>, SEJONG GALLERY"
+    ]
+   ]
+  ],
+  [
+   "Group Exhibitions · Art Fairs",
+   [
+    [
+     "2026",
+     "BAMA · Suwon Art Fair, Rau Gallery"
+    ],
+    [
+     "2025",
+     "Daegu Art Fair · Daejeon Art Fair, Rau Gallery"
+    ],
+    [
+     "2024",
+     "New Crafts 新技艺 International Craft Art Exhibition, National Centre for the Performing Arts, Beijing"
+    ],
+    [
+     "2023",
+     "East Window, SAN BANCHO Gallery, Japan"
+    ],
+    [
+     "2023",
+     "Define Seoul Art Fair · Art Busan Seongsu"
+    ],
+    [
+     "2022",
+     "<i>Chilhwa Bonsaek</i>, TVG Gallery, Seoul"
+    ],
+    [
+     "2021",
+     "MANIF ART SEOUL, Hangaram Art Museum, Seoul Arts Center"
+    ],
+    [
+     "2021",
+     "Johyung Art Fair · Busan Hotel Fair, Support Gallery"
+    ],
+    [
+     "2020",
+     "新技艺 5th International Craft Art Exhibition, Tsinghua University Art Museum, Beijing"
+    ],
+    [
+     "2019",
+     "MANIF ART SEOUL, Hangaram Art Museum, Seoul Arts Center"
+    ],
+    [
+     "2019",
+     "Craft Trend Fair, KIST special exhibition, COEX"
+    ],
+    [
+     "2019",
+     "Art Creation Exhibition, Guangxi Arts University, China"
+    ],
+    [
+     "2018",
+     "<i>Jet Black and Harmony</i>, Shanghai Arts &amp; Crafts College · Shanghai Jeonggyeon Art Space"
+    ]
+   ]
+  ],
+  [
+   "Lectures",
+   [
+    [
+     "2021",
+     "Lacquer painting lecture, Tsinghua University, Beijing"
+    ],
+    [
+     "2020",
+     "新技艺 International Youth Forum — Korean lacquer culture and art, Tsinghua University"
+    ],
+    [
+     "2019",
+     "Korean lacquer culture and art, Guangxi Arts University, Nanning"
+    ],
+    [
+     "2018",
+     "Korea–China–Japan International Lacquer Art Seminar, Jingzhou"
+    ],
+    [
+     "2018",
+     "Lacquer painting lecture, Shanghai Arts &amp; Crafts College, Shanghai"
+    ],
+    [
+     "2014",
+     "Lacquer painting course, Kunsan National University"
+    ]
+   ]
+  ],
+  [
+   "Education · Career",
+   [
+    [
+     "2012",
+     "MFA, Lacquer Art, Department of Arts and Crafts, Tsinghua University, Beijing"
+    ],
+    [
+     "—",
+     "Former lacquer adviser, Korea Institute of Science and Technology (KIST)"
+    ]
+   ]
+  ]
+ ]
 }

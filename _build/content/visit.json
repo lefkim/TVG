@@ -54,5 +54,63 @@
  "guide_cta": {
   "title": "가이드 테오 &mdash; 뚝도시장",
   "text": "자주 발걸음을 해온 뚝도시장의 가게들.<br>주차 안내도 여기에 적어두었습니다."
+ },
+ "en": {
+  "route": [
+   [
+    "Address",
+    "B1, 11 Seongsui-ro 6-gil, Seongdong-gu, Seoul"
+   ],
+   [
+    "Subway &amp; bus",
+    "(1) About 15 minutes on foot from Seongsu Station, Exit 3<br>(2) From Ttukseom Station, Exit 5, take bus 2413 or 2224 to Ttukdo Market, then walk about 5 minutes"
+   ],
+   [
+    "By car",
+    "Search for <b>테오화랑</b> or <b>성수이로6길 11</b> in your navigation app"
+   ],
+   [
+    "Parking",
+    "Seongsu 2-ga 1-dong Public Parking Lot, about 100 m away<br><span class=\"tone\">115 Seongdeokjeong-gil · open 24 hours · ₩1,800 per hour</span>"
+   ]
+  ],
+  "route_note": "※ The gallery is on the basement level (B1). The entrance is on the right side of the building.",
+  "viewing": [
+   [
+    "Hours",
+    "Tuesday – Sunday, 11:00 – 18:00"
+   ],
+   [
+    "Closed",
+    "Mondays"
+   ],
+   [
+    "Admission",
+    "Free"
+   ],
+   [
+    "Phone",
+    "<a href=\"tel:+821020128445\">+82 10 2012 8445</a>"
+   ]
+  ],
+  "viewing_note": "※ The gallery is closed between exhibitions.",
+  "maps": [
+   [
+    "Naver Map",
+    "https://naver.me/FSwfGOK9"
+   ],
+   [
+    "Kakao Map",
+    "https://kko.to/2fMKs90UsV"
+   ],
+   [
+    "Google Maps",
+    "https://maps.app.goo.gl/UD5Lbp6WxRgEcaCu9"
+   ]
+  ],
+  "guide_cta": {
+   "title": "Guide Theo — Ttukdo Market (in Korean)",
+   "text": "The shops around Ttukdo Market we keep going back to,<br>and where to park."
+  }
  }
 }

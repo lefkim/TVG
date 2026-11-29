@@ -19,7 +19,8 @@
    "title": "message 2",
    "year": "2022",
    "medium": "디지털 페인팅",
-   "size": "90 × 90 cm"
+   "size": "90 × 90 cm",
+   "medium_en": "Digital painting"
   },
   {
    "image": "/images/exhibitions/2022-eco-echo/work-message3.jpg",
@@ -27,7 +28,8 @@
    "title": "message 3",
    "year": "2022",
    "medium": "디지털 페인팅",
-   "size": "90 × 90 cm"
+   "size": "90 × 90 cm",
+   "medium_en": "Digital painting"
   },
   {
    "image": "/images/exhibitions/2022-eco-echo/work-chaejip.jpg",
@@ -35,7 +37,9 @@
    "title": "채집과 채집과 비움",
    "year": "1986–1991",
    "medium": "복합매체",
-   "size": "270 × 50 × 150 cm"
+   "size": "270 × 50 × 150 cm",
+   "title_en": "Collecting, Collecting, and Emptying",
+   "medium_en": "Mixed media"
   }
  ],
  "installs": [
@@ -57,5 +61,6 @@
    "사진",
    "고정균"
   ]
- ]
+ ],
+ "subtitle_en": "Kim Chungjung"
 }

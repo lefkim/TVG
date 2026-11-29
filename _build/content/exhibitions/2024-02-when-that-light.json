@@ -21,7 +21,8 @@
    "title": "Lacquer Meta Human series",
    "year": "2023",
    "medium": "나무에 옻칠, 인조모(人造毛)",
-   "size": "122 × 160 cm"
+   "size": "122 × 160 cm",
+   "medium_en": "Lacquer on wood, synthetic fur"
   },
   {
    "image": "/images/exhibitions/2024-02-when-that-light/work-bible.jpg",
@@ -29,7 +30,8 @@
    "title": "Bible series",
    "year": "2023",
    "medium": "나무에 옻칠, 종이",
-   "size": "122 × 160 cm"
+   "size": "122 × 160 cm",
+   "medium_en": "Lacquer on wood, paper"
   }
  ],
  "installs": [
@@ -52,5 +54,7 @@
    "사진",
    "고정균"
   ]
- ]
+ ],
+ "subtitle_en": "Jeong Kwangbok, Solo Exhibition",
+ "lead_en": "A lacquer painter brings synthetic fur, denim and paper dictionaries into the picture. Borrowing the form of the <i>bandaji</i>, a traditional Korean wooden chest, he made paintings with an inside and an outside, so the works become neither flat nor sculptural. The title comes from a line in the film <i>The Batman</i>—bats often appear in his paintings."
 }

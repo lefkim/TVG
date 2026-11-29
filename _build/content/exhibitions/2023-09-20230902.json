@@ -19,7 +19,8 @@
    "title": "202302121040",
    "year": "2023",
    "medium": "홍성지에 숙묵과 콩테 후 아크릴 스프레이",
-   "size": "140 × 120 cm"
+   "size": "140 × 120 cm",
+   "medium_en": "Aged ink and conté on Hongseong paper, acrylic spray"
   },
   {
    "image": "/images/exhibitions/2023-09-20230902/work-jogak.jpg",
@@ -27,14 +28,18 @@
    "title": "조각의 잔상",
    "year": "2021",
    "medium": "홍성지에 숙묵과 콩테 후 아크릴 스프레이",
-   "size": "각 116.8 × 91 cm"
+   "size": "각 116.8 × 91 cm",
+   "title_en": "Afterimage of a Fragment",
+   "medium_en": "Aged ink and conté on Hongseong paper, acrylic spray",
+   "size_en": "116.8 × 91 cm each"
   },
   {
    "image": "/images/exhibitions/2023-09-20230902/work-neglect.jpg",
    "artist": "신상원",
    "title": "neglect",
    "year": "2023",
-   "medium": "설치"
+   "medium": "설치",
+   "medium_en": "Installation"
   }
  ],
  "installs": [
@@ -55,5 +60,7 @@
    "사진",
    "고정균"
   ]
- ]
+ ],
+ "subtitle_en": "Shin Sangwon, Solo Exhibition",
+ "lead_en": "The work begins with a single dot of ink on hanji, then another beside it. As the dots bleed, touch and slip past one another, they become a wave-like swell. Most titles are numbers—year, month, day and time—because each work is a record of that day. In one corner stood <i>neglect</i>, an installation of finished works stacked in their wrapping."
 }

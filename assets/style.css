@@ -24,14 +24,16 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 /* ══ header ══ */
 header{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1.5px solid var(--navy)}
-.util{border-bottom:1px solid var(--hair);padding:5px var(--pad);display:flex;justify-content:flex-end;
-  gap:14px;font-size:9.5px;letter-spacing:.14em;color:var(--faint)}
-.util button{letter-spacing:.14em;color:var(--faint);font-size:9.5px}
-.util button.on{color:var(--navy);font-weight:600}
+.util{border-bottom:1px solid var(--hair);padding:0 calc(var(--pad) - 8px);display:flex;justify-content:flex-end;
+  gap:14px;font-size:11.5px;letter-spacing:.14em;color:var(--faint)}
+.util button{letter-spacing:.14em;color:var(--muted);font-size:11.5px;padding:8px 8px;line-height:1}
+.util button:hover{color:var(--navy)}
+.util button.on{color:var(--navy);font-weight:700}
+@media (pointer:coarse){.util button{padding:12px 10px}}
 .bar{display:flex;align-items:center;justify-content:space-between;padding:11px var(--pad)}
 .logo{display:flex;align-items:center;gap:9px}
 .logo svg{width:34px;height:24px;flex-shrink:0}
-.logo .txt{font-family:var(--serif);font-size:17px;font-weight:400;letter-spacing:.04em;color:var(--navy);line-height:1}
+.logo .txt{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.04em;color:var(--navy);line-height:1}
 .logo .txt.en{letter-spacing:.22em}
 .burger{width:38px;height:38px;display:flex;flex-direction:column;justify-content:center;gap:5px;align-items:flex-end}
 .burger i{display:block;height:1.5px;background:var(--navy);width:20px;transition:.2s}
@@ -651,3 +653,5 @@ a.r{color:inherit}
 .brand-mark{background:#F4F4F7;display:flex;align-items:center;justify-content:center;padding:48px 24px}
 .brand-mark img{display:block;width:100%;max-width:260px;height:auto}
 .brandsec .lead{margin-top:0}
+.fcopy .flogo{margin-left:14px;color:inherit;opacity:.55;text-decoration:none}
+.fcopy .flogo:hover{opacity:1}

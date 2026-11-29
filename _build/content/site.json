@@ -46,7 +46,11 @@
   ]
  ],
  "en_pages": [
-  "about"
+  "exhibitions",
+  "artists",
+  "about",
+  "visit",
+  "contact"
  ],
  "home": {
   "state": "auto"
@@ -90,5 +94,43 @@
    "https://naver.me/FSwfGOK9",
    "https://maps.app.goo.gl/UD5Lbp6WxRgEcaCu9"
   ]
+ },
+ "names_en": {
+  "테오화랑": "TVG Gallery",
+  "신상원": "Shin Sangwon",
+  "남희조": "Nam Heejo",
+  "이재숙": "Lee Jaesook",
+  "이태용": "Lee Taeyong",
+  "이혜준": "Lee Hyejun",
+  "김진석": "Kim Jinseok",
+  "권순왕": "Kwon Sunwang",
+  "전성아": "Jeon Sunga",
+  "강경연": "Kang Kyungyeon",
+  "박동엽": "Park Dongyeop",
+  "박철찬": "Park Cheolchan",
+  "안정윤": "Ahn Jeongyun",
+  "이천수": "Lee Cheonsoo",
+  "천종업": "Cheon Jongeop",
+  "허정은": "Heo Jeongeun",
+  "지용선": "Ji Yongseon",
+  "천혜원": "Cheon Hyewon",
+  "이근화": "Lee Geunhwa",
+  "황성욱": "Hwang Sungwook",
+  "박무림": "Park Murim",
+  "고정균": "Ko Jeonggyun",
+  "김인태": "Kim Intae",
+  "정향군 程向君": "Cheng Xiangjun 程向君",
+  "후본칠 胡本七": "Hu Benqi 胡本七",
+  "양페이장 杨佩璋": "Yang Peizhang 杨佩璋",
+  "이몽홍 李梦红": "Li Menghong 李梦红",
+  "진천 陈川": "Chen Chuan 陈川",
+  "강이 姜弋": "Jiang Yi 姜弋",
+  "<a href=\"https://artongallery.co.kr/\" target=\"_blank\" rel=\"noopener\">아트온갤러리</a>": "<a href=\"https://artongallery.co.kr/\" target=\"_blank\" rel=\"noopener\">Art On Gallery</a>"
+ },
+ "info_keys_en": {
+  "사진": "Photography",
+  "기획": "Curated by",
+  "주최": "Organized by",
+  "전속 화랑": "Represented by"
  }
 }

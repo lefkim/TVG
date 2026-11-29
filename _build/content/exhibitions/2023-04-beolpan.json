@@ -22,7 +22,9 @@
    "title": "산(山)",
    "year": "2022",
    "medium": "한지에 먹",
-   "size": "75 × 117 cm"
+   "size": "75 × 117 cm",
+   "title_en": "Mountain (山)",
+   "medium_en": "Ink on hanji"
   },
   {
    "image": "/images/exhibitions/2023-04-beolpan/work-sagwan.jpg",
@@ -30,7 +32,9 @@
    "title": "사관 史官",
    "year": "2023",
    "medium": "한지에 피그먼트 프린트",
-   "size": "66 × 132 cm"
+   "size": "66 × 132 cm",
+   "title_en": "Historian 史官",
+   "medium_en": "Pigment print on hanji"
   }
  ],
  "installs": [
@@ -52,5 +56,8 @@
    "사진",
    "고정균"
   ]
- ]
+ ],
+ "title_en": "A Single Flowering Tree in the Middle of the Field",
+ "subtitle_en": "Noh Sangdong · Hong Sungduck",
+ "lead_en": "A two-person exhibition of a calligrapher and a photographer. Noh Sangdong has spent years taking apart and rebuilding a single character, 一 (one); Hong Sungduck, doubting the belief that a photograph holds the truth, covered most of his images in ink. Both work in ink on hanji. The title comes from Yi Sang’s poem “Flowering Tree” (1933), and there is not a single picture of a flowering tree in the show."
 }

@@ -25,7 +25,7 @@
    ]
   }
  ],
- "note": "Other pages on this site are currently available in Korean.",
+ "note": "",
  "brand": {
   "title": "LOGO",
   "story": "The TVG Gallery mark is the back of a canvas. The navy frame is the stretcher that holds a painting; the gold T is the cross brace behind it, and Theo&#8217;s initial. Just as Theo supported his brother&#8217;s painting from behind, the gallery means to support artists&#8217; work.",
@@ -49,5 +49,6 @@
     "/assets/brand/tvg-brand-kit.zip"
    ]
   ]
- }
+ },
+ "home_lead": "TVG Gallery opened in August 2021 in Mullae-dong, Seoul, and moved to its current space in Seongsu-dong in 2022. It is named after Theo van Gogh, the younger brother of Vincent van Gogh and a capable art dealer, who gave both moral and material support to his brother’s solitary path as an artist."
 }

@@ -23,14 +23,16 @@
    "title": "message 2",
    "year": "2022",
    "medium": "디지털 페인팅",
-   "size": "90 × 90 cm"
+   "size": "90 × 90 cm",
+   "medium_en": "Digital painting"
   },
   {
    "image": "/images/exhibitions/2022-eco-echo/work-message3.jpg",
    "title": "message 3",
    "year": "2022",
    "medium": "디지털 페인팅",
-   "size": "90 × 90 cm"
+   "size": "90 × 90 cm",
+   "medium_en": "Digital painting"
   }
  ],
  "collections": [
@@ -176,6 +178,139 @@
   [
    "2005",
    "KNN 문화대상"
+  ]
+ ],
+ "lead_en": [
+  "Kim Chungjung began working in the late 1960s and early 1970s as a member of the Korean Avant-Garde Association (AG). Since then—from abstract sculpture to mixed-media installation and digital painting—he has built a world of his own with a spirit of experiment ahead of its time.",
+  "His work moves between flat and three-dimensional, light and color, the organic and the abstract, putting inner vibration ahead of visual grandeur. Through the new medium of the digital, he raises fundamental questions about time, space and being, turning the means of technology into artistic inquiry."
+ ],
+ "collections_en": [
+  "National Museum of Modern and Contemporary Art, Korea",
+  "Busan Museum of Art"
+ ],
+ "public_works_en": [
+  "Olympic Park, Seoul",
+  "POSCO Center",
+  "Gwangalli Meeting Plaza",
+  "Teachers’ Pension, Busan Office",
+  "Noeul Sculpture Park",
+  "Haeundae I-PARK"
+ ],
+ "highlights_en": [
+  [
+   "1968",
+   "<i>Ihu</i> Artists Exhibition, Busan Public Information Hall, Busan"
+  ],
+  [
+   "1971",
+   "AG Exhibition, National Museum of Modern and Contemporary Art, Seoul"
+  ],
+  [
+   "1981",
+   "16th São Paulo Biennial, Brazil"
+  ],
+  [
+   "1999",
+   "Kim Se-choong Sculpture Award"
+  ],
+  [
+   "2005",
+   "KNN Culture Award"
+  ]
+ ],
+ "press_outlets_en": {
+  "중앙일보": "JoongAng Ilbo",
+  "조세일보": "Joseilbo",
+  "부산일보": "Busan Ilbo",
+  "연합뉴스": "Yonhap News"
+ },
+ "cv_en": [
+  [
+   "Solo Exhibitions",
+   [
+    [
+     "2024",
+     "<i>Heights — Light and Light</i>, TVG Gallery, Seoul"
+    ],
+    [
+     "2022",
+     "<i>eco echo</i>, TVG Gallery, Seoul"
+    ],
+    [
+     "2021",
+     "Hansae Gallery, Busan National University of Education, Busan"
+    ],
+    [
+     "2019",
+     "Mikwang Gallery, Busan"
+    ],
+    [
+     "2009",
+     "Hakgojae Gallery, Seoul"
+    ],
+    [
+     "1989",
+     "Ingong Gallery, Seoul"
+    ]
+   ]
+  ],
+  [
+   "Group Exhibitions",
+   [
+    [
+     "2022",
+     "<i>Korean Art History Comes to Yangpyeong</i>, Yangpyeong Art Museum"
+    ],
+    [
+     "2020",
+     "<i>Busan Art of the 1960s–70s</i>, Busan Museum of Art"
+    ],
+    [
+     "2006",
+     "Kim Se-choong Sculpture Award 20th Anniversary, Sungkok Art Museum, Seoul"
+    ],
+    [
+     "1999",
+     "<i>The Essence of Space and the Distance of Contemplation</i>, Busan Museum of Art"
+    ],
+    [
+     "1991",
+     "<i>In Search of “Koreanness” in Contemporary Korean Art 2</i>, Hanwon Gallery, Seoul"
+    ],
+    [
+     "1990",
+     "<i>Abstraction: A New Spirit</i>, Kumho Gallery, Seoul"
+    ],
+    [
+     "1981",
+     "16th São Paulo Biennial, Brazil"
+    ],
+    [
+     "1974",
+     "Korean Contemporary Sculpture Exhibition, National Museum of Modern and Contemporary Art, Seoul"
+    ],
+    [
+     "1971",
+     "AG Exhibition, National Museum of Modern and Contemporary Art, Seoul"
+    ],
+    [
+     "1968",
+     "<i>Ihu</i> Artists Exhibition, Busan Public Information Hall, Busan"
+    ]
+   ]
+  ],
+  [
+   "Awards",
+   [
+    [
+     "2005",
+     "KNN Culture Award"
+    ],
+    [
+     "1999",
+     "Kim Se-choong Sculpture Award"
+    ]
+   ]
   ]
  ]
 }
