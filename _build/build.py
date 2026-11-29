@@ -223,7 +223,7 @@ U = {
             nopro2=' Their work can be seen in the exhibitions below.', views='Installation Views',
             exh_pg='EXHIBITIONS', art_pg='ARTISTS', ph_work='Work', ph_person='Portrait'),
 }
-CV_HEAD_EN = {'개인전': 'Solo Exhibitions', '단체전': 'Group Exhibitions', '단체전 · 아트페어': 'Group Exhibitions · Art Fairs',
+CV_HEAD_EN = {'주요 전시': 'Selected Exhibitions', '개인전': 'Solo Exhibitions', '단체전': 'Group Exhibitions', '단체전 · 아트페어': 'Group Exhibitions · Art Fairs',
               '수상': 'Awards', '학력': 'Education', '강의': 'Teaching', '강연': 'Lectures', '학력 · 경력': 'Education · Career'}
 
 def L(lang, path): return path if lang == 'ko' else '/en' + path
@@ -423,6 +423,12 @@ def page_exhibition(e, prev, nxt, lang='ko'):
         else:
             body += (f'<section class="block narrow stmt"><span class="eyebrow" style="border-top:none;padding-top:0">Statement</span>'
                      f'<p class="note" style="margin-bottom:18px">The exhibition text is in Korean.</p><div lang="ko">{stmt}</div></section>')
+    for c in e.get('critiques') or []:
+        if lang == 'ko':
+            body += f'<section class="block narrow stmt"><span class="eyebrow" style="border-top:none;padding-top:0">관련 비평</span>{c["html"]}</section>'
+        else:
+            body += (f'<section class="block narrow stmt"><span class="eyebrow" style="border-top:none;padding-top:0">Critical Text</span>'
+                     f'<p class="note" style="margin-bottom:18px">In Korean.</p><div lang="ko">{c["html"]}</div></section>')
     venue = (e.get('venue_en') or 'TVG Gallery') if lang == 'en' else (e.get('venue_html') or '테오화랑')
     rows = [(u['dates'], period(e)), (u['venue'], venue)]
     who = []
