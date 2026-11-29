@@ -438,8 +438,12 @@ def page_exhibition(e, prev, nxt, lang='ko'):
         if lang == 'ko':
             body += f'<section class="block narrow stmt"><span class="eyebrow" style="border-top:none;padding-top:0">서문</span>{stmt}</section>'
         else:
-            body += (f'<section class="block narrow stmt"><span class="eyebrow" style="border-top:none;padding-top:0">Statement</span>'
-                     f'<p class="note" style="margin-bottom:18px">The exhibition text is in Korean.</p><div lang="ko">{stmt}</div></section>')
+            if e.get('statement_html_en'):
+                body += (f'<section class="block narrow stmt"><span class="eyebrow" style="border-top:none;padding-top:0">Statement</span>'
+                         f'{e["statement_html_en"]}<p class="note" style="margin-top:22px">Translated from the Korean.</p></section>')
+            else:
+                body += (f'<section class="block narrow stmt"><span class="eyebrow" style="border-top:none;padding-top:0">Statement</span>'
+                         f'<p class="note" style="margin-bottom:18px">The exhibition text is in Korean.</p><div lang="ko">{stmt}</div></section>')
     for c in e.get('critiques') or []:
         if lang == 'ko':
             body += f'<section class="block narrow stmt"><span class="eyebrow" style="border-top:none;padding-top:0">관련 비평</span>{c["html"]}</section>'
