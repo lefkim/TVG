@@ -14,7 +14,8 @@ function lang(l){
   document.documentElement.lang=l; try{localStorage.setItem('tvg-lang',l)}catch(e){}
 }
 const ko=document.getElementById('ko'),en=document.getElementById('en');
-if(ko){ko.onclick=()=>lang('ko');en.onclick=()=>lang('en');}
+function go(l){const a=document.querySelector('link[rel=alternate][hreflang='+l+']');if(a&&a.href!==location.href.split('#')[0]){try{localStorage.setItem('tvg-lang',l)}catch(e){}location.href=a.href;return true}return false}
+if(ko){ko.onclick=()=>{if(!go('ko'))lang('ko')};en.onclick=()=>{if(!go('en'))lang('en')};}
 
 /* 이미지 확대 보기 */
 (function(){
