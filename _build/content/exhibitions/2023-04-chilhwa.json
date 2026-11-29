@@ -42,16 +42,46 @@
   ],
   "works": [
     {
-      "image": "/images/exhibitions/2023-04-chilhwa/work-01.jpg"
+      "image": "/images/exhibitions/2023-04-chilhwa/work-01.jpg",
+      "artist": "진천 陈川",
+      "title": "봄바람에 취하다 曲醉春風",
+      "title_en": "Intoxicated by the Spring Breeze 曲醉春風",
+      "year": "2020",
+      "size": "50×60cm",
+      "size_en": "50 × 60 cm",
+      "medium": "옻칠 漆画",
+      "medium_en": "Lacquer painting"
     },
     {
-      "image": "/images/exhibitions/2023-04-chilhwa/work-02.jpg"
+      "image": "/images/exhibitions/2023-04-chilhwa/work-02.jpg",
+      "artist": "진천 陈川",
+      "title": "생명의 율동 生命的律动",
+      "title_en": "Rhythm of Life 生命的律动",
+      "year": "2020",
+      "size": "50×60cm",
+      "size_en": "50 × 60 cm",
+      "medium": "옻칠 漆画",
+      "medium_en": "Lacquer painting"
     },
     {
-      "image": "/images/exhibitions/2023-04-chilhwa/work-03.jpg"
+      "image": "/images/exhibitions/2023-04-chilhwa/work-03.jpg",
+      "artist": "후본칠 胡本七",
+      "title": "휘주 풍경 시리즈 徽州风景系列",
+      "title_en": "Huizhou Landscape Series 徽州风景系列",
+      "size": "29×39cm",
+      "size_en": "29 × 39 cm",
+      "medium": "옻칠 漆画",
+      "medium_en": "Lacquer painting"
     },
     {
-      "image": "/images/exhibitions/2023-04-chilhwa/work-04.jpg"
+      "image": "/images/exhibitions/2023-04-chilhwa/work-04.jpg",
+      "artist": "후본칠 胡本七",
+      "title": "휘주 풍경 시리즈 徽州风景系列",
+      "title_en": "Huizhou Landscape Series 徽州风景系列",
+      "size": "29×39cm",
+      "size_en": "29 × 39 cm",
+      "medium": "옻칠 漆画",
+      "medium_en": "Lacquer painting"
     },
     {
       "image": "/images/exhibitions/2023-04-chilhwa/work-05.jpg"
@@ -60,25 +90,67 @@
       "image": "/images/exhibitions/2023-04-chilhwa/work-06.jpg",
       "artist": "정향군 程向君",
       "title": "집이 있는 풍경 有房子的风景",
-      "title_en": "Landscape with a House 有房子的风景"
+      "title_en": "Landscape with a House 有房子的风景",
+      "size": "56×49cm",
+      "size_en": "56 × 49 cm",
+      "medium": "옻칠 漆画",
+      "medium_en": "Lacquer painting"
     },
     {
-      "image": "/images/exhibitions/2023-04-chilhwa/work-07.jpg"
+      "image": "/images/exhibitions/2023-04-chilhwa/work-07.jpg",
+      "artist": "후본칠 胡本七",
+      "title": "휘주 풍경 시리즈 徽州风景系列",
+      "title_en": "Huizhou Landscape Series 徽州风景系列",
+      "size": "29×39cm",
+      "size_en": "29 × 39 cm",
+      "medium": "옻칠 漆画",
+      "medium_en": "Lacquer painting"
     },
     {
-      "image": "/images/exhibitions/2023-04-chilhwa/work-08.jpg"
+      "image": "/images/exhibitions/2023-04-chilhwa/work-08.jpg",
+      "artist": "이몽홍 李梦红",
+      "title": "꽃말 시리즈 花语系列之",
+      "title_en": "Language of Flowers Series 花语系列之",
+      "year": "2016",
+      "size": "50×60cm",
+      "size_en": "50 × 60 cm",
+      "medium": "옻칠 漆画",
+      "medium_en": "Lacquer painting"
     },
     {
-      "image": "/images/exhibitions/2023-04-chilhwa/work-09.jpg"
+      "image": "/images/exhibitions/2023-04-chilhwa/work-09.jpg",
+      "artist": "이몽홍 李梦红",
+      "title": "꽃말 시리즈 花语系列之",
+      "title_en": "Language of Flowers Series 花语系列之",
+      "year": "2016",
+      "size": "50×60cm",
+      "size_en": "50 × 60 cm",
+      "medium": "옻칠 漆画",
+      "medium_en": "Lacquer painting"
     },
     {
-      "image": "/images/exhibitions/2023-04-chilhwa/work-10.jpg"
+      "image": "/images/exhibitions/2023-04-chilhwa/work-10.jpg",
+      "artist": "강이 姜弋",
+      "title": "일상 日常",
+      "title_en": "Everyday 日常",
+      "year": "2022",
+      "size": "30×41.5cm",
+      "size_en": "30 × 41.5 cm",
+      "medium": "옻칠 漆画",
+      "medium_en": "Lacquer painting"
     },
     {
       "image": "/images/exhibitions/2023-04-chilhwa/work-11.jpg"
     },
     {
-      "image": "/images/exhibitions/2023-04-chilhwa/work-12.jpg"
+      "image": "/images/exhibitions/2023-04-chilhwa/work-12.jpg",
+      "artist": "정광복",
+      "title": "Luxury series",
+      "year": "2022",
+      "medium": "옻칠",
+      "medium_en": "Lacquer",
+      "size": "35.5×29.5×5cm",
+      "size_en": "35.5 × 29.5 × 5 cm"
     },
     {
       "image": "/images/exhibitions/2023-04-chilhwa/work-13.jpg"
@@ -90,10 +162,12 @@
       "image": "/images/exhibitions/2023-04-chilhwa/work-15.jpg"
     },
     {
-      "image": "/images/exhibitions/2023-04-chilhwa/work-16.jpg"
+      "image": "/images/exhibitions/2023-04-chilhwa/work-16.jpg",
+      "hide": true
     },
     {
-      "image": "/images/exhibitions/2023-04-chilhwa/work-17.jpg"
+      "image": "/images/exhibitions/2023-04-chilhwa/work-17.jpg",
+      "hide": true
     }
   ]
 }

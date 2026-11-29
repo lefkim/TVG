@@ -90,12 +90,14 @@ def img(src, ratio=None, pos='center', alt='', cls='', lazy=True, ph='', sizes='
             f'<img class="im" src="{_fallback(outs)}" srcset="{_srcset(outs)}" sizes="{sizes}" width="{W}" height="{H}" '
             f'alt="{html.escape(alt, quote=True)}"{lz} style="object-position:{pos}"></div>')
 
-def wim(src, cap, sizes):
+def wim(src, cap, sizes, alt=None, sub=''):
     outs, W, H = variants(src)
     a = html.escape(cap, quote=True)
-    return (f'<div class="wim zoomable" data-full="{outs[-1][1]}" data-cap="{a}">'
+    sb = f' data-sub="{html.escape(sub, quote=True)}"' if sub else ''
+    alt = a if alt is None else html.escape(alt, quote=True)
+    return (f'<div class="wim zoomable" data-full="{outs[-1][1]}" data-cap="{a}"{sb}>'
             f'<img src="{_fallback(outs)}" srcset="{_srcset(outs)}" sizes="{sizes}" width="{W}" height="{H}" '
-            f'alt="{a}" loading="lazy" decoding="async"></div>')
+            f'alt="{alt}" loading="lazy" decoding="async"></div>')
 
 # ─────────────────────────── 공통 틀
 FONTS = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">\n'
@@ -258,14 +260,17 @@ def art_card(a, lang='ko'):
             + (f'<div class="yr">b. {a["born"]}</div>' if a.get('born') else '') + '</a>')
 
 def work_item(w, lang='ko'):
+    import re as _re
     title = tx(w, 'title', lang) or ''
-    if w.get('image'):
-        pic = wim(w['image'], title or '', '(min-width:1000px) 320px, (min-width:700px) 46vw, 92vw')
-    else:
-        pic = f'<div class="ph" data-ph="{U[lang]["ph_work"]}"></div>'
     who = (nm(w['artist'], lang) + ' ') if w.get('artist') else ''
     t = (f'《{title}》' if lang == 'ko' else f'<i>{title}</i>') if title else ''
     yr = f', {w["year"]}' if w.get('year') else ''
+    head_txt = _re.sub(r'<[^>]+>', '', f'{who}{t}{yr}').strip()
+    sub = ' · '.join(x for x in (tx(w, 'medium', lang) if w.get('medium') else '', tx(w, 'size', lang) if w.get('size') else '') if x)
+    if w.get('image'):
+        pic = wim(w['image'], head_txt, '(min-width:1000px) 320px, (min-width:700px) 46vw, 92vw', alt=title or head_txt, sub=sub)
+    else:
+        pic = f'<div class="ph" data-ph="{U[lang]["ph_work"]}"></div>'
     cap = f'<b>{who}{t}{yr}</b>' if (who or t) else ''
     if w.get('medium'): cap += tx(w, 'medium', lang) + '<br>'
     if w.get('size'): cap += tx(w, 'size', lang) + '<br>'
@@ -378,13 +383,22 @@ def page_exhibition(e, prev, nxt, lang='ko'):
     <h1 class="exh">{title}</h1>
     <div class="who">{esub(e, lang)}<br>{period(e)}{u['ended'] if ph == 'past' else ''}</div>
   </section>'''
-    if h.get('src'):
-        if h.get('mode') == 'poster':
-            fig = img(h['src'], h.get('ratio', '1838/2600'), 'center', title, lazy=False, sizes='(min-width:700px) 400px, 76vw', zoom=title)
-            body += f'<figure class="exfig poster wide">{fig}</figure>'
-        else:
-            fig = img(h['src'], '3/2', h.get('pos', 'center 58%'), title, lazy=False, sizes='(min-width:1000px) 1000px, 100vw', zoom=title)
-            body += f'<figure class="exfig wide">{fig}</figure>'
+    installs = list(e.get('installs') or [])
+    bleed = None
+    if h.get('src') and h.get('mode') != 'poster':
+        bleed = h
+        if h['src'] in installs: installs.remove(h['src'])
+    elif installs and not e.get('no_bleed'):
+        b = e.get('bleed') or installs[0]
+        if b in installs: installs.remove(b)
+        bleed = {'src': b, 'pos': 'center'}
+    if bleed:
+        icap = f'{title} {u["inst_cap"]}'
+        fig = img(bleed['src'], None, bleed.get('pos', 'center 58%'), icap, lazy=False, sizes='100vw', zoom=icap)
+        body += f'<figure class="exfig bleed">{fig}</figure>'
+    if h.get('src') and h.get('mode') == 'poster':
+        fig = img(h['src'], h.get('ratio', '1838/2600'), 'center', title, lazy=False, sizes='(min-width:700px) 400px, 76vw', zoom=title)
+        body += f'<figure class="exfig poster wide{" after-bleed" if bleed else ""}">{fig}</figure>'
     if e.get('stub'):
         links = ''.join(f'<a href="{L(lang, "/artists/" + s + "/")}" class="more">{aname(BYSLUG[s], lang)}</a>'
                         for s in (e.get('artists') or []) if s in BYSLUG)
@@ -393,13 +407,15 @@ def page_exhibition(e, prev, nxt, lang='ko'):
     lead = tx(e, 'lead', lang)
     if lead:
         body += f'<section class="block mid"><p class="lead">{lead}</p></section>'
-    if e.get('works'):
-        body += ('<section class="block wide" style="padding-top:0"><span class="eyebrow">Works</span><div class="works">'
-                 + ''.join(work_item(w, lang) for w in e['works']) + '</div></section>')
-    if e.get('installs'):
+    works = [w for w in (e.get('works') or []) if not w.get('hide')]
+    if works:
+        vw = ' data-viewer' if len(works) >= 3 else ''
+        body += (f'<section class="block wide" style="padding-top:0"><span class="eyebrow">Works</span><div class="works"{vw}>'
+                 + ''.join(work_item(w, lang) for w in works) + '</div></section>')
+    if installs:
         cap = f'{title} {u["inst_cap"]}'
         ivs = ''.join(img(s, '3/2', 'center', cap, cls='bcd'[i % 3], sizes='(min-width:700px) 50vw, 100vw', zoom=cap)
-                      for i, s in enumerate(e['installs']))
+                      for i, s in enumerate(installs))
         credit = nm(e.get('photo_credit') or '', lang)
         note = (f'<p class="note">사진 ⓒ {credit}</p>' if lang == 'ko' else f'<p class="note">Photos ⓒ {credit}</p>') if credit else ''
         body += f'<section class="block tight wide"><span class="eyebrow">Installation Views</span><div class="installs">{ivs}</div>{note}</section>'

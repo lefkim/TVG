@@ -655,3 +655,38 @@ a.r{color:inherit}
 .brandsec .lead{margin-top:0}
 .fcopy .flogo{margin-left:14px;color:inherit;opacity:.55;text-decoration:none}
 .fcopy .flogo:hover{opacity:1}
+
+/* ══ 전시 첫 화면: 설치 전경을 화면 폭 가득 ══ */
+.exfig.bleed{padding:0;margin:26px 0 0;max-width:none}
+.exfig.bleed .ph{border:none;aspect-ratio:3/2;height:auto;background:#EEE}
+@media(min-width:700px){.exfig.bleed .ph{aspect-ratio:auto;height:min(78vh,820px)}}
+.exfig.poster.after-bleed{margin-top:56px}
+
+/* ══ 작품 뷰어: 한 점씩 크게 + 썸네일 줄 ══ */
+.wv{display:grid;grid-template-columns:1fr;gap:18px}
+.wv-stage{position:relative;display:grid;grid-template-columns:1fr;align-items:end;gap:20px}
+.wv-fig{display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.wv-fig img{max-width:100%;max-height:70vh;width:auto;height:auto;transition:opacity .35s}
+.wv-fig img.fade{opacity:0}
+.wv-cap{font-size:11.5px;line-height:1.85;color:var(--muted)}
+.wv-cap b{display:block;color:var(--navy);font-weight:600;font-size:13.5px;font-family:var(--serif);margin-bottom:4px;line-height:1.5}
+.wv-cap .none{color:var(--faint)}
+.wv-n{font-size:10px;letter-spacing:.2em;color:var(--faint);margin-top:12px;font-variant-numeric:tabular-nums}
+.wv-arw{display:none}
+.wv-strip{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+.wv-th{flex:none;width:54px;height:54px;padding:0;border:none;background:#F0F0F3;cursor:pointer;position:relative;opacity:.5;transition:opacity .25s}
+.wv-th img{width:100%;height:100%;object-fit:cover;display:block}
+.wv-th:hover{opacity:.9}
+.wv-th.on{opacity:1}
+.wv-th.on::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;background:var(--navy)}
+@media(min-width:1000px){
+  .wv-stage{grid-template-columns:minmax(0,1fr) 240px;gap:40px}
+  .wv-fig{height:min(66vh,600px);background:#F6F6F8;padding:4%}
+  .wv-fig img{max-height:100%}
+  .wv-th{width:58px;height:58px}
+  .wv-arw{display:block;position:absolute;top:calc(min(66vh,600px)/2 - 20px);width:40px;height:40px;font-size:22px;color:var(--navy);opacity:.45;transition:opacity .2s}
+  .wv-arw:hover{opacity:1}
+  .wv-arw.p{left:-48px}
+  .wv-arw.n{left:calc(100% - 280px + 4px)}
+}
+#lb .cap .sub{display:block;font-weight:400;opacity:.8;margin-top:2px}
