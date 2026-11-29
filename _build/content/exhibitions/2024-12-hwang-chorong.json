@@ -78,50 +78,12 @@
    "medium_en": "Oil on canvas",
    "size": "53×45.5cm",
    "size_en": "53 × 45.5 cm"
-  },
-  {
-   "image": "/images/exhibitions/2024-12-hwang-chorong/work-03.jpg",
-   "artist": "황초롱",
-   "medium": "캔버스에 유채",
-   "medium_en": "Oil on canvas"
-  },
-  {
-   "image": "/images/exhibitions/2024-12-hwang-chorong/work-04.jpg",
-   "artist": "황초롱",
-   "medium": "캔버스에 유채",
-   "medium_en": "Oil on canvas"
-  },
-  {
-   "image": "/images/exhibitions/2024-12-hwang-chorong/work-05.jpg",
-   "artist": "황초롱",
-   "medium": "캔버스에 유채",
-   "medium_en": "Oil on canvas"
-  },
-  {
-   "image": "/images/exhibitions/2024-12-hwang-chorong/work-06.jpg",
-   "artist": "황초롱",
-   "medium": "캔버스에 유채",
-   "medium_en": "Oil on canvas"
-  },
-  {
-   "image": "/images/exhibitions/2024-12-hwang-chorong/work-08.jpg",
-   "artist": "황초롱",
-   "medium": "캔버스에 유채",
-   "medium_en": "Oil on canvas"
-  },
-  {
-   "image": "/images/exhibitions/2024-12-hwang-chorong/work-09.jpg",
-   "artist": "황초롱",
-   "medium": "캔버스에 유채",
-   "medium_en": "Oil on canvas"
   }
  ],
  "installs": [
   "/images/exhibitions/2024-12-hwang-chorong/view-01.jpg",
   "/images/exhibitions/2024-12-hwang-chorong/view-02.jpg",
-  "/images/exhibitions/2024-12-hwang-chorong/view-05.jpg",
-  "/images/exhibitions/2024-12-hwang-chorong/view-03.jpg",
-  "/images/exhibitions/2024-12-hwang-chorong/view-04.jpg"
+  "/images/exhibitions/2024-12-hwang-chorong/view-03.jpg"
  ],
  "hero": {
   "src": "/images/exhibitions/2024-12-hwang-chorong/poster.jpg",
