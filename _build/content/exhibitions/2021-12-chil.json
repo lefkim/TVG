@@ -17,5 +17,51 @@
  "title_en": "Opening Chil 漆",
  "subtitle_en": "Jeong Kwangbok, Invitational Exhibition",
  "lead_en": "Eighteen years of work by an artist who studied Western painting in Korea and then learned lacquer anew at Tsinghua University in China. Having long painted the spaces beyond square frames such as windows and doors, he turns here to the time held in furniture. The new series <i>Portrait of Furniture</i> is at the center; even without knowing the lacquer process, the depth of its color and light comes through. This was the gallery’s winter 2021 exhibition, when it was still in Mullae-dong.",
- "venue_en": "TVG Gallery (Mullae-dong)<br><span class=\"tone\">Room 305, 3F, 28 Mullae-dong 2-ga, Yeongdeungpo-gu, Seoul</span>"
+ "venue_en": "TVG Gallery (Mullae-dong)<br><span class=\"tone\">Room 305, 3F, 28 Mullae-dong 2-ga, Yeongdeungpo-gu, Seoul</span>",
+ "hero": {
+  "src": "/images/exhibitions/2021-12-chil/poster.jpg",
+  "mode": "poster",
+  "ratio": "1181/1181"
+ },
+ "works": [
+  {
+   "image": "/images/exhibitions/2021-12-chil/work-01.jpg",
+   "title": "가구의 초상",
+   "title_en": "Portrait of Furniture",
+   "medium": "옻칠",
+   "medium_en": "Lacquer"
+  },
+  {
+   "image": "/images/exhibitions/2021-12-chil/work-02.jpg",
+   "title": "가구의 초상",
+   "title_en": "Portrait of Furniture",
+   "medium": "옻칠",
+   "medium_en": "Lacquer"
+  },
+  {
+   "image": "/images/exhibitions/2021-12-chil/work-03.jpg",
+   "title": "가구의 초상",
+   "title_en": "Portrait of Furniture",
+   "medium": "옻칠",
+   "medium_en": "Lacquer"
+  },
+  {
+   "image": "/images/exhibitions/2021-12-chil/work-04.jpg",
+   "title": "가구의 초상",
+   "title_en": "Portrait of Furniture",
+   "medium": "옻칠",
+   "medium_en": "Lacquer"
+  }
+ ],
+ "installs": [
+  "/images/exhibitions/2021-12-chil/view-01.jpg",
+  "/images/exhibitions/2021-12-chil/view-02.jpg",
+  "/images/exhibitions/2021-12-chil/view-03.jpg",
+  "/images/exhibitions/2021-12-chil/view-04.jpg",
+  "/images/exhibitions/2021-12-chil/view-05.jpg",
+  "/images/exhibitions/2021-12-chil/view-06.jpg",
+  "/images/exhibitions/2021-12-chil/view-07.jpg",
+  "/images/exhibitions/2021-12-chil/view-08.jpg",
+  "/images/exhibitions/2021-12-chil/view-09.jpg"
+ ]
 }
