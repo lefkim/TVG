@@ -266,7 +266,7 @@ def work_item(w, lang='ko'):
     title = tx(w, 'title', lang) or ''
     who = (nm(w['artist'], lang) + ' ') if w.get('artist') else ''
     t = (f'《{title}》' if lang == 'ko' else f'<i>{title}</i>') if title else ''
-    yr = f', {w["year"]}' if w.get('year') else ''
+    yr = f', {tx(w, "year", lang)}' if w.get('year') else ''
     head_txt = _re.sub(r'<[^>]+>', '', f'{who}{t}{yr}').strip()
     sub = ' · '.join(x for x in (tx(w, 'medium', lang) if w.get('medium') else '', tx(w, 'size', lang) if w.get('size') else '') if x)
     if w.get('image'):

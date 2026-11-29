@@ -1,27 +1,123 @@
 {
- "slug": "2025-06-project-hongsan-2",
- "title_ko": "Project HongSan 紅山 II",
- "subtitle_ko": "김인태 · 김진석 · 권순왕 · 이재숙 · 이혜준 · 전성아",
- "start": "2025-06-27",
- "end": "2025-07-13",
- "type": "group",
- "stub": true,
- "artists": [
-  "kim-intae"
- ],
- "participants": [
-  "kim-intae",
-  "김진석",
-  "권순왕",
-  "이재숙",
-  "이혜준",
-  "전성아"
- ],
- "info": [
-  [
-   "기획",
-   "김인태"
+  "slug": "2025-06-project-hongsan-2",
+  "title_ko": "Project HongSan 紅山 II",
+  "subtitle_ko": "김인태 · 김진석 · 권순왕 · 이재숙 · 이혜준 · 전성아",
+  "start": "2025-06-27",
+  "end": "2025-07-13",
+  "type": "group",
+  "artists": [
+    "kim-intae"
+  ],
+  "participants": [
+    "kim-intae",
+    "김진석",
+    "권순왕",
+    "이재숙",
+    "이혜준",
+    "전성아"
+  ],
+  "info": [
+    [
+      "기획",
+      "김인태"
+    ]
+  ],
+  "subtitle_en": "Kim Intae · Kim Jinseok · Kwon Sunwang · Lee Jaesook · Lee Hyejun · Jeon Sunga",
+  "hero": {
+    "src": "/images/exhibitions/2025-06-project-hongsan-2/view-01.jpg",
+    "mode": "view",
+    "pos": "center 50%"
+  },
+  "installs": [
+    "/images/exhibitions/2025-06-project-hongsan-2/view-02.jpg",
+    "/images/exhibitions/2025-06-project-hongsan-2/view-03.jpg",
+    "/images/exhibitions/2025-06-project-hongsan-2/view-04.jpg",
+    "/images/exhibitions/2025-06-project-hongsan-2/view-05.jpg",
+    "/images/exhibitions/2025-06-project-hongsan-2/view-06.jpg",
+    "/images/exhibitions/2025-06-project-hongsan-2/view-07.jpg"
+  ],
+  "lead_ko": "2023년 첫 전시에 이어 두 번째로 열린 Project HongSan입니다. 홍산문화(紅山文化)를 출발점으로 여섯 작가가 회화, 콜라주, 프린트, 혼합재료 작업을 선보였고, 흑피옥(黑皮玉) 유물 몇 점이 함께 놓였습니다. 기획은 김인태가 맡았습니다.",
+  "lead_en": "The second edition of Project HongSan, following the first in 2023. Starting from the Hongshan culture (紅山文化), six artists showed painting, collage, prints and mixed-media works, displayed alongside several black-skin jade (黑皮玉) artifacts. Curated by Kim Intae.",
+  "works": [
+    {
+      "image": "/images/exhibitions/2025-06-project-hongsan-2/work-kimintae-untitled.jpg",
+      "artist": "김인태",
+      "title": "untitled",
+      "year": "2025",
+      "medium": "종이 콜라주",
+      "medium_en": "Paper collage",
+      "size": "개별 크기",
+      "size_en": "Dimensions variable"
+    },
+    {
+      "image": "/images/exhibitions/2025-06-project-hongsan-2/work-kimjinseok-dot.jpg",
+      "artist": "김진석",
+      "title": "Dot_250421",
+      "year": "2025",
+      "medium": "캔버스 천 위에 UV프린트",
+      "medium_en": "UV print on canvas",
+      "size": "48 × 48 cm"
+    },
+    {
+      "image": "/images/exhibitions/2025-06-project-hongsan-2/work-kwon-rainbow.jpg",
+      "artist": "권순왕",
+      "title": "홍산-무지개",
+      "title_en": "Hongsan – Rainbow",
+      "year": "2025",
+      "medium": "캔버스에 아크릴",
+      "medium_en": "Acrylic on canvas",
+      "size": "71 × 91.5 cm"
+    },
+    {
+      "image": "/images/exhibitions/2025-06-project-hongsan-2/work-kwon-veiled.jpg",
+      "artist": "권순왕",
+      "title": "가려진 지속 - 홍산",
+      "title_en": "Veiled Persistence – Hongsan",
+      "year": "2025",
+      "medium": "캔버스에 아크릴",
+      "medium_en": "Acrylic on canvas",
+      "size": "71 × 91.5 cm"
+    },
+    {
+      "image": "/images/exhibitions/2025-06-project-hongsan-2/work-kwon-drip-a.jpg",
+      "artist": "권순왕",
+      "hide": true
+    },
+    {
+      "image": "/images/exhibitions/2025-06-project-hongsan-2/work-kwon-drip-b.jpg",
+      "artist": "권순왕",
+      "hide": true
+    },
+    {
+      "image": "/images/exhibitions/2025-06-project-hongsan-2/work-lee-cave.jpg",
+      "artist": "이혜준",
+      "title": "cave",
+      "year": "2025",
+      "medium": "나무 위 혼합재료",
+      "medium_en": "Mixed media on wood",
+      "size": "100 × 50 cm"
+    },
+    {
+      "image": "/images/exhibitions/2025-06-project-hongsan-2/work-jeon-soul.jpg",
+      "artist": "전성아",
+      "title": "물건에 깃든 영혼",
+      "title_en": "Souls Dwelling in Objects",
+      "year": "2025",
+      "medium": "캔버스 위 혼합재료",
+      "medium_en": "Mixed media on canvas",
+      "size": "34 × 24 cm",
+      "size_en": "34 × 24 cm"
+    },
+    {
+      "image": "/images/exhibitions/2025-06-project-hongsan-2/work-fish.jpg",
+      "title": "물고기 형상 조각",
+      "title_en": "Fish-shaped carving",
+      "year": "연대 미상",
+      "year_en": "date unknown",
+      "medium": "흑피옥(黑皮玉)",
+      "medium_en": "Black-skin jade (黑皮玉)",
+      "note": "이 물고기 형상 조각은 이번 전시에 함께 소개된 흑피옥(黑皮玉) 유물 중 하나입니다. 등지느러미와 꼬리지느러미의 활달한 곡선 표현은 단단한 물성에 유동적인 조형감을 부여하며, 입과 눈 등 머리 부분 역시 단순하면서도 마치 표정을 지니고 있는 듯 표현되어 있습니다. 이러한 형상은 철기 도구가 없었을 당시의 조건과 고대의 조형감각, 생명력의 표현에 대해 다시 생각하게 합니다.",
+      "note_en": "This fish-shaped carving is one of the black-skin jade (黑皮玉) artifacts shown in the exhibition. The lively curves of the dorsal and tail fins give the hard stone a sense of flowing movement, and the head, with its mouth and eyes, is simple yet seems to carry an expression. The form invites us to reconsider the conditions of a time without iron tools, the ancient sense of form, and the expression of vitality."
+    }
   ]
- ],
- "subtitle_en": "Kim Intae · Kim Jinseok · Kwon Sunwang · Lee Jaesook · Lee Hyejun · Jeon Sunga"
 }
