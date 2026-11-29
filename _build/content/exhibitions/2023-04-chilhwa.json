@@ -23,5 +23,20 @@
  ],
  "title_en": "Chilhwa Bonsaek",
  "subtitle_en": "Contemporary Lacquer from Korea and China",
- "lead_en": "An exchange exhibition of more than forty works by eight lacquer artists from Korea and China. Lacquer goes back to prehistory, and the weight of that tradition is exactly why it has become a field of lively experiment that breaks with material and technique. Set side by side, the two Korean and six Chinese artists show clearly different tendencies. This was the gallery’s last exhibition of 2022."
+ "lead_en": "An exchange exhibition of more than forty works by eight lacquer artists from Korea and China. Lacquer goes back to prehistory, and the weight of that tradition is exactly why it has become a field of lively experiment that breaks with material and technique. Set side by side, the two Korean and six Chinese artists show clearly different tendencies. This was the gallery’s last exhibition of 2022.",
+ "hero": {
+  "src": "/images/exhibitions/2023-04-chilhwa/view-01.jpg",
+  "mode": "view",
+  "pos": "center 55%"
+ },
+ "installs": [
+  "/images/exhibitions/2023-04-chilhwa/view-02.jpg",
+  "/images/exhibitions/2023-04-chilhwa/view-03.jpg",
+  "/images/exhibitions/2023-04-chilhwa/view-04.jpg",
+  "/images/exhibitions/2023-04-chilhwa/view-05.jpg",
+  "/images/exhibitions/2023-04-chilhwa/view-06.jpg",
+  "/images/exhibitions/2023-04-chilhwa/view-07.jpg",
+  "/images/exhibitions/2023-04-chilhwa/view-08.jpg",
+  "/images/exhibitions/2023-04-chilhwa/view-09.jpg"
+ ]
 }

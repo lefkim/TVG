@@ -12,5 +12,206 @@
   "src": "/images/artists/noh-sangdong/portrait-th.jpg",
   "pos": "center 30%"
  },
- "lead_ko": []
+ "lead_ko": [
+  "노상동은 ‘한 일(一)’ 자 하나를 근 50여 년 그어 온 서예가입니다. 자호(自號) ‘한일자’가 그것을 말해 줍니다. 바른 글씨에서 시작해 글자를 깨뜨리고 다시 쌓는 과정을 거쳐, 획을 하나의 점으로까지 되돌려 왔고, 스스로 이를 ‘추상서예’라 불러 왔습니다.",
+  "최근에는 같은 높이의 공중에서 일정한 간격으로 획을 내리긋는 ‘전면화(前面畵, Front Painting)’ 작업을 이어 가고 있습니다. 대구를 중심으로 활동하며, 작품은 국립현대미술관 미술은행과 베링거잉겔하임 컬렉션 등에 소장되어 있습니다."
+ ],
+ "cv": [
+  [
+   "주요 전시",
+   [
+    [
+     "2023",
+     "노상동 회고전, 봉산문화회관, 대구"
+    ],
+    [
+     "2023",
+     "벌판 한복판에 꽃나무 하나가, 테오화랑, 서울"
+    ],
+    [
+     "2022",
+     "먹과빛, 소헌미술관, 대구"
+    ],
+    [
+     "2018",
+     "UAE 미술교류전, 아부다비 국립극장, 아랍에미리트 아부다비"
+    ],
+    [
+     "2017",
+     "오늘의 한국서예, 예술의전당, 서울"
+    ],
+    [
+     "2016",
+     "대구아티스트 線-삶의비용, 대구미술관"
+    ],
+    [
+     "2012",
+     "여수국제아트페스티벌, GS칼텍스 예울마루, 여수"
+    ],
+    [
+     "2011",
+     "대한민국 현대한국화 국제페스티벌, 대구문화예술회관, 대구"
+    ],
+    [
+     "2009",
+     "추상서예, 봉산문화회관, 대구"
+    ],
+    [
+     "2008",
+     "Close To You, 시안미술관, 영천"
+    ],
+    [
+     "2007",
+     "無로부터, 대구문화예술회관, 대구"
+    ],
+    [
+     "2005",
+     "하늘보다 더 높은 땅(구광렬 시∙노상동 화), 클라우스트로 데 소르 후안나 예술대학교, 멕시코시티"
+    ],
+    [
+     "2003",
+     "동양적 사유와 현대미술, 대구문화예술회관, 대구"
+    ],
+    [
+     "2002",
+     "이미지∙텍스트∙타이포, 부산시립미술관, 부산"
+    ],
+    [
+     "2002",
+     "개인전 물파아트센타 개관기념전, 서울"
+    ],
+    [
+     "2001",
+     "개인전 예술의전당 서예관, 서울"
+    ],
+    [
+     "1999",
+     "물파서울국제전, 도올아트센터, 서울"
+    ],
+    [
+     "1997",
+     "물파창립전, 서초갤러리, 서울"
+    ],
+    [
+     "1995",
+     "개인전 서초갤러리, 서울"
+    ],
+    [
+     "1991",
+     "개인전 백악미술관, 서울"
+    ],
+    [
+     "1985",
+     "개인전 태백화랑, 대구"
+    ]
+   ]
+  ]
+ ],
+ "collections": [
+  "국립현대미술관 미술은행",
+  "베링거잉겔하임 컬렉션(Boehringer-Ingelheim Art Collection)",
+  "휘닉스 아일랜드 제주",
+  "대구 영남대학교 법학대학원"
+ ],
+ "collections_en": [
+  "MMCA Art Bank, National Museum of Modern and Contemporary Art, Korea",
+  "Boehringer Ingelheim Art Collection",
+  "Phoenix Island, Jeju",
+  "Yeungnam University Law School, Daegu"
+ ],
+ "cv_en": [
+  [
+   "Selected Exhibitions",
+   [
+    [
+     "2023",
+     "Noh Sangdong Retrospective, Bongsan Cultural Center, Daegu"
+    ],
+    [
+     "2023",
+     "<i>A Single Flowering Tree in the Middle of the Field</i>, TVG Gallery, Seoul"
+    ],
+    [
+     "2022",
+     "<i>Ink and Light</i>, Soheon Art Museum, Daegu"
+    ],
+    [
+     "2018",
+     "UAE Art Exchange, Abu Dhabi National Theatre, UAE"
+    ],
+    [
+     "2017",
+     "<i>Korean Calligraphy Today</i>, Seoul Arts Center"
+    ],
+    [
+     "2016",
+     "Daegu Artist: <i>Line — The Cost of Living</i>, Daegu Art Museum"
+    ],
+    [
+     "2012",
+     "Yeosu International Art Festival, GS Caltex Yeulmaru, Yeosu"
+    ],
+    [
+     "2011",
+     "Korean Contemporary Painting International Festival, Daegu Culture and Arts Center"
+    ],
+    [
+     "2009",
+     "<i>Abstract Calligraphy</i>, Bongsan Cultural Center, Daegu"
+    ],
+    [
+     "2008",
+     "<i>Close To You</i>, Sian Art Museum, Yeongcheon"
+    ],
+    [
+     "2007",
+     "<i>From Nothing</i>, Daegu Culture and Arts Center"
+    ],
+    [
+     "2005",
+     "<i>Earth Higher Than the Sky</i> (poems by Ku Kwang-ryul, paintings by Noh Sangdong), Universidad del Claustro de Sor Juana, Mexico City"
+    ],
+    [
+     "2003",
+     "<i>Eastern Thought and Contemporary Art</i>, Daegu Culture and Arts Center"
+    ],
+    [
+     "2002",
+     "<i>Image · Text · Typo</i>, Busan Museum of Art"
+    ],
+    [
+     "2002",
+     "Solo exhibition, Mulpa Art Center opening exhibition, Seoul"
+    ],
+    [
+     "2001",
+     "Solo exhibition, Calligraphy Art Museum, Seoul Arts Center"
+    ],
+    [
+     "1999",
+     "Mulpa Seoul International Exhibition, Dool Art Center, Seoul"
+    ],
+    [
+     "1997",
+     "Mulpa founding exhibition, Seocho Gallery, Seoul"
+    ],
+    [
+     "1995",
+     "Solo exhibition, Seocho Gallery, Seoul"
+    ],
+    [
+     "1991",
+     "Solo exhibition, Baek-ak Art Museum, Seoul"
+    ],
+    [
+     "1985",
+     "Solo exhibition, Taebaek Gallery, Daegu"
+    ]
+   ]
+  ]
+ ],
+ "lead_en": [
+  "Noh Sangdong is a calligrapher who has drawn the single stroke of 一 (one) for some fifty years; his pen name, Hanilja (“the character one”), says as much. Moving from regular script to breaking characters apart and building them up again, he has brought the stroke back to a single dot—what he calls “abstract calligraphy.”",
+  "His recent work, “Front Painting” (前面畵), lets strokes fall at regular intervals from a fixed height above the surface. Based in Daegu, his work is in collections including the MMCA Art Bank and the Boehringer Ingelheim Art Collection."
+ ]
 }

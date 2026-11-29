@@ -5,7 +5,6 @@
  "start": "2023-10-14",
  "end": "2023-10-27",
  "type": "group",
- "stub": true,
  "artists": [
   "kim-intae"
  ],
@@ -22,5 +21,70 @@
    "김인태"
   ]
  ],
- "subtitle_en": "Kim Intae · Nam Heejo · Lee Jaesook · Lee Taeyong · Lee Hyejun"
+ "subtitle_en": "Kim Intae · Nam Heejo · Lee Jaesook · Lee Taeyong · Lee Hyejun",
+ "hero": {
+  "src": "/images/exhibitions/2023-10-project-hongsan/view-01.jpg",
+  "mode": "view",
+  "pos": "center 55%"
+ },
+ "installs": [
+  "/images/exhibitions/2023-10-project-hongsan/view-02.jpg",
+  "/images/exhibitions/2023-10-project-hongsan/view-03.jpg",
+  "/images/exhibitions/2023-10-project-hongsan/view-04.jpg",
+  "/images/exhibitions/2023-10-project-hongsan/view-05.jpg",
+  "/images/exhibitions/2023-10-project-hongsan/view-06.jpg",
+  "/images/exhibitions/2023-10-project-hongsan/view-07.jpg",
+  "/images/exhibitions/2023-10-project-hongsan/view-08.jpg",
+  "/images/exhibitions/2023-10-project-hongsan/view-09.jpg"
+ ],
+ "lead_ko": "6천 년 전 요하 유역에서 번성한 홍산문화(紅山文化)를 다섯 작가가 각자의 방식으로 다시 읽은 전시입니다. 홍산문화는 옥을 깎아 만든 C자 모양의 용, 옥룡(玉龍)으로 잘 알려져 있고, 전시장 곳곳에 그 C자 형태가 되풀이됩니다. 조각, 회화, 도예, 미디어, 한국화로 작업하는 다섯 사람이 참여했고, 기획은 김인태가 맡았습니다.",
+ "lead_en": "Five artists each reread the Hongshan culture (紅山文化), which flourished in the Liao River basin six thousand years ago. The culture is best known for its jade dragons carved in the shape of a C, and that C recurs throughout the exhibition. The five work across sculpture, painting, ceramics, media and Korean ink painting; the project was curated by Kim Intae.",
+ "works": [
+  {
+   "image": "/images/exhibitions/2023-10-project-hongsan/work-art-in-dragon.jpg",
+   "artist": "김인태",
+   "title": "Art in Dragon",
+   "year": "2023",
+   "medium": "아크릴 판에 종이 콜라주, 실크스크린",
+   "medium_en": "Paper collage, silkscreen on acrylic plate",
+   "size": "50 × 43 × 14 cm"
+  },
+  {
+   "image": "/images/exhibitions/2023-10-project-hongsan/work-love-of-family.jpg",
+   "artist": "남희조",
+   "title": "Love of Family",
+   "year": "2015",
+   "medium": "나무, 금속",
+   "medium_en": "Wood and metal",
+   "size": "91 × 61 × 104 cm"
+  },
+  {
+   "image": "/images/exhibitions/2023-10-project-hongsan/work-dog-bird.jpg",
+   "artist": "이재숙",
+   "title": "Dog Bird",
+   "year": "2022",
+   "medium": "도자",
+   "medium_en": "Ceramic",
+   "size": "44 × 26 × 16 cm"
+  },
+  {
+   "image": "/images/exhibitions/2023-10-project-hongsan/work-drawing.jpg",
+   "artist": "이태용",
+   "title": "드로잉 연작",
+   "title_en": "Drawing series",
+   "year": "2023",
+   "medium": "디지털 드로잉",
+   "medium_en": "Digital drawing",
+   "size": "21 × 29.7 cm"
+  },
+  {
+   "image": "/images/exhibitions/2023-10-project-hongsan/work-creature-us.jpg",
+   "artist": "이혜준",
+   "title": "CREATURE : US",
+   "year": "2023",
+   "medium": "종이에 수묵담채, 혼합재료",
+   "medium_en": "Ink and color on paper, mixed media",
+   "size": "109.1 × 78.8 cm"
+  }
+ ]
 }
