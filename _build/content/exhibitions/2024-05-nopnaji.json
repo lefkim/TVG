@@ -56,5 +56,92 @@
    0,
    19
   ]
- }
+ },
+ "works": [
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-story.jpg",
+   "artist": "김청정",
+   "title": "돌 이야기",
+   "title_en": "Stone Story",
+   "year": "1980",
+   "medium": "브론즈",
+   "medium_en": "Bronze",
+   "size": "73 × 30 × 18 cm"
+  },
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-who.jpg",
+   "artist": "김청정",
+   "title": "나는 누구인가",
+   "title_en": "Who Am I",
+   "year": "1984",
+   "medium": "테라코타",
+   "medium_en": "Terracotta",
+   "size": "28 × 23 × 12 cm"
+  },
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-talk.jpg",
+   "artist": "김청정",
+   "title": "말걸다 연작",
+   "title_en": "Speaking To series",
+   "year": "1990",
+   "medium": "복합재료",
+   "medium_en": "Mixed media",
+   "size": "각 17 × 32 × 17 cm",
+   "size_en": "17 × 32 × 17 cm each"
+  },
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-winA.jpg",
+   "artist": "김청정",
+   "title": "창밖 풍경 A",
+   "title_en": "Landscape Outside the Window A",
+   "year": "1993",
+   "medium": "복합재료",
+   "medium_en": "Mixed media",
+   "size": "50 × 12 × 62 cm"
+  },
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-winB.jpg",
+   "artist": "김청정",
+   "title": "창밖 풍경 B",
+   "title_en": "Landscape Outside the Window B",
+   "year": "1993",
+   "medium": "복합재료",
+   "medium_en": "Mixed media",
+   "size": "50 × 8 × 61 cm"
+  },
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-cycleA.jpg",
+   "artist": "김청정",
+   "title": "순환 A",
+   "title_en": "Circulation A",
+   "year": "1995",
+   "medium": "브론즈",
+   "medium_en": "Bronze",
+   "size": "67 × 20 × 14 cm",
+   "note": "브론즈 조각 작품 〈순환 A〉(1995)는 길고 가는 막대에 세 개의 원판이 꿰어져 있는 형태입니다. 막대는 세워져 있거나 비스듬히 누운 원판의 열십자 구멍을 차례로 통과하여 허공과 만납니다. 이렇듯 무심한 듯한 미완의 궤적이 작품을 둘러싼 환경과 조응하며 완성되는 〈순환〉은 작가의 기본 미학을 잘 보여줍니다. 재료 고유의 단단한 물성이 고도로 정확하고 절제된 표현을 만나 놀랍게도 보는 이를 깊은 사유로 이끄는 힘을 갖습니다. 미니멀리즘 조각의 정수를 보여주는 〈순환〉은 이번 전시에서 두 점이 선보입니다.",
+   "note_en": "<i>Circulation A</i> (1995), a bronze sculpture, consists of three discs threaded onto a long, thin rod. Passing in turn through the cross-shaped holes of discs that stand upright or lie at an angle, the rod meets the open air. Completed as this seemingly casual, unfinished trajectory answers the space around it, <i>Circulation</i> shows the artist's fundamental aesthetic. The hard physicality of the material, meeting a highly precise and restrained expression, has the surprising power to draw the viewer into deep reflection. Two works from the <i>Circulation</i> series, a distillation of minimalist sculpture, are shown in this exhibition."
+  },
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-dice.jpg",
+   "artist": "김청정",
+   "title": "주사위 놀이",
+   "title_en": "Dice Game",
+   "year": "2000",
+   "medium": "대리석, 황동",
+   "medium_en": "Marble, brass",
+   "size": "각 50 × 50 × 50 cm",
+   "size_en": "50 × 50 × 50 cm each"
+  },
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-gold.jpg",
+   "artist": "김청정",
+   "title": "이것은 황금이 아닙니다",
+   "title_en": "This Is Not Gold",
+   "year": "1977 ‘만들어진 돌’, 2010 재해석",
+   "medium": "복합기법",
+   "medium_en": "Mixed technique",
+   "size": "H 19 cm",
+   "year_en": "1977 “Made Stone”, reinterpreted 2010"
+  }
+ ]
 }
