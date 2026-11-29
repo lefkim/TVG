@@ -1,19 +1,44 @@
 {
-  "slug": "2024-03-front-painting",
-  "title_ko": "Front Painting",
-  "subtitle_ko": "노상동",
-  "start": "2024-03-05",
-  "end": "",
-  "type": "solo",
-  "stub": true,
-  "hero": null,
-  "lead_ko": "",
-  "artists": [
-    "noh-sangdong"
-  ],
-  "participants": [],
-  "credits": {},
-  "statement_ko": [],
-  "works": [],
-  "installs": []
+ "slug": "2024-03-front-painting",
+ "title_ko": "Front Painting",
+ "subtitle_ko": "노상동",
+ "start": "2024-03-08",
+ "end": "2024-03-31",
+ "type": "solo",
+ "hero": {
+  "src": "/images/exhibitions/2024-03-front-painting/view_02.jpg",
+  "mode": "view",
+  "pos": "center 55%"
+ },
+ "artists": [
+  "noh-sangdong"
+ ],
+ "works": [
+  {
+   "image": "/images/exhibitions/2024-03-front-painting/work-0to1.jpg",
+   "artist": "노상동",
+   "title": "0 to 1",
+   "year": "2024",
+   "medium": "캔버스에 먹",
+   "size": "90.9 × 72.7 cm"
+  }
+ ],
+ "installs": [
+  "/images/exhibitions/2024-03-front-painting/view_03.jpg",
+  "/images/exhibitions/2024-03-front-painting/view_04.jpg",
+  "/images/exhibitions/2024-03-front-painting/view_08.jpg",
+  "/images/exhibitions/2024-03-front-painting/view_09.jpg",
+  "/images/exhibitions/2024-03-front-painting/view_13.jpg",
+  "/images/exhibitions/2024-03-front-painting/view_17.jpg"
+ ],
+ "photo_credit": "고정균",
+ "participants": [
+  "noh-sangdong"
+ ],
+ "info": [
+  [
+   "사진",
+   "고정균"
+  ]
+ ]
 }

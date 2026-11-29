@@ -1,60 +1,94 @@
 {
-  "name_ko": "테오화랑",
-  "name_en": "TVG",
-  "full_en": "THEODORE VAN GOGH",
-  "opened": "2021-08",
-  "address_ko": "서울특별시 성동구 성수이로6길 11 B1",
-  "address_jibun": "서울특별시 성동구 성수동2가 559-4 B1",
-  "hours": "화 — 일 11:00 — 18:00",
-  "closed": "월요일",
-  "admission": "무료",
-  "tel": "010-2012-8445",
-  "email": "—",
-  "instagram": "—",
-  "state": "none",
-  "nav": [
-    [
-      "exhibitions",
-      "전시",
-      "Exhibitions"
-    ],
-    [
-      "artists",
-      "작가",
-      "Artists"
-    ],
-    [
-      "about",
-      "화랑소개",
-      "About"
-    ],
-    [
-      "visit",
-      "오시는 길",
-      "Visit"
-    ],
-    [
-      "contact",
-      "대관 및 문의",
-      "Contact"
-    ]
+ "url": "https://www.tvggallery.com/",
+ "indexable": true,
+ "name_ko": "테오화랑",
+ "name_en": "TVG Gallery",
+ "og_site_name": "테오화랑 TVG",
+ "footer_name": "테오화랑 · THEODORE VAN GOGH",
+ "copyright_year": "2026",
+ "opened": "2021-08",
+ "address_ko": "서울특별시 성동구 성수이로6길 11 B1",
+ "hours": "화 — 일 11:00 — 18:00",
+ "closed": "월요일",
+ "admission": "무료",
+ "tel": "010-2012-8445",
+ "tel_intl": "+82-10-2012-8445",
+ "email": "lefkimco@gmail.com",
+ "instagram": {
+  "url": "https://instagram.com/tvggallery",
+  "handle": "@tvggallery"
+ },
+ "nav": [
+  [
+   "exhibitions",
+   "전시",
+   "Exhibitions"
   ],
-  "map_naver": "https://naver.me/FSwfGOK9",
-  "map_kakao": "https://kko.to/2fMKs90UsV",
-  "map_google": "https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%B1%EC%88%98%EC%9D%B4%EB%A1%9C6%EA%B8%B8%2011",
-  "transit": {
-    "public": [
-      "(1) 성수역 3번 출구에서 도보 (약 15분 소요)",
-      "(2) 뚝섬역 5번 출구에서 2413 또는 2224 이용,<br>뚝도시장 하차 후 도보 (약 5분 소요)"
-    ],
-    "car": [
-      "네비게이션에 <b>테오화랑</b> 또는 <b>성수이로6길 11</b> 입력"
-    ],
-    "parking": [
-      "100m 인근에 성수2가1동공영주차장이 있습니다.",
-      "<span class=\"tone\">서울 성동구 성덕정길 115</span>"
-    ],
-    "note": "※ 화랑은 건물 지하 1층에 위치해 있습니다. 건물 오른쪽 입구로 들어오세요."
+  [
+   "artists",
+   "작가",
+   "Artists"
+  ],
+  [
+   "about",
+   "화랑소개",
+   "About"
+  ],
+  [
+   "visit",
+   "오시는 길",
+   "Visit"
+  ],
+  [
+   "contact",
+   "대관 문의",
+   "Contact"
+  ]
+ ],
+ "en_pages": [
+  "about"
+ ],
+ "home": {
+  "state": "auto"
+ },
+ "sitemap_lastmod": null,
+ "structured_data": {
+  "@context": "https://schema.org",
+  "@type": "ArtGallery",
+  "name": "테오화랑",
+  "alternateName": [
+   "TVG",
+   "Theodore Van Gogh"
+  ],
+  "url": "https://www.tvggallery.com",
+  "image": "https://www.tvggallery.com/assets/og.png",
+  "telephone": "+82-10-2012-8445",
+  "email": "lefkimco@gmail.com",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "성수이로6길 11 B1",
+   "addressLocality": "성동구",
+   "addressRegion": "서울특별시",
+   "addressCountry": "KR"
   },
-  "tel_intl": "+82-10-2012-8445"
+  "openingHoursSpecification": [
+   {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ],
+    "opens": "11:00",
+    "closes": "18:00"
+   }
+  ],
+  "sameAs": [
+   "https://naver.me/FSwfGOK9",
+   "https://maps.app.goo.gl/UD5Lbp6WxRgEcaCu9"
+  ]
+ }
 }

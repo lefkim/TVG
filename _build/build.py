@@ -1,220 +1,268 @@
 # -*- coding: utf-8 -*-
-"""테오화랑 정적 사이트 생성기 — content/*.json 을 읽어 dist/ 를 만듭니다."""
-import json, os, glob, shutil, re, html
-from PIL import Image
+"""테오화랑 정적 사이트 생성기 (v1.0 · 2026.11 복원판)
 
-SRC_IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'images')
-WIDTHS  = [400, 800, 1400]
-_cache  = {}
+    python3 _build/build.py          → 사이트 폴더(이 _build 의 바로 위)에 페이지를 다시 씁니다.
+    python3 _build/build.py --check  → 쓰지 않고, 바뀔 파일 목록만 보여줍니다.
 
-def derive(src):
-    """원본 1장 → 여러 폭으로 생성하고 srcset 문자열을 돌려준다."""
-    if src in _cache: return _cache[src]
-    rel = src.lstrip('/').replace('images/','',1)
-    ap  = os.path.join(SRC_IMG, rel)
-    if not os.path.exists(ap):
-        _cache[src]=(src,'',0,0); return _cache[src]
-    im = Image.open(ap); W,H = im.size
-    base,ext = os.path.splitext(rel)
-    outs=[]
-    for w in WIDTHS:
-        if w > W and outs: break
-        w = min(w, W)
-        o = f'{base}-{w}.jpg'
-        op = os.path.join(OUT,'images',o)
-        os.makedirs(os.path.dirname(op), exist_ok=True)
-        if not os.path.exists(op):
-            im2 = im.copy(); im2.thumbnail((w, w*4), Image.LANCZOS)
-            im2.convert('RGB').save(op, 'JPEG', quality=80, optimize=True, progressive=True)
-        outs.append((w, '/images/'+o))
-        if w >= W: break
-    srcset = ', '.join(f'{u} {w}w' for w,u in outs)
-    fallback = outs[min(1,len(outs)-1)][1]
-    _cache[src] = (fallback, srcset, W, H)
-    return _cache[src]
+content/      데이터 (JSON) — 고칠 곳은 여기뿐입니다
+images/       새 원본 사진을 넣는 곳 (예: images/exhibitions/<slug>/view-01.jpg)
+images.json   이미지 목록 — 원본 크기와 만들어진 폭(400/800/1400). 자동 갱신됩니다
+templates/    로고·달항아리 SVG
+
+HTML 파일은 직접 고치지 않습니다. 직접 고치면 다음 빌드 때 덮어써집니다.
+404.html · robots.txt · assets/ 는 빌드가 건드리지 않습니다.
+"""
+import json, os, glob, html, sys, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT  = os.path.join(ROOT, '..', 'dist')
-def load(p): return json.load(open(os.path.join(ROOT,'content',p), encoding='utf-8'))
+OUT  = os.path.normpath(os.path.join(ROOT, '..'))
+CHECK = '--check' in sys.argv
+TODAY = os.environ.get('TVG_TODAY') or datetime.date.today().isoformat()
+
+def load(p): return json.load(open(os.path.join(ROOT, 'content', p), encoding='utf-8'))
+def loadall(d): return [json.load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(ROOT, 'content', d, '*.json')))]
 
 SITE   = load('site.json')
 ABOUT  = load('about.json')
+ABOUT_EN = load('about_en.json')
+VISIT  = load('visit.json')
 GUIDE  = load('guide.json')
 RENTAL = load('rental.json')
-EXH    = sorted([json.load(open(f,encoding='utf-8')) for f in glob.glob(ROOT+'/content/exhibitions/*.json')],
-                key=lambda e: e['start'], reverse=True)
-ART    = sorted([json.load(open(f,encoding='utf-8')) for f in glob.glob(ROOT+'/content/artists/*.json')],
-                key=lambda a: a['order'])
+EXH    = sorted(loadall('exhibitions'), key=lambda e: e['start'], reverse=True)
+ART    = sorted(loadall('artists'), key=lambda a: a['order'])
 BYSLUG = {a['slug']: a for a in ART}
-LIVE   = [e for e in EXH if not e.get('stub')]
+BASE   = SITE['url'].rstrip('/')
+LOGO   = open(os.path.join(ROOT, 'templates', 'logo_symbol.svg'), encoding='utf-8').read().strip()
+JAR    = open(os.path.join(ROOT, 'templates', 'jar_path.svg'), encoding='utf-8').read().strip()
 
-TYPE = {'solo':'Solo','duo':'Duo','group':'Group'}
-def fdate(s):
-    if not s: return ''
-    y,m,d = s.split('-'); return f"{y}. {int(m)}. {int(d)}"
-def period(e):
-    a=fdate(e['start']); b=fdate(e.get('end') or '')
-    if not b: return a
-    ys,ms,_=e['start'].split('-'); ye,me,de=e['end'].split('-')
-    return f"{a} — {b}" if ys!=ye else f"{a} — {int(me)}. {int(de)}"
+# ─────────────────────────── 이미지
+MANIFEST_P = os.path.join(ROOT, 'images.json')
+MANIFEST = json.load(open(MANIFEST_P, encoding='utf-8'))
+WIDTHS = [400, 800, 1400]
+_dirty = False
 
-LOGO = open(os.path.join(ROOT,'logo_symbol.html'), encoding='utf-8').read()
+def _derive_new(src):
+    """images.json 에 없는 이미지: _build/images/ 의 원본에서 400/800/1400 을 만든다."""
+    global _dirty
+    from PIL import Image
+    rel = src.lstrip('/').replace('images/', '', 1)
+    base, _ = os.path.splitext(rel)
+    cands = [p for p in glob.glob(os.path.join(ROOT, 'images', base + '.*'))]
+    if not cands:
+        raise SystemExit(f'이미지 원본이 없습니다: _build/images/{rel}')
+    im = Image.open(cands[0]); W, H = im.size
+    outs = []
+    for w in WIDTHS:
+        if w > W and outs: break
+        w = min(w, W)
+        op = os.path.join(OUT, 'images', f'{base}-{w}.jpg')
+        os.makedirs(os.path.dirname(op), exist_ok=True)
+        if not CHECK and not os.path.exists(op):
+            im2 = im.copy(); im2.thumbnail((w, w * 4), Image.LANCZOS)
+            im2.convert('RGB').save(op, 'JPEG', quality=80, optimize=True, progressive=True)
+        outs.append(w)
+        if w >= W: break
+    MANIFEST[src] = {'w': W, 'h': H, 'v': outs}
+    _dirty = True
 
-def img(src, ratio=None, pos='center', alt='', cls='', lazy=True, ph='', sizes='100vw'):
+def variants(src):
+    if src not in MANIFEST: _derive_new(src)
+    m = MANIFEST[src]
+    base = os.path.splitext(src)[0]
+    outs = [(w, f'{base}-{w}.jpg') for w in m['v']]
+    return outs, m['w'], m['h']
+
+def _srcset(outs): return ', '.join(f'{u} {w}w' for w, u in outs)
+def _fallback(outs): return outs[min(1, len(outs) - 1)][1]
+
+def img(src, ratio=None, pos='center', alt='', cls='', lazy=True, ph='', sizes='100vw', zoom=None):
     st = f' style="aspect-ratio:{ratio}"' if ratio else ''
     if not src:
         return f'<div class="ph {cls}"{st} data-ph="{ph}"></div>'
-    best, srcset, W, H = derive(src)
+    outs, W, H = variants(src)
     lz = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    ss = f' srcset="{srcset}" sizes="{sizes}"' if srcset else ''
-    wh = f' width="{W}" height="{H}"' if W else ''
-    return (f'<div class="ph hasim {cls}"{st}>'
-            f'<img class="im" src="{best}"{ss}{wh} alt="{html.escape(alt)}"{lz} '
-            f'style="object-position:{pos}"></div>')
+    z = ''
+    zc = ''
+    if zoom is not None:
+        zc = 'zoomable '
+        z = f' data-full="{outs[-1][1]}" data-cap="{html.escape(zoom, quote=True)}"'
+    return (f'<div class="ph hasim {zc}{cls}"{st}{z}>'
+            f'<img class="im" src="{_fallback(outs)}" srcset="{_srcset(outs)}" sizes="{sizes}" width="{W}" height="{H}" '
+            f'alt="{html.escape(alt, quote=True)}"{lz} style="object-position:{pos}"></div>')
 
-INLINE = False  # True 면 CSS·JS 를 각 페이지에 직접 넣습니다 (assets 폴더 없이도 동작)
-_CSS = _JS = None
-def _load_assets():
-    global _CSS,_JS
-    if _CSS is None:
-        _CSS = open(os.path.join(OUT,'assets','style.css'),encoding='utf-8').read()
-        _JS  = open(os.path.join(OUT,'assets','site.js'),encoding='utf-8').read()
-    return _CSS,_JS
+def wim(src, cap, sizes):
+    outs, W, H = variants(src)
+    a = html.escape(cap, quote=True)
+    return (f'<div class="wim zoomable" data-full="{outs[-1][1]}" data-cap="{a}">'
+            f'<img src="{_fallback(outs)}" srcset="{_srcset(outs)}" sizes="{sizes}" width="{W}" height="{H}" '
+            f'alt="{a}" loading="lazy" decoding="async"></div>')
 
-def head(title, desc, canonical):
-    return f'''<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{html.escape(title)}</title>
-<meta name="description" content="{html.escape(desc)}">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1B2166">
-<meta property="og:title" content="{html.escape(title)}">
-<meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:type" content="website">
-<link rel="canonical" href="{canonical}">
-<link rel="icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-{_style()}
-</head>
-<body>
-<svg style="display:none">{LOGO}</svg>
-'''
+# ─────────────────────────── 공통 틀
+FONTS = ('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">\n'
+         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+         '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">\n')
 
-def header(active=''):
-    items=''
-    for slug,ko,en in SITE['nav']:
-        cls=' class="active"' if slug==active else ''
-        items+=f'    <a href="/{slug}/"{cls} data-ko="{ko}" data-en="{en}">{ko} <em>{en}</em></a>\n'
-    return f'''<header>
-  <div class="util"><span><button id="ko" class="on">KO</button> / <button id="en">EN</button></span></div>
-  <div class="bar">
-    <a href="/" class="logo"><svg><use href="#mark"/></svg><span class="txt" id="logoTxt">테오화랑</span></a>
-    <button class="burger" id="burger" aria-label="메뉴"><i></i><i></i><i></i></button>
-  </div>
-  <nav class="panel" id="panel">
-{items}  </nav>
-</header>
-<main>
-'''
+def head(title, desc, path, lang='ko', alternates=None, extra_style=''):
+    url = BASE + path
+    t = html.escape(title, quote=True); d = html.escape(desc, quote=True)
+    site = SITE['og_site_name'] if lang == 'ko' else SITE['name_en']
+    robots = '' if SITE.get('indexable', True) else '<meta name="robots" content="noindex, nofollow">\n'
+    alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="{BASE + p}">\n' for l, p in (alternates or []))
+    return (f'<!DOCTYPE html>\n<html lang="{lang}">\n<head>\n<meta charset="UTF-8">\n'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+            f'<title>{t}</title>\n<meta name="description" content="{d}">\n{robots}'
+            f'<meta name="theme-color" content="#1B2166">\n'
+            f'<meta property="og:site_name" content="{site}">\n'
+            f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n'
+            f'<meta property="og:type" content="website">\n'
+            f'<meta property="og:locale" content="{"ko_KR" if lang == "ko" else "en_US"}">\n'
+            f'<meta property="og:url" content="{url}">\n'
+            f'<meta property="og:image" content="{BASE}/assets/og.png">\n'
+            f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image:alt" content="{site}">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n'
+            f'<link rel="canonical" href="{url}">\n{alt}'
+            f'<link rel="icon" href="/assets/favicon.svg">\n{FONTS}'
+            f'<link rel="stylesheet" href="/assets/style.css">\n{extra_style}</head>\n<body>\n'
+            f'<svg style="display:none">{LOGO}</svg>\n')
 
-def _style():
-    if INLINE:
-        css,_=_load_assets(); return '<style>'+css+'</style>'
-    return '<link rel="stylesheet" href="/assets/style.css">'
-def _script():
-    if INLINE:
-        _,js=_load_assets(); return '<script>'+js+'</script>'
-    return '<script src="/assets/site.js" defer></script>'
+def header(active='', lang='ko'):
+    items = ''
+    for slug, ko, en in SITE['nav']:
+        href = f'/{slug}/'
+        if lang == 'en' and slug in SITE.get('en_pages', []): href = f'/en/{slug}/'
+        cls = ' class="active"' if slug == active else ''
+        label = en if lang == 'en' else f'{ko} <em>{en}</em>'
+        items += f'    <a href="{href}"{cls} data-ko="{ko}" data-en="{en}">{label}</a>\n'
+    ko_on = ' class="on"' if lang == 'ko' else ''
+    en_on = ' class="on"' if lang == 'en' else ''
+    logo = '<span class="txt en" id="logoTxt">TVG</span>' if lang == 'en' else '<span class="txt" id="logoTxt">테오화랑</span>'
+    return (f'<header>\n  <div class="util"><span><button id="ko"{ko_on}>KO</button> / <button id="en"{en_on}>EN</button></span></div>\n'
+            f'  <div class="bar">\n    <a href="/" class="logo"><svg><use href="#mark"/></svg>{logo}</a>\n'
+            f'    <button class="burger" id="burger" aria-label="메뉴"><i></i><i></i><i></i></button>\n  </div>\n'
+            f'  <nav class="panel" id="panel">\n{items}  </nav>\n</header>\n<main>\n')
 
-FOOT = f'''</main>
-<footer class="site">
-  <div class="fw">
-    <a href="/" class="fl"><svg><use href="#mark"/></svg><b>TVG</b></a>
-    <div class="fname">테오화랑 · {SITE['full_en']}</div>
-    <nav class="fnav">{"".join(f'<a href="/{sl}/">{ko}</a>' for sl,ko,en in SITE['nav'])}</nav>
-    <div class="fcopy">© 2026 TVG</div>
-  </div>
-</footer>
-{_script()}
-</body>
-</html>'''
+def footer(lang='ko'):
+    ig = SITE['instagram']
+    if lang == 'en':
+        links = ''.join(f'<a href="{"/en/" + sl + "/" if sl in SITE.get("en_pages", []) else "/" + sl + "/"}">{en}</a>' for sl, ko, en in SITE['nav'])
+        name = SITE['name_en']
+    else:
+        links = ''.join(f'<a href="/{sl}/">{ko}</a>' for sl, ko, en in SITE['nav'])
+        name = SITE['footer_name']
+    return (f'</main>\n<footer class="site">\n  <div class="fw">\n'
+            f'    <a href="/" class="fl"><svg><use href="#mark"/></svg><b>TVG</b></a>\n'
+            f'    <div class="fname">{name}</div>\n'
+            f'    <nav class="fnav">{links}<a href="{ig["url"]}" target="_blank" rel="noopener" class="ig">{ig["handle"]}</a></nav>\n'
+            f'    <div class="fcopy">© {SITE["copyright_year"]} TVG</div>\n  </div>\n</footer>\n'
+            f'<script src="/assets/site.js" defer></script>\n</body>\n</html>')
 
-def write(path, title, desc, body, active=''):
-    d=os.path.join(OUT, path.strip('/'))
-    os.makedirs(d, exist_ok=True)
-    url='https://tvg.example/'+path.strip('/')+('/' if path.strip('/') else '')
-    open(os.path.join(d,'index.html'),'w',encoding='utf-8').write(
-        head(title,desc,url)+header(active)+body+FOOT)
+WRITTEN = []
+def write(path, html_text):
+    """path: '/exhibitions/x/' 형태"""
+    rel = path.strip('/')
+    fp = os.path.join(OUT, rel, 'index.html') if rel else os.path.join(OUT, 'index.html')
+    old = open(fp, encoding='utf-8').read() if os.path.exists(fp) else None
+    if old != html_text:
+        WRITTEN.append(path)
+        if not CHECK:
+            os.makedirs(os.path.dirname(fp), exist_ok=True)
+            open(fp, 'w', encoding='utf-8').write(html_text)
+
+def page(path, title, desc, body, active='', **kw):
+    lang = kw.get('lang', 'ko')
+    write(path, head(title, desc, path, lang, kw.get('alternates'), kw.get('extra_style', ''))
+          + header(active, lang) + body + footer(lang))
+    SITEMAP.append(path)
+
+SITEMAP = []
+
+# ─────────────────────────── 날짜
+TYPE = {'solo': 'Solo', 'duo': 'Duo', 'group': 'Group'}
+def fdate(s):
+    y, m, d = s.split('-'); return f"{y}. {int(m)}. {int(d)}"
+def period(e):
+    a = fdate(e['start']); b = e.get('end')
+    if not b: return a
+    ys = e['start'][:4]; ye, me, de = b.split('-')
+    return f"{a} — {fdate(b)}" if ys != ye else f"{a} — {int(me)}. {int(de)}"
+def phase(e):
+    if e['start'] > TODAY: return 'upcoming'
+    if e.get('end') and e['end'] < TODAY: return 'past'
+    return 'current'
+STATUS = {'past': 'Past Exhibition', 'current': 'Current Exhibition', 'upcoming': 'Upcoming Exhibition'}
+
+def tbl(rows, nl=False):
+    sep = '\n   ' if nl else ''
+    out = '<div class="tbl">' + ''.join(f'{sep}<div class="r"><div class="k">{k}</div><div class="v">{v}</div></div>' for k, v in rows) + '</div>'
+    return out
 
 # ─────────────────────────── 부품
 def exh_row(e):
     return (f'<a href="/exhibitions/{e["slug"]}/" class="arc-row">'
             f'<div class="top"><span class="yr">{period(e)}</span>'
-            f'<span class="ty">{TYPE.get(e["type"],"")}</span></div>'
+            f'<span class="ty">{TYPE.get(e["type"], "")}</span></div>'
             f'<div class="ti">{e["title_ko"]}</div>'
             f'<div class="ar">{e.get("subtitle_ko") or ""}</div></a>')
 
-def exh_card(e):
-    href=f"/exhibitions/{e['slug']}/"
-    hero=e.get('hero') or {}
-    thumb=img(hero.get('src'), '4/3', hero.get('pos','center 40%'), e['title_ko'], ph='',
-              sizes='(min-width:1000px) 460px, (min-width:700px) 33vw, 110px')
-    y,m,_=e['start'].split('-')
-    return (f'<a href="{href}" class="exh-card">{thumb}<div>'
-            f'<div class="tag"><span>{period(e)}</span><span class="ty">{TYPE.get(e["type"],"")}</span></div>'
-            f'<h3>{e["title_ko"]}</h3>'
-            f'<div class="sub">{e.get("subtitle_ko") or ""}</div></div></a>')
-
 def art_card(a):
-    return (f'<a href="/artists/{a["slug"]}/" class="art-card">'
-            f'{img(a.get("portrait"),"3/4",a.get("portrait_pos","center 28%"),a["name_ko"],ph="인물",sizes="(min-width:700px) 25vw, 50vw")}'
+    p = a.get('card') or {}
+    pic = img(p.get('src'), '3/4', p.get('pos', 'center 28%'), a['name_ko'], ph='인물',
+              sizes='(min-width:700px) 25vw, 50vw')
+    return (f'<a href="/artists/{a["slug"]}/" class="art-card">{pic}'
             f'<div class="kn">{a["name_ko"]}</div><div class="en">{a["name_en"]}</div>'
-            f'<div class="yr">b. {a["born"] or "19··"}</div></a>')
+            + (f'<div class="yr">b. {a["born"]}</div>' if a.get('born') else '') + '</a>')
 
-def works_grid(works):
-    out='<div class="works">'
-    for i,w in enumerate(works):
-        cap=f'<b>{w.get("artist","")+" " if w.get("artist") else ""}《{w["title"]}》, {w["year"]}</b>'
-        if w.get('medium'): cap+=w['medium']+'<br>'
-        if w.get('size'):   cap+=w['size']+'<br>'
-        if w.get('collection'): cap+=f'<span class="coll">{w["collection"]}</span><br>'
-        cap+='<a href="/contact/" class="inq">문의하기</a>'
-        out+=f'<div class="work">{img(w.get("image"),"4/5","center",w["title"],cls="bcd"[i%3],ph="작품")}<div class="cap">{cap}</div></div>'
-    return out+'</div>'
+def work_item(w):
+    if w.get('image'):
+        pic = wim(w['image'], w['title'], '(min-width:1000px) 320px, (min-width:700px) 46vw, 92vw')
+    else:
+        pic = '<div class="ph" data-ph="작품"></div>'
+    who = (w['artist'] + ' ') if w.get('artist') else ''
+    cap = f'<b>{who}《{w["title"]}》, {w["year"]}</b>'
+    if w.get('medium'): cap += w['medium'] + '<br>'
+    if w.get('size'): cap += w['size'] + '<br>'
+    if w.get('collection'): cap += f'<span class="coll">{w["collection"]}</span><br>'
+    return f'<div class="work">{pic}<div class="cap">{cap}</div></div>'
 
-def tbl(rows):
-    return '<div class="tbl">'+''.join(
-        f'<div class="r"><div class="k">{k}</div><div class="v">{v}</div></div>' for k,v in rows)+'</div>'
+def cv_block(title, rows):
+    lis = ''.join(f'<li><span>{y}</span>{t}</li>' for y, t in rows)
+    return f'<div class="cv-block"><h4>{title}</h4><ul>{lis}</ul></div>'
 
 # ─────────────────────────── 페이지
 def page_home():
-    st=SITE.get('state','none'); cur=LIVE[0] if LIVE else None
-    if st=='none':
-        hero=f'''<div class="notice"><span class="nbadge">준비 중</span>
-    <span>다음 전시를 준비하고 있습니다. 일정이 정해지면 이곳과 <b>인스타그램</b>에 안내드립니다.</span></div>
-  <div class="prep">
-    <svg class="jar" viewBox="0 0 240 244" role="img" aria-label="달항아리">{JARPATH}</svg>
-    <div class="prep-txt">다음 전시를 준비하고 있습니다</div>
-    <div class="prep-sub">NEXT EXHIBITION IN PREPARATION</div>
-    <div class="btn2" style="justify-content:center">
-      <a href="/exhibitions/" class="more">지난 전시</a><a href="/artists/" class="more">작가</a></div>
-  </div>'''
+    st = SITE['home'].get('state', 'auto')
+    cur = next((e for e in EXH if phase(e) == 'current'), None)
+    nxt = next((e for e in reversed(EXH) if phase(e) == 'upcoming'), None)
+    if st == 'auto': st = 'current' if cur else ('upcoming' if nxt else 'none')
+    ig = SITE['instagram']['url']
+    if st == 'none':
+        hero = (f'<div class="notice"><span class="nbadge">준비 중</span>\n'
+                f'    <span>다음 전시를 준비하고 있습니다. 일정이 정해지면 이곳과 <a href="{ig}" target="_blank" rel="noopener"><b>인스타그램</b></a>에 안내드립니다.</span></div>\n'
+                f'  <div class="prep">\n    <svg class="jar" viewBox="0 0 240 244" role="img" aria-label="달항아리">{JAR}</svg>\n'
+                f'    <div class="prep-txt">다음 전시를 준비하고 있습니다</div>\n'
+                f'    <div class="prep-sub">NEXT EXHIBITION IN PREPARATION</div>\n'
+                f'    <div class="btn2" style="justify-content:center">\n'
+                f'      <a href="/exhibitions/" class="more">지난 전시</a><a href="/artists/" class="more">작가</a></div>\n  </div>')
     else:
-        h=cur['hero'] or {}
-        hero=f'''<div class="hero">{img(h.get('src'),None,h.get('pos','center 62%'),cur['title_ko'],lazy=False)}
-    <div class="hero-meta wide"><div class="status">Current Exhibition</div>
-      <h1 class="exh">{cur['title_ko']}</h1>
-      <div class="who">{cur.get('subtitle_ko','')}<br>{period(cur)}</div>
-      <a href="/exhibitions/{cur['slug']}/" class="more mt">전시 보기</a></div></div>'''
-    arts=''.join(art_card(a) for a in ART[:4])
-    cards=''.join(exh_row(e) for e in EXH[:5])
-    body=f'''<div class="home{' st-none' if st=='none' else ''}">
+        e = cur if st == 'current' else nxt
+        h = e.get('hero') or {}
+        notice = ''
+        if st == 'upcoming':
+            notice = (f'<div class="notice"><span class="nbadge">예정</span>\n'
+                      f'    <span>다음 전시 《{e["title_ko"]}》 · {fdate(e["start"])} 개막</span></div>\n  ')
+        hero = (f'{notice}<div class="hero">{img(h.get("src"), None, h.get("pos", "center 62%"), e["title_ko"], lazy=False)}\n'
+                f'    <div class="hero-meta wide"><div class="status">{STATUS[phase(e)].replace(" Exhibition", "")} Exhibition</div>\n'
+                f'      <h1 class="exh">{e["title_ko"]}</h1>\n'
+                f'      <div class="who">{e.get("subtitle_ko", "")}<br>{period(e)}</div>\n'
+                f'      <a href="/exhibitions/{e["slug"]}/" class="more mt">전시 보기</a></div></div>')
+    arts = ''.join(art_card(a) for a in ART[:4])
+    rows = ''.join(exh_row(e) for e in EXH[:5])
+    lead = ABOUT['paras'][0].split(ABOUT['home_lead_cut'])[0].strip()
+    visit = tbl([('주소', SITE['address_ko']), ('시간', SITE['hours']), ('휴관', SITE['closed']), ('관람료', SITE['admission'])])
+    ld = json.dumps(SITE['structured_data'], ensure_ascii=False)
+    body = f'''<div class="home{' st-none' if st == 'none' else ''}">
   <div class="h-wrap">{hero}</div>
   <section class="block wide sec-art">
     <div class="head-row"><span class="eyebrow">Artists</span><a href="/artists/" class="more">전체</a></div>
@@ -222,274 +270,284 @@ def page_home():
   </section>
   <section class="block wide sec-exh">
     <div class="head-row"><span class="eyebrow">Exhibitions</span><a href="/exhibitions/" class="more">전체</a></div>
-    <div class="arc">{cards}</div>
+    <div class="arc">{rows}</div>
   </section>
   <section class="block tight mid sec-about">
     <span class="eyebrow">About</span>
-    <p class="lead">{ABOUT['paras'][0].split('이러한 화랑명')[0].strip()}</p>
+    <p class="lead">{lead}</p>
     <a href="/about/" class="more mt">화랑 소개</a>
   </section>
   <section class="block wide sec-visit">
     <span class="eyebrow">Visit</span>
-    {tbl([('주소',SITE['address_ko']),('시간',SITE['hours']),('휴관',SITE['closed']),('관람료',SITE['admission'])])}
+    {visit}
     <a href="/visit/" class="more mt">오시는 길</a>
   </section>
-</div>'''
-    write('', '테오화랑 TVG', f"테오화랑 · {SITE['address_ko']} · {SITE['opened']} 개관", body)
+</div><script type="application/ld+json">{ld}</script>'''
+    page('/', SITE['og_site_name'], f"테오화랑 · {SITE['address_ko']} · {SITE['opened']} 개관", body)
 
 def page_exhibitions():
-    rows=''.join(exh_row(e) for e in EXH)
-    body=f'''<section class="block wide">
+    rows = ''.join(exh_row(e) for e in EXH)
+    body = f'''<section class="block wide">
   <h1 class="pg">전시 &nbsp;EXHIBITIONS</h1>
   <div class="arc">{rows}</div>
-  <p class="note">2021년 8월 개관 이후의 전시를 동일한 형식으로 보관합니다. 지난 전시도 현재 전시와 같은 구성으로 유지되며, 축소되거나 삭제되지 않습니다.</p>
 </section>'''
-    write('exhibitions','전시 — 테오화랑','테오화랑 전시 아카이브', body, 'exhibitions')
+    page('/exhibitions/', '전시 — 테오화랑', '테오화랑 전시 아카이브', body, 'exhibitions')
 
 def page_exhibition(e, prev, nxt):
-    h=e.get('hero') or {}
-    ended = bool(e.get('end'))
-    body=f'''<section class="ex-head wide">
-    <div class="status past">{'Past Exhibition' if ended else 'Exhibition'}</div>
+    ph = phase(e)
+    h = e.get('hero') or {}
+    body = f'''<section class="ex-head wide">
+    <div class="status past">{STATUS[ph]}</div>
     <h1 class="exh">{e['title_ko']}</h1>
-    <div class="who">{e.get('subtitle_ko') or ''}<br>{period(e)}{' · 종료' if ended else ''}</div>
+    <div class="who">{e.get('subtitle_ko') or ''}<br>{period(e)}{' · 종료' if ph == 'past' else ''}</div>
   </section>'''
     if h.get('src'):
-        if h.get('mode')=='poster':
-            fig=img(h['src'],'1838/2600','center',e['title_ko'],lazy=False,
-                    sizes='(min-width:700px) 400px, 76vw')
-            body+=f'<figure class="exfig poster wide">{fig}</figure>'
+        if h.get('mode') == 'poster':
+            fig = img(h['src'], '1838/2600', 'center', e['title_ko'], lazy=False,
+                      sizes='(min-width:700px) 400px, 76vw', zoom=e['title_ko'])
+            body += f'<figure class="exfig poster wide">{fig}</figure>'
         else:
-            fig=img(h['src'],'3/2',h.get('pos','center 58%'),e['title_ko'],lazy=False,
-                    sizes='(min-width:1000px) 1000px, 100vw')
-            body+=f'<figure class="exfig wide">{fig}</figure>'
+            fig = img(h['src'], '3/2', h.get('pos', 'center 58%'), e['title_ko'], lazy=False,
+                      sizes='(min-width:1000px) 1000px, 100vw', zoom=e['title_ko'])
+            body += f'<figure class="exfig wide">{fig}</figure>'
     if e.get('stub'):
-        who=' · '.join(e.get('participants') or []) or (e.get('subtitle_ko') or '')
-        links=''.join(f'<a href="/artists/{s}/" class="more">{BYSLUG[s]["name_ko"]}</a>'
-                      for s in (e.get('artists') or []) if s in BYSLUG)
-        body+=(f'<section class="block mid"><div class="prep-box">'
-               f'<p>이 전시의 기록을 정리하고 있습니다.</p>'
-               + (f'<p class="w">참여 작가 &nbsp;{who}</p>' if who else '')
-               + (f'<div class="btn2">{links}</div>' if links else '')
-               + '</div></section>')
+        links = ''.join(f'<a href="/artists/{s}/" class="more">{BYSLUG[s]["name_ko"]}</a>'
+                        for s in (e.get('artists') or []) if s in BYSLUG)
+        body += ('<section class="block mid"><div class="prep-box"><p>이 전시의 기록을 정리하고 있습니다.</p>'
+                 + (f'<div class="btn2">{links}</div>' if links else '') + '</div></section>')
     if e.get('lead_ko'):
-        body+=f'<section class="block mid"><p class="lead">{e["lead_ko"]}</p></section>'
+        body += f'<section class="block mid"><p class="lead">{e["lead_ko"]}</p></section>'
     if e.get('works'):
-        body+=f'<section class="block wide" style="padding-top:0"><span class="eyebrow">Works</span>{works_grid(e["works"])}</section>'
+        body += ('<section class="block wide" style="padding-top:0"><span class="eyebrow">Works</span><div class="works">'
+                 + ''.join(work_item(w) for w in e['works']) + '</div></section>')
     if e.get('installs'):
-        ivs=''.join(img(s,'3/2','center','설치 전경',cls='bcd'[i%3],sizes='(min-width:700px) 50vw, 100vw') for i,s in enumerate(e['installs']))
-        body+=f'<section class="block tight wide"><span class="eyebrow">Installation Views</span><div class="installs">{ivs}</div><p class="note">사진 ⓒ {e["credits"].get("사진","—")}</p></section>'
-    # 작가 (서문이 없을 때 이 자리가 증거를 대신함)
-    linked=[BYSLUG[s] for s in e.get('artists',[]) if s in BYSLUG]
-    for a in linked:
-        cv=a['cv'].get('주요 이력',[])
-        lis=''.join(f'<li><span>{y}</span>{t}</li>' for y,t in cv)
-        col=''.join(f'<li><span>—</span>{c}</li>' for c in a['collections'])
-        pub=''.join(f'<li><span>—</span>{c}</li>' for c in a['public_works'][:4])
-        body+=f'''<section class="block tight mid"><span class="eyebrow">작가</span>
-  <div class="two"><div>
-    <h3 class="a-nm">{a['name_ko']}</h3><div class="a-en">{a['name_en']}</div>
-    <div class="cv-block"><h4>주요 이력</h4><ul>{lis}</ul></div>
-    <a href="/artists/{a['slug']}/" class="more">작가 페이지</a></div>
-  <div><div class="cv-block"><h4>미술관 소장</h4><ul>{col}</ul></div>
-       <div class="cv-block"><h4>공공 설치</h4><ul>{pub}</ul></div></div></div>
-  {'<p class="note">이 전시에는 서문이 없었습니다. 화랑이 설명하는 대신 이력과 소장처를 놓아둡니다.</p>' if not e.get('statement_ko') else ''}
-</section>'''
-    if e.get('statement_ko'):
-        ps=''.join(f'<p>{t}</p>' for t in e['statement_ko'])
-        by=f'<div class="by">글 · {e["statement_author"]}</div>' if e.get('statement_author') else ''
-        body+=f'<section class="block narrow stmt"><span class="eyebrow" style="border-top:none;padding-top:0">서문</span>{ps}{by}</section>'
-    rows=[('기간',period(e)),('장소','테오화랑')]
-    if e.get('participants'): rows.append(('참여작가',' · '.join(e['participants'])))
-    if linked: rows.append(('참여작가',' · '.join(a['name_ko'] for a in linked)))
-    for k,v in (e.get('credits') or {}).items(): rows.append((k,v))
-    if not e.get('stub'):
-        body+=f'''<section class="block tight mid"><span class="eyebrow">전시 정보</span>{tbl(rows)}
-  <p class="note">참여 작가·기획·디자인·사진·후원을 빠짐없이 적습니다. 격은 규모가 아니라 완결성에서 나옵니다.</p></section>'''
+        cap = f'{e["title_ko"]} 설치 전경'
+        ivs = ''.join(img(s, '3/2', 'center', cap, cls='bcd'[i % 3], sizes='(min-width:700px) 50vw, 100vw', zoom=cap)
+                      for i, s in enumerate(e['installs']))
+        credit = (e.get('photo_credit') or '')
+        note = f'<p class="note">사진 ⓒ {credit}</p>' if credit else ''
+        body += f'<section class="block tight wide"><span class="eyebrow">Installation Views</span><div class="installs">{ivs}</div>{note}</section>'
+    for s in e.get('artist_sections') or []:
+        a = BYSLUG[s]
+        pub = a.get('public_works', [])[:4]
+        body += (f'<section class="block tight mid"><span class="eyebrow">작가</span><div class="two"><div>'
+                 f'<h3 class="a-nm">{a["name_ko"]}</h3><div class="a-en">{a["name_en"]}</div>'
+                 f'{cv_block("주요 이력", a.get("highlights", []))}'
+                 f'<a href="/artists/{a["slug"]}/" class="more">작가 페이지</a></div><div>'
+                 f'{cv_block("미술관 소장", [("—", c) for c in a.get("collections", [])])}'
+                 f'{cv_block("공공 설치", [("—", c) for c in pub])}</div></div></section>')
+    if e.get('statement_html'):
+        body += f'<section class="block narrow stmt"><span class="eyebrow" style="border-top:none;padding-top:0">서문</span>{e["statement_html"]}</section>'
+    elif e.get('statement_ko'):
+        ps = ''.join(f'<p>{t}</p>' for t in e['statement_ko'])
+        by = f'<div class="by">글 · {e["statement_author"]}</div>' if e.get('statement_author') else ''
+        if e.get('statement_notes'):
+            by += '<div class="stnote">' + ''.join(f'<p class="nt">{n}</p>' for n in e['statement_notes']) + '</div>'
+        body += f'<section class="block narrow stmt"><span class="eyebrow" style="border-top:none;padding-top:0">서문</span>{ps}{by}</section>'
+    venue = e.get('venue_html') or '테오화랑'
+    rows = [('기간', period(e)), ('장소', venue)]
+    who = []
+    for p in e.get('participants') or []:
+        who.append(f'<a href="/artists/{p}/">{BYSLUG[p]["name_ko"]}</a>' if p in BYSLUG else p)
+    if who: rows.append(('참여작가', ' · '.join(who)))
+    rows += [tuple(r) for r in e.get('info') or []]
+    body += f'<section class="block tight mid"><span class="eyebrow">전시 정보</span>{tbl(rows)}</section>'
     def exlink(x, side):
         if not x: return '<span></span>'
-        lab='이전 전시' if side=='prev' else '다음 전시'
-        ar='←' if side=='prev' else '→'
-        cls='exl'+(' r' if side=='next' else '')
-        t=f'<span class="l">{ar} {lab}</span><span class="t">{x["title_ko"]}</span><span class="d">{x["start"][:4]}</span>'
-        return f'<a href="/exhibitions/{x["slug"]}/" class="{cls}">{t}</a>'
-    body+=('<section class="block tight wide"><div class="exnav">'
-           + exlink(prev,'prev') + exlink(nxt,'next') + '</div></section>')
-    write(f'exhibitions/{e["slug"]}', f'{e["title_ko"]} — 테오화랑',
-          (e.get('lead_ko') or e.get('subtitle_ko') or '')[:120], body, 'exhibitions')
+        lab = '이전 전시' if side == 'prev' else '다음 전시'
+        ar = '←' if side == 'prev' else '→'
+        cls = 'exl' + (' r' if side == 'next' else '')
+        return (f'<a href="/exhibitions/{x["slug"]}/" class="{cls}"><span class="l">{ar} {lab}</span>'
+                f'<span class="t">{x["title_ko"]}</span><span class="d">{x["start"][:4]}</span></a>')
+    body += ('<section class="block tight wide"><div class="exnav">'
+             + exlink(prev, 'prev') + exlink(nxt, 'next') + '</div></section>')
+    desc = (e.get('lead_ko') or e.get('subtitle_ko') or '')[:120]
+    page(f'/exhibitions/{e["slug"]}/', f'{e["title_ko"]} — 테오화랑', desc, body, 'exhibitions')
 
 def page_artists():
-    body=f'''<section class="block wide">
+    body = f'''<section class="block wide">
   <h1 class="pg">작가 &nbsp;ARTISTS</h1>
   <div class="art-grid">{''.join(art_card(a) for a in ART)}</div>
-  <p class="note">매체나 장르로 나누지 않습니다. 분류가 밀어낸 작업을 동시대 미술의 한복판으로 데려오는 것이 화랑이 하는 일이므로, 사이트가 다시 분류하지 않습니다.</p>
 </section>'''
-    write('artists','작가 — 테오화랑','테오화랑과 함께하는 작가들', body, 'artists')
+    page('/artists/', '작가 — 테오화랑', '테오화랑과 함께하는 작가들', body, 'artists')
 
 def page_artist(a):
-    mine=[e for e in EXH if a['slug'] in (e.get('artists') or [])]
-    thin = not (a['lead_ko'] or a['works'] or a['cv'])
-    if a.get('portrait'):
-        pic=img(a.get('portrait_large') or a.get('portrait'),'4/3',a.get('portrait_pos','center 22%'),
-                a['name_ko'],lazy=False,sizes='(min-width:700px) 360px, 100vw')
-        credit=f'<p class="note" style="margin-top:20px">사진 ⓒ {a["photo_credit"]}</p>'
+    mine = [e for e in EXH if a['slug'] in (e.get('artists') or [])]
+    p = a.get('portrait') or {}
+    if p.get('src'):
+        pic = img(p['src'], '4/3', p.get('pos', 'center 22%'), a['name_ko'], lazy=False,
+                  sizes='(min-width:700px) 360px, 100vw')
     else:
-        pic=''; credit=''
-    lead = '<p class="lead">'+a['lead_ko']+'</p>' if a['lead_ko'] else ''
-    if thin:
-        prep = ('<p class="prep-note">이 작가의 프로필을 준비하고 있습니다.'
-                + (' 아래 전시에서 작업을 보실 수 있습니다.' if mine else '')+'</p>')
-    else:
-        prep = ''
-    head_=f'''<section class="block wide" style="padding-top:34px"><div class="art-head{'' if pic else ' nopic'}">
+        pic = ''
+    lead = ''.join(f'<p class="lead">{t}</p>' for t in a.get('lead_ko') or [])
+    if not lead:
+        lead = ('<p class="prep-note">이 작가의 프로필을 준비하고 있습니다.'
+                + (' 아래 전시에서 작업을 보실 수 있습니다.' if mine else '') + '</p>')
+    if a.get('cv_pdf'):
+        lead += f'<div class="cvrow"><a href="{a["cv_pdf"]}" class="more dl" download>CV 내려받기 (PDF)</a></div>'
+    body = f'''<section class="block wide" style="padding-top:34px"><div class="art-head{'' if pic else ' nopic'}">
   {pic}
   <div><h1 class="exh" style="margin-bottom:6px">{a['name_ko']}</h1>
     <div class="a-en2">{a['name_en']}</div>
-    {lead}{prep}{credit}</div>
+    {lead}</div>
 </div></section>'''
-    body=head_
-    if a['works']:
-        body+=f'<section class="block wide" style="padding-top:0"><span class="eyebrow">Works</span>{works_grid(a["works"])}</section>'
+    if a.get('works'):
+        body += ('<section class="block wide" style="padding-top:0"><span class="eyebrow">Works</span><div class="works">'
+                 + ''.join(work_item(w) for w in a['works']) + '</div></section>')
     if mine:
-        rows=''.join(f'<div class="r"><span>{e["start"][:4]}</span><span>《{e["title_ko"]}》</span>'
-                     f'<span>{TYPE.get(e["type"],"")}</span></div>' for e in mine)
-        body+=f'''<section class="block tight mid"><span class="eyebrow">테오화랑과 함께한 전시</span>
-  <div class="together">{rows}</div>
-  <p class="note">전시 데이터에서 자동 생성됩니다. 이 섹션이 지속 관계의 유일한 물증입니다.</p></section>'''
-    if a['collections'] or a['public_works']:
-        col=''.join(f'<li><span>—</span>{c}</li>' for c in a['collections'])
-        pub=''.join(f'<li><span>—</span>{c}</li>' for c in a['public_works'])
-        body+=f'''<section class="block tight mid"><span class="eyebrow">소장 · 설치</span><div class="two">
-  <div class="cv-block"><h4>미술관 소장</h4><ul>{col}</ul></div>
-  <div class="cv-block"><h4>공공 설치</h4><ul>{pub}</ul></div></div>
-  <p class="note">미술관 소장과 공공 설치는 성격이 달라 나누어 표기했습니다.</p></section>'''
-    if a['cv']:
-        blocks=''
-        for k,v in a['cv'].items():
-            if k=='주요 이력': continue
-            lis=''.join(f'<li><span>{y}</span>{t}</li>' for y,t in v)
-            blocks+=f'<div class="cv-block"><h4>{k}</h4><ul>{lis}</ul></div>'
-        body+=f'<section class="block tight mid"><span class="eyebrow">CV</span><div class="two">{blocks}</div></section>'
-    write(f'artists/{a["slug"]}', f'{a["name_ko"]} — 테오화랑',
-          (a['lead_ko'] or f"{a['name_ko']} {a['name_en']}")[:120], body, 'artists')
+        rows = ''.join(f'<a class="r" href="/exhibitions/{e["slug"]}/"><span>{e["start"][:4]}</span>'
+                       f'<span>《{e["title_ko"]}》</span><span>{TYPE.get(e["type"], "")}</span></a>' for e in mine)
+        body += f'<section class="block tight mid"><span class="eyebrow">테오화랑과 함께한 전시</span>\n  <div class="together">{rows}</div></section>'
+    if a.get('collections') or a.get('public_works'):
+        body += ('<section class="block tight mid"><span class="eyebrow">소장 · 설치</span><div class="two">\n  '
+                 + cv_block('미술관 소장', [('—', c) for c in a.get('collections', [])]) + '\n  '
+                 + cv_block('공공 설치', [('—', c) for c in a.get('public_works', [])]) + '</div></section>')
+    if a.get('press'):
+        rows = ''
+        for pr in a['press']:
+            ti = pr['title']
+            if pr.get('url'): ti = f'<a href="{pr["url"]}" target="_blank" rel="noopener">{ti}</a>'
+            rows += (f'<div class="pr-row"><div class="top"><span class="dt">{pr["date"]}</span>'
+                     f'<span class="ou">{pr["outlet"]}</span></div><div class="ti">{ti}</div></div>')
+        body += f'<section class="block tight mid"><span class="eyebrow">Media &amp; Press</span><div class="press">{rows}</div></section>'
+    if a.get('cv'):
+        blocks = ''.join(cv_block(t, rows) for t, rows in a['cv'])
+        body += (f'<section class="block tight mid cvsec"><details class="cvfold"><summary><span class="lb">CV 전체 보기</span></summary>'
+                 f'<div class="two cvbody">{blocks}</div></details></section>')
+    if a.get('_trail_nl'): body += '\n'
+    desc = ((a.get('lead_ko') or [''])[0] or f"{a['name_ko']} {a['name_en']}")[:120]
+    page(f'/artists/{a["slug"]}/', f'{a["name_ko"]} — 테오화랑', desc, body, 'artists')
 
 def page_about():
-    CL='<p class="first">'
-    ps='<hr class="sep">'.join((CL if i==0 else '<p>')+t+'</p>' for i,t in enumerate(ABOUT['paras']))
-    ppl=''.join(f'<div>{img(None,"3/4",ph="인물")}<div class="nm">{p["name"]}</div>'
-                f'<div class="ti">{p["title"]}</div></div>' for p in ABOUT['people'])
-    body=f'''<section class="block wide">
+    ps = '<hr class="sep">'.join(('<p class="first">' if i == 0 else '<p>') + t + '</p>' for i, t in enumerate(ABOUT['paras']))
+    s = ABOUT['sign']
+    sign = f'<div class="sign"><div class="dt">{s["date"]}</div><div class="who">{s["who_html"]}</div></div>'
+    body = f'''<section class="block wide">
   <h1 class="pg">화랑 소개 &nbsp;ABOUT</h1>
-  <div class="about-text">{ps}</div>
-</section>
-<section class="block tight wide"><span class="eyebrow">공간</span>
-  <div class="two">{img(None,'4/3',ph='공간 사진')}{img(None,'4/3',ph='공간 사진')}</div></section>
-<section class="block tight wide"><span class="eyebrow">사람</span>
-  <div class="people">{ppl}</div>
-  <p class="note">이름과 얼굴이 걸려 있는 것과 없는 것의 신뢰 차이가 이 사이트에서 가장 큰 단일 변수입니다.</p></section>'''
-    write('about','화랑 소개 — 테오화랑', ABOUT['paras'][0][:120], body, 'about')
+  <div class="about-text">{ps}{sign}</div>
+</section>'''
+    alts = [('ko', '/about/'), ('en', '/en/about/')]
+    page('/about/', '화랑 소개 — 테오화랑', ABOUT['paras'][0][:120], body, 'about', alternates=alts)
+
+def page_about_en():
+    E = ABOUT_EN
+    ps = '<hr class="sep">'.join(('<p class="first">' if i == 0 else '<p>') + t + '</p>' for i, t in enumerate(E['paras']))
+    s = E['sign']
+    sign = f'<div class="sign"><div class="dt">{s["date"]}</div><div class="who">{s["who"]}</div></div>'
+    more = ''.join(f'<hr class="sep"><h3>{sec["title"]}</h3>' + ''.join(f'<p>{p}</p>' for p in sec['paras']) for sec in E['sections'])
+    more += f'<p class="note-ko">{E["note"]}</p>'
+    body = f'''<section class="block wide">
+  <h1 class="pg">ABOUT</h1>
+  <div class="about-text">{ps}{sign}{more}</div>
+</section>'''
+    style = '''<style>
+html[lang=en] .about-text p{font-family:'Libre Baskerville',Georgia,serif;font-size:14px;line-height:1.95}
+html[lang=en] .about-text p.first{font-size:15.5px}
+html[lang=en] .about-text h3{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;font-size:13px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:0 0 14px}
+.about-text .note-ko{font-size:12px;color:var(--faint);margin-top:6px}
+</style>
+'''
+    alts = [('ko', '/about/'), ('en', '/en/about/')]
+    page('/en/about/', E['title'], E['description'], body, 'about', lang='en', alternates=alts, extra_style=style)
 
 def page_visit():
-    T=SITE['transit']
-    tel=f'<a href="tel:{SITE["tel_intl"].replace("-","")}">{SITE["tel"]}</a>'
-    info=tbl([('시간',SITE['hours']),('휴관',SITE['closed']),
-              ('관람료',SITE['admission']),('전화',tel)])
-    move=tbl([('주소',SITE['address_ko']),
-              ('대중교통','<br>'.join(T['public'])),
-              ('자차','<br>'.join(T['car'])),
-              ('주차','<br>'.join(T['parking']))])
-    maps=(f'<div class="maplinks">'
-          f'<a href="{SITE["map_naver"]}" target="_blank" rel="noopener">네이버 지도</a>'
-          f'<a href="{SITE["map_kakao"]}" target="_blank" rel="noopener">카카오맵</a>'
-          f'<a href="{SITE["map_google"]}" target="_blank" rel="noopener">Google Maps</a></div>')
-    body=f'''<section class="block wide">
+    V = VISIT
+    move = tbl(V['route'])
+    info = tbl(V['viewing'])
+    maps = ''.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in V['maps'])
+    body = f'''<section class="block wide">
   <h1 class="pg">오시는 길 &nbsp;VISIT</h1>
   <div class="two">
     <div><span class="eyebrow">오는 길</span>{move}
-      <p class="tnote">{T['note']}</p></div>
-    <div><span class="eyebrow">관람</span>{info}</div>
+      <p class="tnote">{V['route_note']}</p></div>
+    <div><span class="eyebrow">관람</span>{info}
+      <p class="tnote">{V['viewing_note']}</p></div>
   </div>
-  {maps}
+  <div class="maplinks">{maps}</div>
 </section>
 
 <section class="block tight wide">
-  <a href="/guide/" class="g-cta"><i>&rarr;</i><b>가이드 테오</b>
-    <span>화장실 · 주차 · 커피 · 식사 · 한잔<br>화랑 주변에서 필요한 것들, 그리고 좋아하는 곳들</span></a>
-  <p class="note">관람료는 무료여도 명시합니다. 상업화랑 문턱을 높게 느끼는 사람이 많습니다.</p>
+  <a href="/guide/" class="g-cta"><i>&rarr;</i><b>{V['guide_cta']['title']}</b>
+    <span>{V['guide_cta']['text']}</span></a>
 </section>'''
-    write('visit','오시는 길 — 테오화랑', SITE['address_ko'], body, 'visit')
+    page('/visit/', '오시는 길 — 테오화랑', SITE['address_ko'], body, 'visit')
 
 def page_guide():
-    half=[[],[]]
-    for i,g in enumerate(GUIDE['groups']): half[0 if i<3 else 1].append(g)
-    cols=''
-    for side in half:
-        col=''
+    G = GUIDE
+    def item(it):
+        walk = f'<div class="walk">{it["walk"]}</div>' if it.get('walk') else ''
+        tx = f'<p class="tx">{it["text"]}</p>' if it.get('text') else ''
+        ad = f'<div class="ad"><b>주소</b>{it["addr"]}</div>' if it.get('addr') else ''
+        return (f'<div class="g-item"><div class="nm">{it["name"]}</div>{walk}\n'
+                f'        <div class="ds">{it.get("desc", "")}</div>\n'
+                f'        <div class="g-more">{tx}{ad}'
+                f'<a href="{it["naver"]}" target="_blank" rel="noopener" class="mapbtn">네이버 지도</a>'
+                f'<a href="{it["kakao"]}" target="_blank" rel="noopener" class="mapbtn">카카오맵</a></div></div>')
+    cols = ''
+    for side in G['columns']:
+        col = ''
         for g in side:
-            items=''
-            for it in g['items']:
-                tag=f' <em>{it["tag"]}</em>' if it.get('tag') else ''
-                items+=f'''<div class="g-item"><div class="nm">{it['name']}</div><div class="walk">{it['walk']}</div>
-        <div class="ds">{it['desc']}{tag}</div>
-        <div class="g-more"><div class="ad"><b>주소</b>{it['addr']}</div>
-          <a href="#" class="mapbtn">네이버 지도</a><a href="#" class="mapbtn">카카오맵</a></div></div>'''
-            note=f'<p class="g-note">{g["note"]}</p>' if g.get('note') else ''
-            col+=f'<span class="eyebrow">{g["title"]}</span>{note}<div class="g-list">{items}</div>'
-        cols+=f'<div>{col}</div>'
-    body=f'''<section class="block wide">
-  <h1 class="pg">가이드 테오 &nbsp;GUIDE</h1>
-  <div class="g-intro">화랑에서 걸어갈 수 있는 곳만 골랐습니다. 많이 담지 않았습니다 &mdash; 테오화랑 사람들이 실제로 가는 곳입니다.</div>
-  <div class="two" style="margin-top:34px">{cols}</div>
-  <div class="stamp">최종 확인 {GUIDE['updated']} &nbsp;·&nbsp; <em style="font-style:normal">EN</em> 표시는 영어 응대가 가능한 곳입니다</div>
+            its = [i for i in g['items'] if not i.get('hidden')]
+            if not its: continue
+            col += f'<span class="eyebrow">{g["title"]}</span><div class="g-list">' + ''.join(item(i) for i in its) + '</div>'
+        cols += f'<div>{col}</div>'
+    intro = ''.join(f'<p>{p}</p>' for p in G['intro']) + (f'<p class="inote">{G["aside"]}</p>' if G.get('aside') else '')
+    body = f'''<section class="block wide">
+  <h1 class="pg">{G['series']} &nbsp;GUIDE</h1>
+  <div class="gedit">{G['edition']}</div>
+  <div class="g-intro plain">{intro}</div>\n  \n  <div class="two" style="margin-top:34px">{cols}</div>
+  <div class="stamp">최종 확인 {G['updated']} &nbsp;·&nbsp; <em style="font-style:normal">EN</em> 표시는 영어 응대가 가능한 곳입니다</div>
 </section>'''
-    write('guide','가이드 테오 — 테오화랑','화랑 주변 안내', body)
+    page('/guide/', f'[{G["series"]}] {G["edition"]} — 테오화랑', G['intro'][0][:120], body)
 
 def page_contact():
-    opts=''.join(f'<div><i class="o{" sel" if i==0 else ""}"></i> {t}</div>'
-                 for i,t in enumerate(RENTAL['inquiry_types']))
-    steps=''.join(f'<div class="s"><div class="n">{i+1:02d}</div><div class="t"><b>{a}</b>{b}</div></div>'
-                  for i,(a,b) in enumerate(RENTAL['steps']))
-    body=f'''<section class="block wide">
-  <h1 class="pg">대관 및 문의 &nbsp;CONTACT</h1>
-  <span class="eyebrow">대관 안내</span>
-  <div class="notice" style="margin:0 calc(var(--pad)*-1) 22px"><span>{RENTAL['notice']}</span></div>
-  <p class="lead" style="margin-bottom:26px">{RENTAL['lead']}</p>
+    R = RENTAL
+    steps = ''.join(f'<div class="s"><div class="n">{i + 1:02d}</div><div class="t"><b>{a}</b>{b}</div></div>'
+                    for i, (a, b) in enumerate(R['steps']))
+    plan = R['plan']
+    planimg = wim(plan['src'], plan['caption'], '(min-width:700px) 46vw, 92vw')
+    tel = f'<a href="tel:{SITE["tel_intl"].replace("-", "")}">{SITE["tel"]}</a>'
+    mail = f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a>'
+    body = f'''<section class="block wide">
+  <h1 class="pg">대관 문의 &nbsp;CONTACT</h1>
+  <div class="notice" style="margin:0 calc(var(--pad)*-1) 30px"><span>{R['notice']}</span></div>
   <div class="two">
-    <div><div class="sub-h">공간 사양</div>{tbl(RENTAL['spec'])}</div>
-    <div><div class="sub-h">평면도</div>{img(None,'4/3',ph='공간 평면도')}<div style="height:6px"></div>{img(None,'4/3',ph='공간 사진')}</div>
+    <div><div class="sub-h">공간 사양</div>{tbl(R['spec'])}<p class="tnote">{R['spec_note']}</p></div>
+    <div><div class="sub-h">평면도</div><div class="planwrap">{planimg}<div class="pcred">{plan['credit']}</div></div></div>
   </div>
   <div class="block tight" style="padding-left:0;padding-right:0"><div class="two">
-    <div><div class="sub-h">대관 조건</div>{tbl(RENTAL['terms'])}</div>
+    <div><div class="sub-h">대관 조건</div>{tbl(R['terms'])}</div>
     <div><div class="sub-h">진행 절차</div><div class="steps">{steps}</div></div>
   </div></div>
-  <div class="mid" style="padding:0">
-    <span class="eyebrow">문의</span>
-    <div class="form-mock">
-      <div class="row"><label>문의 유형</label><div class="opts">{opts}</div></div>
-      <div class="row"><label>성함</label><div class="field">—</div></div>
-      <div class="row"><label>연락처</label><div class="field">—</div></div>
-      <div class="row"><label>내용</label><div class="field" style="min-height:70px">—</div></div>
-      <div class="chk"><i></i><span>테오화랑의 전시 소식을 받아보겠습니다.</span></div>
-      <a href="#" class="btn-mock">보내기</a>
-      <p class="note">영업일 기준 2일 이내에 회신드립니다.</p>
-    </div>
+</section>
 
-    <span class="eyebrow" style="margin-top:44px">연락처</span>
-    {tbl([('전화', f'<a href="tel:{SITE["tel_intl"].replace("-","")}">{SITE["tel"]}</a>'),
-          ('이메일', SITE['email']),
-          ('인스타그램', SITE['instagram']),
-          ('주소', SITE['address_ko'])])}
-    </div>
+<section class="block tight mid">
+  <span class="eyebrow">문의</span>
+  {tbl([('전화', tel), ('이메일', mail)])}
+  <p class="tnote">{R['reply_note']}</p>
 </section>'''
-    write('contact','대관 및 문의 — 테오화랑','테오화랑 대관 안내 및 문의', body, 'contact')
+    page('/contact/', '대관 문의 — 테오화랑', '테오화랑 대관 안내 및 문의', body, 'contact')
 
-JARPATH=open(os.path.join(ROOT,'jar_path.txt'),encoding='utf-8').read().strip()
+def write_sitemap():
+    lm = SITE.get('sitemap_lastmod') or TODAY
+    pri = lambda p: '1.0' if p == '/' else ('0.8' if p.count('/') == 2 or p.startswith('/en/') else '0.6')
+    body = ''.join(f'  <url><loc>{BASE}{p}</loc><lastmod>{lm}</lastmod><priority>{pri(p)}</priority></url>\n' for p in SITEMAP)
+    txt = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
+    fp = os.path.join(OUT, 'sitemap.xml')
+    old = open(fp, encoding='utf-8').read() if os.path.exists(fp) else None
+    if old != txt:
+        WRITTEN.append('/sitemap.xml')
+        if not CHECK: open(fp, 'w', encoding='utf-8').write(txt)
 
-if __name__=='__main__':
-    page_home(); page_exhibitions(); page_artists(); page_about()
+if __name__ == '__main__':
+    page_home(); page_exhibitions(); page_artists(); page_about(); page_about_en()
     page_visit(); page_guide(); page_contact()
-    for i,e in enumerate(EXH):
-        page_exhibition(e, EXH[i+1] if i+1<len(EXH) else None, EXH[i-1] if i>0 else None)
+    for i, e in enumerate(EXH):
+        page_exhibition(e, EXH[i + 1] if i + 1 < len(EXH) else None, EXH[i - 1] if i > 0 else None)
     for a in ART: page_artist(a)
-    n=sum(len(f) for _,_,f in os.walk(OUT) if f)
-    print(f'생성 완료 — 페이지 {len(EXH)+len(ART)+7}개')
+    write_sitemap()
+    if _dirty and not CHECK:
+        json.dump(MANIFEST, open(MANIFEST_P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+    print(('확인만 — ' if CHECK else '') + f'페이지 {len(SITEMAP)}개 · 바뀐 파일 {len(WRITTEN)}개')
+    for p in WRITTEN: print('  ', p)

@@ -1,94 +1,155 @@
 {
-  "updated": "2026. 08",
-  "groups": [
-    {
-      "title": "화랑에서",
-      "items": [
-        {
-          "name": "화장실",
-          "walk": "건물 —층",
-          "desc": "— · 장애인 화장실 —",
-          "addr": "서울 성동구 —"
-        },
-        {
-          "name": "주차",
-          "walk": "도보 —분",
-          "desc": "— 주차장 · 시간당 — 원",
-          "tag": "제휴 여부",
-          "addr": "서울 성동구 —"
-        }
-      ]
-    },
-    {
-      "title": "커피",
-      "items": [
-        {
-          "name": "—",
-          "walk": "도보 —분",
-          "desc": "조용히 이야기하기 좋음 · 휴무 —",
-          "tag": "EN",
-          "addr": "서울 성동구 —"
-        },
-        {
-          "name": "—",
-          "walk": "도보 —분",
-          "desc": "— · 휴무 —",
-          "addr": "서울 성동구 —"
-        }
-      ]
-    },
-    {
-      "title": "식사",
-      "items": [
-        {
-          "name": "—",
-          "walk": "도보 —분",
-          "desc": "— · 휴무 —",
-          "tag": "EN",
-          "addr": "서울 성동구 —"
-        },
-        {
-          "name": "—",
-          "walk": "도보 —분",
-          "desc": "— · 휴무 —",
-          "addr": "서울 성동구 —"
-        }
-      ]
-    },
-    {
-      "title": "한잔",
-      "items": [
-        {
-          "name": "—",
-          "walk": "도보 —분",
-          "desc": "오프닝 뒤에 · 휴무 —",
-          "addr": "서울 성동구 —"
-        }
-      ]
-    },
-    {
-      "title": "이 동네에서",
-      "note": "필요해서가 아니라, 좋아서 가는 곳들입니다.",
-      "items": [
-        {
-          "name": "—",
-          "walk": "도보 —분",
-          "desc": "— · 휴무 —",
-          "addr": "서울 성동구 —"
-        },
-        {
-          "name": "—",
-          "walk": "도보 —분",
-          "desc": "— · 휴무 —",
-          "addr": "서울 성동구 —"
-        },
-        {
-          "name": "—",
-          "walk": "도보 —분",
-          "desc": "— · 휴무 —",
-          "addr": "서울 성동구 —"
-        }
-      ]
-    }
+ "series": "가이드 테오",
+ "edition": "뚝도시장",
+ "intro": [
+  "테오화랑은 성수동 뚝도시장 구길, 조용하고 정겨운 골목 안에 있습니다. 같은 성수동이지만 이 근방의 모습과 분위기는 사람들이 요즘 성수동, 하면 떠올리는 그것들과는 살짝 다릅니다. 오래된 것들과 새로운 것들이 자연스레 어우러지며 절묘한 힙함을 만들어내는 중이면서도 아직은 더 소박함을 간직하고 있고, 그래서 진짜배기로 흥미롭고 멋진 곳이 아닐까 합니다. 어떤 전형적 풍경으로 고착화되지 않은 개성들이 진짜 성수동의 모습으로 여전히 이곳저곳에 남아 있습니다.",
+  "특히 이 구역의 거점이 되는 뚝도시장은 많은 매력을 품은 곳입니다. 1962년에 개장한 뚝도시장은 한때 남대문, 동대문 시장과 함께 서울의 3대 시장이었다고 전해집니다. 테오화랑은 자신이 속해 있는 자리를 돌아보면서, 혼자서 또는 여러 사람들과 더불어 자주 발걸음을 해온 뚝도시장의 가게들을 소개해 볼까 합니다."
+ ],
+ "aside": "사견이지만, 겉멋만을 부리는 가게는 이 뚝도에서 살아남지 못합니다. 멀리서도 찾아올 만큼 저마다의 구슬들(보주, 寶珠)을 품고 있는 곳. 저는 뚝도시장을 그렇게 표현하고 싶습니다.",
+ "columns": [
+  [
+   {
+    "title": "화랑에서",
+    "items": [
+     {
+      "name": "화장실",
+      "walk": "건물 —층",
+      "desc": "— · 장애인 화장실 —",
+      "addr": "서울 성동구 —",
+      "naver": "https://map.naver.com/p/search/%ED%99%94%EC%9E%A5%EC%8B%A4",
+      "kakao": "https://map.kakao.com/?q=%ED%99%94%EC%9E%A5%EC%8B%A4",
+      "hidden": true
+     },
+     {
+      "name": "성수2가1동공영주차장",
+      "walk": "도보 2분",
+      "desc": "24시간 · 연중무휴 · 시간당 1,800원",
+      "text": "화랑에서 100m 거리의 공영주차장입니다. 24시간 연중무휴로 운영합니다.<br>5분당 150원 · 1시간 1,800원",
+      "addr": "서울 성동구 성덕정길 115",
+      "naver": "https://naver.me/GvcTqkaX",
+      "kakao": "https://map.kakao.com/?q=%EC%84%B1%EC%88%982%EA%B0%801%EB%8F%99%EA%B3%B5%EC%98%81%EC%A3%BC%EC%B0%A8%EC%9E%A5"
+     }
+    ]
+   },
+   {
+    "title": "커피 · 디저트",
+    "items": [
+     {
+      "name": "어페어커피",
+      "desc": "성수동 제일의 커피",
+      "text": "누군가 성수동 제일의 커피를 물을 때, 자신 있게 어페어커피를 이야기합니다. 매 계절 새로운 블렌드를 선보이는 로스터리 카페는 커피뿐 아니라 디저트도 잘합니다. 추천 메뉴는 시나몬 라떼.",
+      "naver": "https://map.naver.com/p/search/%EC%96%B4%ED%8E%98%EC%96%B4%EC%BB%A4%ED%94%BC",
+      "kakao": "https://map.kakao.com/?q=%EC%96%B4%ED%8E%98%EC%96%B4%EC%BB%A4%ED%94%BC"
+     },
+     {
+      "name": "카멜 커피",
+      "desc": "",
+      "naver": "https://map.naver.com/p/search/%EC%B9%B4%EB%A9%9C%20%EC%BB%A4%ED%94%BC",
+      "kakao": "https://map.kakao.com/?q=%EC%B9%B4%EB%A9%9C%20%EC%BB%A4%ED%94%BC"
+     },
+     {
+      "name": "뉴요크",
+      "desc": "디저트 · 뚝도시장 초입",
+      "text": "얼마 전 지인의 추천으로 다녀온 곳입니다. 뚝도시장의 초입에 있는 뉴요크. 평범한 디저트를 생각했다가 정말 놀랐습니다. 취급하고 있는 디저트의 기원과 유래부터 기타 메뉴들에 대한 설명, 그리고 무엇보다 중요한 맛까지 무엇 하나 빼놓을 게 없었습니다. 감히 폭력적인 맛이었다고 자부합니다. 추천 메뉴는 크림브륄레 아이스크림.",
+      "naver": "https://map.naver.com/p/search/%EB%89%B4%EC%9A%94%ED%81%AC",
+      "kakao": "https://map.kakao.com/?q=%EB%89%B4%EC%9A%94%ED%81%AC"
+     },
+     {
+      "name": "높은산",
+      "desc": "짜이 · 줄이 길 수 있습니다",
+      "text": "수도 서울에서 짜이를 잘하는 집은 어디일까요? 개인적으로는 사직동그가게를 생각합니다만, 여기 성수동에도 그에 견줄 만한 노력과 정성으로 짜이를 만드는 곳이 있습니다. 늘 사람들로 북적이는 곳, 바로 ‘높은산’입니다. 운이 좋다면, 줄을 서지 않고 마실 수 있습니다.",
+      "naver": "https://map.naver.com/p/search/%EB%86%92%EC%9D%80%EC%82%B0",
+      "kakao": "https://map.kakao.com/?q=%EB%86%92%EC%9D%80%EC%82%B0"
+     }
+    ]
+   }
+  ],
+  [
+   {
+    "title": "식사",
+    "items": [
+     {
+      "name": "삼삼이네 생고기",
+      "desc": "값이 싸고 맛있습니다",
+      "text": "고기 1인분에 3,300원이었다는 전설이 남은 이곳은 평일과 주말 모두 인파로 북적입니다. 한돈이라는 사실이 믿기지 않는 가격의 싱싱한 고기와 찰진 볶음밥, 얼큰한 김치찌개까지 전부 잡았습니다. 부담 없이 즐길 수 있다는 게 큰 장점입니다.",
+      "naver": "https://map.naver.com/p/search/%EC%82%BC%EC%82%BC%EC%9D%B4%EB%84%A4%20%EC%83%9D%EA%B3%A0%EA%B8%B0",
+      "kakao": "https://map.kakao.com/?q=%EC%82%BC%EC%82%BC%EC%9D%B4%EB%84%A4%20%EC%83%9D%EA%B3%A0%EA%B8%B0"
+     },
+     {
+      "name": "또치 참숯생고기",
+      "desc": "",
+      "naver": "https://map.naver.com/p/search/%EB%98%90%EC%B9%98%20%EC%B0%B8%EC%88%AF%EC%83%9D%EA%B3%A0%EA%B8%B0",
+      "kakao": "https://map.kakao.com/?q=%EB%98%90%EC%B9%98%20%EC%B0%B8%EC%88%AF%EC%83%9D%EA%B3%A0%EA%B8%B0"
+     },
+     {
+      "name": "제주뒷고기",
+      "desc": "",
+      "naver": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EB%92%B7%EA%B3%A0%EA%B8%B0",
+      "kakao": "https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EB%92%B7%EA%B3%A0%EA%B8%B0"
+     },
+     {
+      "name": "어랑횟집",
+      "desc": "",
+      "naver": "https://map.naver.com/p/search/%EC%96%B4%EB%9E%91%ED%9A%9F%EC%A7%91",
+      "kakao": "https://map.kakao.com/?q=%EC%96%B4%EB%9E%91%ED%9A%9F%EC%A7%91"
+     },
+     {
+      "name": "미정이네식당",
+      "desc": "코다리찜",
+      "naver": "https://map.naver.com/p/search/%EB%AF%B8%EC%A0%95%EC%9D%B4%EB%84%A4%EC%8B%9D%EB%8B%B9",
+      "kakao": "https://map.kakao.com/?q=%EB%AF%B8%EC%A0%95%EC%9D%B4%EB%84%A4%EC%8B%9D%EB%8B%B9"
+     },
+     {
+      "name": "더양평",
+      "desc": "해장국",
+      "naver": "https://map.naver.com/p/search/%EB%8D%94%EC%96%91%ED%8F%89",
+      "kakao": "https://map.kakao.com/?q=%EB%8D%94%EC%96%91%ED%8F%89"
+     },
+     {
+      "name": "심마니약초백숙",
+      "desc": "백숙 · 예약이 필요합니다",
+      "naver": "https://map.naver.com/p/search/%EC%8B%AC%EB%A7%88%EB%8B%88%EC%95%BD%EC%B4%88%EB%B0%B1%EC%88%99",
+      "kakao": "https://map.kakao.com/?q=%EC%8B%AC%EB%A7%88%EB%8B%88%EC%95%BD%EC%B4%88%EB%B0%B1%EC%88%99"
+     }
+    ]
+   },
+   {
+    "title": "한잔",
+    "items": [
+     {
+      "name": "범바",
+      "desc": "바텐더의 전문성이 뛰어납니다",
+      "text": "어떤 갤러리스트, 큐레이터를 만나느냐에 따라서 전시나 작품의 감상이 크게 달라지는 것처럼, 칵테일이나 위스키와 같은 고급 주류 또한 마찬가지로 바텐더의 역량이 중요할 것입니다. 중요한 손님을 모시거나 친한 지인과 축하할 만한 소식을 나눌 때 데려가는 성수동의 고오급 술집, ‘범바’입니다. 입문자도 위스키와 칵테일 추천을 통해 취향을 탐색해 볼 수 있습니다.",
+      "naver": "https://map.naver.com/p/search/%EB%B2%94%EB%B0%94",
+      "kakao": "https://map.kakao.com/?q=%EB%B2%94%EB%B0%94"
+     },
+     {
+      "name": "우라",
+      "desc": "이자카야",
+      "naver": "https://map.naver.com/p/search/%EC%9A%B0%EB%9D%BC",
+      "kakao": "https://map.kakao.com/?q=%EC%9A%B0%EB%9D%BC"
+     },
+     {
+      "name": "작야",
+      "desc": "이자카야",
+      "naver": "https://map.naver.com/p/search/%EC%9E%91%EC%95%BC",
+      "kakao": "https://map.kakao.com/?q=%EC%9E%91%EC%95%BC"
+     },
+     {
+      "name": "아타리",
+      "desc": "닭꼬치 · 예약이 필요합니다",
+      "naver": "https://map.naver.com/p/search/%EC%95%84%ED%83%80%EB%A6%AC",
+      "kakao": "https://map.kakao.com/?q=%EC%95%84%ED%83%80%EB%A6%AC"
+     },
+     {
+      "name": "세스크멘슬",
+      "desc": "수제 소시지와 샤퀴테리 · 라구 파스타",
+      "naver": "https://map.naver.com/p/search/%EC%84%B8%EC%8A%A4%ED%81%AC%EB%A9%98%EC%8A%AC",
+      "kakao": "https://map.kakao.com/?q=%EC%84%B8%EC%8A%A4%ED%81%AC%EB%A9%98%EC%8A%AC"
+     }
+    ]
+   }
   ]
+ ],
+ "updated": "2026. 09"
 }
