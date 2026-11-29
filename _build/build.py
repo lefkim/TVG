@@ -324,11 +324,15 @@ def page_home(lang='ko'):
             txt = (f'다음 전시 《{etitle(e, lang)}》 · {fdate(e["start"])} 개막' if lang == 'ko'
                    else f'Next: <i>{etitle(e, lang)}</i> · opens {fdate(e["start"])}')
             notice = f'<div class="notice"><span class="nbadge">{u["soon"]}</span>\n    <span>{txt}</span></div>\n  '
-        hero = (f'{notice}<div class="hero">{img(h.get("src"), None, h.get("pos", "center 62%"), etitle(e, lang), lazy=False)}\n'
-                f'    <div class="hero-meta wide"><div class="status">{STATUS[phase(e)]}</div>\n'
+        meta = (f'    <div class="hero-meta wide"><div class="status">{STATUS[phase(e)]}</div>\n'
                 f'      <h1 class="exh">{etitle(e, lang)}</h1>\n'
                 f'      <div class="who">{esub(e, lang)}<br>{period(e)}</div>\n'
-                f'      <a href="{L(lang, "/exhibitions/" + e["slug"] + "/")}" class="more mt">{u["see"]}</a></div></div>')
+                f'      <a href="{L(lang, "/exhibitions/" + e["slug"] + "/")}" class="more mt">{u["see"]}</a></div>')
+        if h.get('mode') == 'poster':
+            pimg = img(h.get("src"), h.get("ratio", "1838/2600"), "center", etitle(e, lang), lazy=False, sizes="(min-width:700px) 400px, 76vw")
+            hero = f'{notice}<div class="hero poster">{pimg}</div><div class="hero">\n{meta}</div>'
+        else:
+            hero = f'{notice}<div class="hero">{img(h.get("src"), None, h.get("pos", "center 62%"), etitle(e, lang), lazy=False)}\n{meta}</div>'
     arts = ''.join(art_card(a, lang) for a in ART[:4])
     rows = ''.join(exh_row(e, lang) for e in EXH[:5])
     if lang == 'ko':

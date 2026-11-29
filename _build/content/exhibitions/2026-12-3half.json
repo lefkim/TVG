@@ -1,0 +1,32 @@
+{
+ "slug": "2026-12-3half",
+ "title_ko": "3½",
+ "subtitle_ko": "김인태 · 오세문 · 송엘리 · 이혜준 4인전",
+ "start": "2026-12-05",
+ "end": "2026-12-13",
+ "type": "group",
+ "hero": {
+  "src": "/images/exhibitions/2026-12-3half/poster.jpg",
+  "mode": "poster",
+  "ratio": "1086/1448"
+ },
+ "artists": [
+  "kim-intae"
+ ],
+ "lead_ko": "아직 완성에 닿지 않았지만 멈추지 않고 나아가는 네 작가의 전시입니다. 제목은 완결의 수 7의 절반, 3과 2분의 1. 책을 잘라 만든 한글 조각, 접고 용접한 금속 인물, 애도를 위한 음식 조각, 먹선과 과슈로 지은 섬이 한자리에 놓입니다. 기획은 김인태 작가입니다.",
+ "lead_en": "An exhibition of four artists who have not yet reached completion but keep moving forward. The title is half of seven, the number of completion: three and a half. Hangeul sculptures cut from books, folded and welded metal figures, food sculptures for mourning, and an island built in ink line and gouache come together in one room. Organized by the artist Kim Intae.",
+ "title_en": "3½",
+ "subtitle_en": "Kim Intae · Oh Semoon · Song Alie · Lee Hyejun",
+ "participants": [
+  "kim-intae",
+  "오세문",
+  "송엘리",
+  "이혜준"
+ ],
+ "info": [
+  [
+   "기획",
+   "김인태"
+  ]
+ ]
+}
