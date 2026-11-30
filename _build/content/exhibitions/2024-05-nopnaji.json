@@ -59,6 +59,16 @@
  },
  "works": [
   {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-breathing.jpg",
+   "artist": "김청정",
+   "title": "숨쉬는 돌",
+   "title_en": "Breathing Stone",
+   "year": "1977",
+   "medium": "복합재료에 채색",
+   "medium_en": "Paint on mixed media",
+   "size": "23 × 18 × 17 cm"
+  },
+  {
    "image": "/images/exhibitions/2024-05-nopnaji/work-story.jpg",
    "artist": "김청정",
    "title": "돌 이야기",
