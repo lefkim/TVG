@@ -31,20 +31,18 @@
   "w": 1200
  },
  "/images/artists/jeong-kwangbok/portrait-th.jpg": {
-  "h": 640,
+  "h": 765,
   "v": [
    400
   ],
-  "w": 480
+  "w": 556
  },
  "/images/artists/jeong-kwangbok/portrait.jpg": {
-  "h": 1354,
+  "h": 765,
   "v": [
-   400,
-   800,
-   1400
+   400
   ],
-  "w": 1720
+  "w": 556
  },
  "/images/artists/kim-chungjung/portrait-th.jpg": {
   "h": 600,
@@ -1761,6 +1759,53 @@
    1400
   ],
   "w": 1578
+ },
+ "/images/exhibitions/2025-12-hwang-changbae/poster.jpg": {
+  "h": 1458,
+  "v": [
+   400,
+   800
+  ],
+  "w": 1031
+ },
+ "/images/exhibitions/2025-12-hwang-changbae/view-01.jpg": {
+  "h": 1932,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2576
+ },
+ "/images/exhibitions/2025-12-hwang-changbae/view-02.jpg": {
+  "h": 2016,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1512
+ },
+ "/images/exhibitions/2025-12-hwang-changbae/view-03.jpg": {
+  "h": 2576,
+  "v": [
+   400,
+   800,
+   1400,
+   1932
+  ],
+  "w": 1932
+ },
+ "/images/exhibitions/2025-12-hwang-changbae/view-04.jpg": {
+  "h": 1120,
+  "v": [
+   400,
+   800,
+   1400,
+   2072
+  ],
+  "w": 2072
  },
  "/images/exhibitions/2026-09-wave/poster.jpg": {
   "h": 1800,

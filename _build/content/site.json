@@ -127,12 +127,17 @@
   "강이 姜弋": "Jiang Yi 姜弋",
   "<a href=\"https://artongallery.co.kr/\" target=\"_blank\" rel=\"noopener\">아트온갤러리</a>": "<a href=\"https://artongallery.co.kr/\" target=\"_blank\" rel=\"noopener\">Art On Gallery</a>",
   "오세문": "Oh Semoon",
-  "송엘리": "Song Alie"
+  "송엘리": "Song Alie",
+  "황창배": "Hwang Changbae",
+  "테오화랑 김준희": "Kim Junhee, TVG Gallery",
+  "황창배미술관 · 황창배문화재단": "Hwang Changbae Museum · Hwang Changbae Foundation"
  },
  "info_keys_en": {
   "사진": "Photography",
   "기획": "Curated by",
   "주최": "Organized by",
-  "전속 화랑": "Represented by"
+  "전속 화랑": "Represented by",
+  "지원": "Supported by",
+  "오프닝": "Opening"
  }
 }
