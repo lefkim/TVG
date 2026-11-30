@@ -3,7 +3,7 @@
  "order": 3,
  "name_ko": "노상동",
  "name_en": "NOH SANGDONG",
- "born": null,
+ "born": "1952",
  "card": {
   "src": "/images/artists/noh-sangdong/portrait-th.jpg",
   "pos": "center 30%"
@@ -13,7 +13,7 @@
   "pos": "center 30%"
  },
  "lead_ko": [
-  "노상동은 ‘한 일(一)’ 자 하나를 근 50여 년 그어 온 서예가입니다. 자호(自號) ‘한일자’가 그것을 말해 줍니다. 바른 글씨에서 시작해 글자를 깨뜨리고 다시 쌓는 과정을 거쳐, 획을 하나의 점으로까지 되돌려 왔고, 스스로 이를 ‘추상서예’라 불러 왔습니다.",
+  "노상동은 ‘한 일(一)’ 자 하나를 근 50여 년 그어 온 서예가입니다. 호는 천수(千樹)입니다. 바른 글씨에서 시작해 글자를 깨뜨리고 다시 쌓는 과정을 거쳐, 획을 하나의 점으로까지 되돌려 왔고, 스스로 이를 ‘추상서예’라 불러 왔습니다.",
   "최근에는 같은 높이의 공중에서 일정한 간격으로 획을 내리긋는 ‘전면화(前面畵, Front Painting)’ 작업을 이어 가고 있습니다. 대구를 중심으로 활동하며, 작품은 국립현대미술관 미술은행과 베링거잉겔하임 컬렉션 등에 소장되어 있습니다."
  ],
  "cv": [
@@ -211,7 +211,32 @@
   ]
  ],
  "lead_en": [
-  "Noh Sangdong is a calligrapher who has drawn the single stroke of 一 (one) for some fifty years; his pen name, Hanilja (“the character one”), says as much. Moving from regular script to breaking characters apart and building them up again, he has brought the stroke back to a single dot—what he calls “abstract calligraphy.”",
+  "Noh Sangdong is a calligrapher who has drawn the single stroke of 一 (one) for some fifty years; his pen name is Cheonsu (千樹). Moving from regular script to breaking characters apart and building them up again, he has brought the stroke back to a single dot—what he calls “abstract calligraphy.”",
   "His recent work, “Front Painting” (前面畵), lets strokes fall at regular intervals from a fixed height above the surface. Based in Daegu, his work is in collections including the MMCA Art Bank and the Boehringer Ingelheim Art Collection."
- ]
+ ],
+ "press": [
+  {
+   "date": "2026.10.30",
+   "outlet": "국제뉴스",
+   "title": "송종관·노상동 2인전 개최…한국 서예의 새로운 지평 제시",
+   "url": "https://www.gukjenews.com/news/articleView.html?idxno=3737501"
+  },
+  {
+   "date": "2020.08.24",
+   "outlet": "경상매일신문",
+   "title": "작가 4인, 서예의 본령 현대적으로 해석하다",
+   "url": "http://m.ksmnews.co.kr/view.php?idx=304287"
+  },
+  {
+   "date": "1999.02.18",
+   "outlet": "매일신문",
+   "title": "노상동씨 여섯번째 작품전",
+   "url": "https://www.imaeil.com/page/view/1999021814383162055"
+  }
+ ],
+ "press_outlets_en": {
+  "국제뉴스": "Gukje News",
+  "경상매일신문": "Kyongsang Maeil Shinmun",
+  "매일신문": "Maeil Shinmun"
+ }
 }

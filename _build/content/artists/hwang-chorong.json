@@ -277,5 +277,16 @@
     ]
    ]
   ]
- ]
+ ],
+ "press": [
+  {
+   "date": "2015.04.08",
+   "outlet": "가톨릭신문",
+   "title": "[서울 명동 ‘갤러리1898’ 전시] 황초롱 첫 개인전 15~27일",
+   "url": "https://www.catholictimes.org/article/201504080125139"
+  }
+ ],
+ "press_outlets_en": {
+  "가톨릭신문": "Catholic Times"
+ }
 }

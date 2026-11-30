@@ -12,5 +12,23 @@
   "src": "/images/artists/hong-seongdeok/portrait-th.jpg",
   "pos": "center 30%"
  },
- "lead_ko": []
+ "lead_ko": [
+  "홍성덕은 사진을 기반으로 작업하는 작가입니다. 사진은 과거를 투영한 평면이기에 사실적일수록 모순적이라는 생각에서 출발해, 사진의 허위성에 사실을 비추어 확신보다 모호함을 좇는 작업을 이어 왔습니다.",
+  "2011년부터 개인전을 열어 왔고, 2023년 테오화랑 《벌판 한복판에 꽃나무 하나가》에서 노상동과 2인전을 가졌습니다. 2024년에는 스페이스 중학에서 개인전 《德展》을 열었습니다."
+ ],
+ "lead_en": [
+  "Hong Sungduck works from photography. Starting from the idea that a photograph, as a flat surface projecting the past, becomes more contradictory the more realistic it is, he has pursued ambiguity rather than certainty, casting fact against the falsehood inherent in the photograph.",
+  "He has held solo exhibitions since 2011, and in 2023 showed with Noh Sangdong in the two-person exhibition <i>A Single Flowering Tree in the Middle of the Field</i> at TVG Gallery. In 2024 he held the solo exhibition <i>德展</i> at Space Junghak."
+ ],
+ "press": [
+  {
+   "date": "2024.09.05",
+   "outlet": "한국사진신문",
+   "title": "홍성덕 작가 ‘덕전(德展)’",
+   "url": "https://www.kpnews1.kr/news/articleView.html?idxno=32066"
+  }
+ ],
+ "press_outlets_en": {
+  "한국사진신문": "Korea Photo News"
+ }
 }

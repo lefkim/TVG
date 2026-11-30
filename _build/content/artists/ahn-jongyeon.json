@@ -3,7 +3,7 @@
  "order": 2,
  "name_ko": "안종연",
  "name_en": "AHN JONGYEON",
- "born": null,
+ "born": "1952",
  "card": {
   "src": "/images/artists/ahn-jongyeon/portrait-th.jpg",
   "pos": "center 26%"
@@ -12,5 +12,38 @@
   "src": "/images/artists/ahn-jongyeon/portrait-th.jpg",
   "pos": "center 26%"
  },
- "lead_ko": []
+ "lead_ko": [
+  "안종연(모하 牟河)은 1952년 경남 밀양에서 태어나 동아대학교에서 서양화를 공부하고, 1992년 뉴욕 School of Visual Arts에서 석사 학위(MFA)를 받았습니다. ‘빛의 작가’로 불리며 회화에서 시작해 조각, 설치, 미디어, 공공미술로 작업을 넓혀 왔습니다.",
+  "1997년 광주비엔날레 이후 스테인리스 스틸과 유리, 특수조명을 쓴 대형 설치를 선보여 왔습니다. 스테인리스 거울 면을 드릴로 쪼아 낸 회화적 조각, 직접 만든 유리구슬에 LED를 단 빛의 작업으로 물과 빛, 시간과 우주를 다룹니다."
+ ],
+ "lead_en": [
+  "Ahn Jongyeon (Moha, 牟河) was born in Miryang in 1952, studied Western painting at Dong-A University, and received her MFA from the School of Visual Arts in New York in 1992. Known as an “artist of light,” she began in painting and has extended her work to sculpture, installation, media and public art.",
+  "Since the 1997 Gwangju Biennale she has made large installations in stainless steel and glass with special lighting. In painterly sculptures drilled into mirror-polished stainless steel, and in works of light made from hand-made glass beads fitted with LEDs, she takes up water and light, time and the cosmos."
+ ],
+ "public_works": [
+  "국립암센터",
+  "테크노마트21"
+ ],
+ "public_works_en": [
+  "National Cancer Center, Korea",
+  "Techno Mart 21"
+ ],
+ "press": [
+  {
+   "date": "2024.12.04",
+   "outlet": "아트코리아방송",
+   "title": "안종연 개인전 '구름을 넘어서 Beyond the Clouds'",
+   "url": "https://www.artkoreatv.com/news/articleView.html?idxno=95349"
+  },
+  {
+   "date": "2004.06.14",
+   "outlet": "세계일보",
+   "title": "[전원속의 작가들] 양평 왕창리에 사는 작가 안종연씨",
+   "url": "https://www.segye.com/newsView/20040614000453"
+  }
+ ],
+ "press_outlets_en": {
+  "아트코리아방송": "Art Korea TV",
+  "세계일보": "Segye Ilbo"
+ }
 }

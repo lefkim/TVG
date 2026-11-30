@@ -354,5 +354,30 @@
     ]
    ]
   ]
- ]
+ ],
+ "press": [
+  {
+   "date": "2026.06.02",
+   "outlet": "HBN뉴스",
+   "title": "정광복 작가, 순수 옻칠로 빚어낸 극사실주의… ‘가족의 온도’ 일상의 소중함을 표현하는 옻칠화 개인전 개최",
+   "url": "https://hbnpress.com/news/view/1065577962395383"
+  },
+  {
+   "date": "2025.07.16",
+   "outlet": "이코노믹리뷰",
+   "title": "일본서 여는 한국 옻칠 … 정광복 작가, 도쿄 산반초 갤러리에서 옻칠화 개인전 개최",
+   "url": "https://www.econovill.com/news/articleView.html?idxno=703821"
+  },
+  {
+   "date": "2013.06.21",
+   "outlet": "서울신문",
+   "title": "옻나무 수액을 물감 삼아 그린 그림",
+   "url": "https://www.seoul.co.kr/news/life/exhibition/2013/06/21/20130621027051"
+  }
+ ],
+ "press_outlets_en": {
+  "HBN뉴스": "HBN News",
+  "이코노믹리뷰": "The Economic Review",
+  "서울신문": "Seoul Shinmun"
+ }
 }

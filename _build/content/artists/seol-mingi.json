@@ -578,5 +578,23 @@
     ]
    ]
   ]
- ]
+ ],
+ "press": [
+  {
+   "date": "2026.01.28",
+   "outlet": "경상일보",
+   "title": "상처·위로·기억…옻으로 그려낸 다양한 감정들",
+   "url": "https://v.daum.net/v/20260128002417774"
+  },
+  {
+   "date": "2025.10.20",
+   "outlet": "울산신문",
+   "title": "설민기 초대 개인전 'Harvesting Moonlight'",
+   "url": "https://www.ulsanpress.net/news/articleView.html?idxno=561120"
+  }
+ ],
+ "press_outlets_en": {
+  "경상일보": "Kyongsang Ilbo",
+  "울산신문": "Ulsan Shinmun"
+ }
 }

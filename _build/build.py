@@ -581,8 +581,8 @@ def page_artist(a, lang='ko'):
     pub = a.get('public_works_en') if lang == 'en' and a.get('public_works_en') else a.get('public_works', [])
     if col or pub:
         body += (f'<section class="block tight mid"><span class="eyebrow">{u["collpub"]}</span><div class="two">\n  '
-                 + cv_block(u['coll'], [('—', c) for c in col]) + '\n  '
-                 + cv_block(u['pub'], [('—', c) for c in pub]) + '</div></section>')
+                 + (cv_block(u['coll'], [('—', c) for c in col]) if col else '') + '\n  '
+                 + (cv_block(u['pub'], [('—', c) for c in pub]) if pub else '') + '</div></section>')
     if a.get('press'):
         rows = ''
         outl = a.get('press_outlets_en', {}) if lang == 'en' else {}
