@@ -289,7 +289,8 @@ def work_item(w, lang='ko'):
     if w.get('size'): cap += tx(w, 'size', lang) + '<br>'
     if w.get('collection'): cap += f'<span class="coll">{tx(w, "collection", lang)}</span><br>'
     note = f'<div class="wnote" hidden>{w["_note"]}</div>' if w.get('_note') else ''
-    return f'<div class="work">{pic}<div class="cap">{cap}</div>{note}</div>'
+    sc = f' data-scale="{w["scale"]}"' if w.get('scale') else ''
+    return f'<div class="work"{sc}>{pic}<div class="cap">{cap}</div>{note}</div>'
 
 def cv_block(title, rows):
     lis = ''.join(f'<li><span>{y}</span>{t}</li>' for y, t in rows)

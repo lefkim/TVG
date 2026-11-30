@@ -23,7 +23,7 @@ if(ko){ko.onclick=()=>{if(!go('ko'))lang('ko')};en.onclick=()=>{if(!go('en'))lan
   document.querySelectorAll('.works[data-viewer]').forEach(works=>{
     const ko=document.documentElement.lang!=='en';
     const items=[...works.querySelectorAll('.work')].map(w=>{const wim=w.querySelector('.wim'),img=wim&&wim.querySelector('img');
-      return wim&&{wim,src:img.getAttribute('src'),srcset:img.getAttribute('srcset')||'',cap:w.querySelector('.cap').innerHTML.replace(/<br>$/,''),note:(w.querySelector('.wnote')||{}).innerHTML||''}}).filter(Boolean);
+      return wim&&{wim,src:img.getAttribute('src'),srcset:img.getAttribute('srcset')||'',cap:w.querySelector('.cap').innerHTML.replace(/<br>$/,''),note:(w.querySelector('.wnote')||{}).innerHTML||'',sc:w.dataset.scale||''}}).filter(Boolean);
     const N=items.length; if(N<2) return;
     const v=document.createElement('div'); v.className='wv';
     v.innerHTML='<div class="wv-stage"><div class="wv-fig"><img alt=""></div><div class="wv-cap" aria-live="polite"></div>'
@@ -34,7 +34,7 @@ if(ko){ko.onclick=()=>{if(!go('ko'))lang('ko')};en.onclick=()=>{if(!go('en'))lan
       const t=it.srcset.split(',')[0].trim().split(' ')[0]||it.src;
       b.innerHTML='<img loading="lazy" alt="" src="'+t+'">';b.onclick=()=>show(k);strip.appendChild(b);it.th=b;});
     function show(k,first){cur=(k+N)%N;const it=items[cur];
-      const set=()=>{im.srcset=it.srcset;im.sizes='(min-width:1000px) 60vw, 92vw';im.src=it.src;im.alt=it.wim.querySelector('img').alt;};
+      const set=()=>{im.srcset=it.srcset;im.sizes='(min-width:1000px) 60vw, 92vw';im.src=it.src;im.alt=it.wim.querySelector('img').alt;im.style.transform=it.sc?'scale('+it.sc+')':'';};
       if(first) set(); else {im.classList.add('fade');setTimeout(()=>{im.onload=()=>im.classList.remove('fade');set();},140);}
       cap.innerHTML=(it.cap||'<span class="none">'+(ko?'작품 정보 준비 중':'Details to come')+'</span>')+'<div class="wv-n">'+pad(cur+1)+' / '+pad(N)+'</div>';
       if(note.dataset.k!==it.note){note.dataset.k=it.note;note.innerHTML=it.note?'<p>'+it.note+'</p>':'';}

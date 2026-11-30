@@ -47,7 +47,8 @@
    "medium": "디지털 페인팅",
    "medium_en": "Digital painting",
    "year": "2021",
-   "size": "70 × 70 cm"
+   "size": "70 × 70 cm",
+   "scale": "0.88"
   },
   {
    "image": "/images/exhibitions/2022-eco-echo/dp-02.jpg",
@@ -55,7 +56,9 @@
    "medium": "디지털 페인팅",
    "medium_en": "Digital painting",
    "year": "2021",
-   "size": "70 × 70 cm"
+   "size": "70 × 70 cm",
+   "title": "그 너머",
+   "scale": "0.88"
   },
   {
    "image": "/images/exhibitions/2022-eco-echo/dp-03.jpg",
@@ -63,7 +66,9 @@
    "medium": "디지털 페인팅",
    "medium_en": "Digital painting",
    "year": "2021",
-   "size": "60 × 60 cm"
+   "size": "60 × 60 cm",
+   "title": "物神",
+   "scale": "0.8"
   },
   {
    "image": "/images/exhibitions/2022-eco-echo/dp-04.jpg",
@@ -71,7 +76,8 @@
    "medium": "디지털 페인팅",
    "medium_en": "Digital painting",
    "year": "2021",
-   "size": "70 × 70 cm"
+   "size": "70 × 70 cm",
+   "scale": "0.88"
   },
   {
    "image": "/images/exhibitions/2022-eco-echo/dp-05.jpg",
@@ -79,15 +85,19 @@
    "medium": "디지털 페인팅",
    "medium_en": "Digital painting",
    "year": "2022",
-   "size": "70 × 70 cm"
+   "size": "70 × 70 cm",
+   "title": "eco echo",
+   "scale": "0.88"
   },
   {
    "image": "/images/exhibitions/2022-eco-echo/dp-06.jpg",
    "artist": "김청정",
    "medium": "디지털 페인팅",
    "medium_en": "Digital painting",
-   "year": "2021",
-   "size": "70 × 70 cm"
+   "year": "2022",
+   "size": "70 × 70 cm",
+   "title": "시공 11",
+   "scale": "0.88"
   },
   {
    "image": "/images/exhibitions/2022-eco-echo/dp-07.jpg",
@@ -95,6 +105,36 @@
    "medium": "디지털 페인팅",
    "medium_en": "Digital painting",
    "hide": true
+  },
+  {
+   "image": "/images/exhibitions/2022-eco-echo/dp-08.jpg",
+   "artist": "김청정",
+   "title": "빔",
+   "year": "2021",
+   "size": "70 × 70 cm",
+   "medium": "디지털 페인팅",
+   "medium_en": "Digital painting",
+   "scale": "0.88"
+  },
+  {
+   "image": "/images/exhibitions/2022-eco-echo/dp-09.jpg",
+   "artist": "김청정",
+   "title": "화려한 새벽",
+   "year": "2021",
+   "size": "70 × 70 cm",
+   "medium": "디지털 페인팅",
+   "medium_en": "Digital painting",
+   "scale": "0.88"
+  },
+  {
+   "image": "/images/exhibitions/2022-eco-echo/dp-10.jpg",
+   "artist": "김청정",
+   "title": "eco signal",
+   "year": "2020",
+   "size": "70 × 70 cm",
+   "medium": "디지털 페인팅",
+   "medium_en": "Digital painting",
+   "scale": "0.88"
   }
  ],
  "installs": [
