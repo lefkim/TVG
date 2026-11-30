@@ -67,10 +67,45 @@
    "url": "https://www.busan.com/view/busan/view.php?code=20221005000036"
   },
   {
+   "date": "2019.11.13",
+   "outlet": "국제신문",
+   "title": "캔버스 대신 태블릿 든 팔순 작가…환영과 실재, 그 경계가 뭔지 묻다",
+   "url": "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0500&key=20191114.22024005808"
+  },
+  {
    "date": "2009.05.04",
    "outlet": "연합뉴스",
    "title": "'빛과 조각으로 새긴 내면' — 김청정展",
-   "url": "https://www.yna.co.kr/view/AKR20090504120000005"
+   "url": "https://www.yna.co.kr/view/AKR20090504131500005"
+  },
+  {
+   "date": "2009.05.04",
+   "outlet": "CNB뉴스",
+   "title": "빛과 조각의 화려한 결합",
+   "url": "https://www.cnbnews.com/news/articleView.html?idxno=71980"
+  },
+  {
+   "date": "2002.03.23",
+   "outlet": "부산일보",
+   "title": "조각가 김청정 개인전… 빛으로 여는 조각의 새 지평",
+   "url": "https://www.busan.com/view/busan/view.php?code=20020323000463"
+  },
+  {
+   "date": "2002.02.23",
+   "outlet": "부산일보",
+   "title": "[부산미술계 이사람] 〈3〉 김청정",
+   "url": "https://www.busan.com/view/busan/view.php?code=20020223000435"
+  },
+  {
+   "date": "1999.06.18",
+   "outlet": "부산일보",
+   "title": "김청정 신라대 교수 ‘김세중 조각상’ 영예",
+   "url": "https://www.busan.com/view/busan/view.php?code=19990618000641"
+  },
+  {
+   "date": "1999.06.17",
+   "outlet": "연합뉴스",
+   "title": "김청정 교수, 제13회 김세중조각상 수상"
   }
  ],
  "cv": [
@@ -227,7 +262,9 @@
   "조세일보": "Joseilbo",
   "부산일보": "Busan Ilbo",
   "연합뉴스": "Yonhap News",
-  "중앙선데이": "JoongAng Sunday"
+  "중앙선데이": "JoongAng Sunday",
+  "국제신문": "Kookje Shinmun",
+  "CNB뉴스": "CNB News"
  },
  "cv_en": [
   [
