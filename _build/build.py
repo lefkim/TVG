@@ -432,7 +432,7 @@ def page_exhibition(e, prev, nxt, lang='ko'):
     elif installs and not e.get('no_bleed'):
         b = e.get('bleed') or installs[0]
         if b in installs: installs.remove(b)
-        bleed = {'src': b, 'pos': 'center'}
+        bleed = {'src': b, 'pos': e.get('bleed_pos', 'center')}
     if bleed:
         icap = f'{title} {u["inst_cap"]}'
         fig = img(bleed['src'], None, bleed.get('pos', 'center 58%'), icap, lazy=False, sizes='100vw', zoom=icap)
