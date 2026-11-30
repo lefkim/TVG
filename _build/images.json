@@ -14,21 +14,21 @@
   "w": 480
  },
  "/images/artists/hwang-chorong/card-work.jpg": {
-  "h": 1000,
+  "h": 1067,
   "v": [
    400,
-   750
+   800
   ],
-  "w": 750
+  "w": 800
  },
  "/images/artists/hwang-chorong/portrait-work.jpg": {
-  "h": 870,
+  "h": 900,
   "v": [
    400,
    800,
-   1160
+   1200
   ],
-  "w": 1160
+  "w": 1200
  },
  "/images/artists/jeong-kwangbok/portrait-th.jpg": {
   "h": 640,
