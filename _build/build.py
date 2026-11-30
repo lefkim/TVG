@@ -517,7 +517,7 @@ def page_artists(lang='ko'):
 
 def page_artist(a, lang='ko'):
     u = U[lang]
-    mine = [e for e in EXH if a['slug'] in (e.get('artists') or [])]
+    mine = [e for e in EXH if a['slug'] in (e.get('artists') or []) or a['slug'] in (e.get('participants') or [])]
     name = aname(a, lang)
     p = a.get('portrait') or {}
     pic = img(p['src'], '4/3', p.get('pos', 'center 22%'), name, lazy=False, sizes='(min-width:700px) 360px, 100vw') if p.get('src') else ''
@@ -548,9 +548,26 @@ def page_artist(a, lang='ko'):
         ivs = ''.join(img(s, '3/2', 'center', vcap(e), cls='bcd'[i % 3], sizes='(min-width:700px) 50vw, 100vw', zoom=vcap(e))
                       for i, (s, e) in enumerate(views))
         body += f'<section class="block tight wide"><span class="eyebrow">{u["views"]}</span><div class="installs">{ivs}</div></section>'
-    if a.get('works'):
-        body += ('<section class="block wide" style="padding-top:0"><span class="eyebrow">Works</span><div class="works"' + (' data-viewer' if len(a['works']) >= 3 else '') + '>'
-                 + ''.join(work_item(w, lang) for w in a['works']) + '</div></section>')
+    aw = [dict(w) for w in (a.get('works') or [])]
+    have = {w.get('image') for w in aw}
+    extra = []
+    for e in EXH:
+        solo = e.get('type') == 'solo' and (e.get('artists') or []) == [a['slug']]
+        for w in e.get('works') or []:
+            if w.get('hide') or w.get('image') in have: continue
+            if w.get('artist') == a['name_ko'] or (solo and not w.get('artist')):
+                extra.append({k: v for k, v in w.items() if k not in ('artist', 'note', 'note_en', '_note')}); have.add(w.get('image'))
+    def _yr(w):
+        import re as _r
+        m = _r.search(r'(\d{4})(?!.*\d{4})', str(w.get('year') or ''))
+        return int(m.group(1)) if m else 0
+    if a.get('works_order') == 'asc':
+        aw = sorted(aw + extra, key=_yr)
+    else:
+        aw = sorted(aw + extra, key=_yr, reverse=True)
+    if aw:
+        body += ('<section class="block wide" style="padding-top:0"><span class="eyebrow">Works</span><div class="works"' + (' data-viewer' if len(aw) >= 3 else '') + '>'
+                 + ''.join(work_item(w, lang) for w in aw) + '</div></section>')
     for _e in [x for x in EXH if a['slug'] in (x.get('artists') or []) and x.get('book')]:
         body += book_section(_e, lang)
     if mine:
