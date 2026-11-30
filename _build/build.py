@@ -455,7 +455,7 @@ def page_exhibition(e, prev, nxt, lang='ko'):
     for w in works: w['_note'] = (w.get('note_en') if lang == 'en' and w.get('note_en') else w.get('note')) or NOTE.get(w.get('artist'), '')
     if works:
         vw = ' data-viewer' if len(works) >= 3 else ''
-        body += (f'<section class="block wide" style="padding-top:0"><span class="eyebrow">Works</span><div class="works"{vw}>'
+        body += (f'<section class="block wide" style="padding-top:0"><span class="eyebrow">{('주요 작품' if lang == 'ko' else 'Selected Works') if e.get('external') else 'Works'}</span><div class="works"{vw}>'
                  + ''.join(work_item(w, lang) for w in works) + '</div></section>')
     if installs:
         cap = f'{title} {("현장" if lang == "ko" else "on site") if e.get("external") else u["inst_cap"]}'

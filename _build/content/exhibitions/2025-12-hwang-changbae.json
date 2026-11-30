@@ -23,7 +23,47 @@
  ],
  "lead_ko": "서울 연희동 황창배미술관에서 열린 《하늘과 땅과 물과 꽃》입니다. 한국화가 고(故) 황창배의 1980년대 후반 〈숨은그림찾기〉 연작을 중심으로, 1981년 동산방화랑 첫 개인전의 작품 일부를 함께 선보였습니다. 테오화랑 대표 김준희가 연구와 기획, 서문을 맡았습니다.",
  "lead_en": "Sky and Earth and Water and Flowers, at the Hwang Changbae Museum in Yeonhui-dong, Seoul. Centred on the late painter Hwang Changbae’s Hidden Pictures series of the late 1980s, it also showed several works from his first solo exhibition at Dongsanbang Gallery in 1981. Kim Junhee, director of TVG Gallery, led the research and curation and wrote the exhibition essay.",
- "works": [],
+ "works": [
+  {
+   "image": "/images/exhibitions/2025-12-hwang-changbae/work-1.jpg",
+   "artist": "황창배",
+   "title": "무제",
+   "title_en": "Untitled",
+   "year": "1987",
+   "size": "111 × 145 cm"
+  },
+  {
+   "image": "/images/exhibitions/2025-12-hwang-changbae/work-2.jpg",
+   "artist": "황창배",
+   "title": "무제",
+   "title_en": "Untitled",
+   "year": "1987"
+  },
+  {
+   "image": "/images/exhibitions/2025-12-hwang-changbae/work-3.jpg",
+   "artist": "황창배",
+   "title": "무제",
+   "title_en": "Untitled",
+   "year": "1987",
+   "size": "50 × 75 cm"
+  },
+  {
+   "image": "/images/exhibitions/2025-12-hwang-changbae/work-4.jpg",
+   "artist": "황창배",
+   "title": "무제",
+   "title_en": "Untitled",
+   "year": "1986",
+   "size": "51 × 76 cm"
+  },
+  {
+   "image": "/images/exhibitions/2025-12-hwang-changbae/work-5.jpg",
+   "artist": "황창배",
+   "title": "무제",
+   "title_en": "Untitled",
+   "year": "1986",
+   "size": "51 × 38 cm"
+  }
+ ],
  "info": [
   [
    "기획",
