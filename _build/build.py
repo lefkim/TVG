@@ -414,7 +414,8 @@ def book_section(e, lang):
     return (f'<section class="block tight wide"><span class="eyebrow">{eb}</span>'
             f'<div class="book" data-book=\'{data}\' data-l="{'Cover|Back' if lang == 'en' else '표지|뒷표지'}"><div class="book-stage"><img class="book-fallback" src="{first}" alt="{t}"></div>'
             f'<div class="book-ctl"><button type="button" class="bk-prev" aria-label="prev">←</button>'
-            f'<span class="bk-num"></span><button type="button" class="bk-next" aria-label="next">→</button></div>'
+            f'<span class="bk-num"></span><button type="button" class="bk-next" aria-label="next">→</button>'
+            f'<button type="button" class="bk-big">{"Enlarge" if lang == "en" else "크게 보기"}</button></div>'
             f'<p class="note book-cap">{t}<span class="book-hint"> · {hint}</span></p></div></section>')
 
 def page_exhibition(e, prev, nxt, lang='ko'):

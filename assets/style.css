@@ -713,3 +713,12 @@ a.r{color:inherit}
 @media(max-width:700px){.book-hint{display:none}.book-fallback{width:100%;margin:0}}
 .quote + .quote{border-top:0}
 .by + .quote{margin-top:34px}
+
+.bk-big{white-space:nowrap;background:none;border:none;color:var(--navy);font-size:11px;letter-spacing:.12em;cursor:pointer;padding:0 0 0 6px;text-decoration:underline;text-underline-offset:3px}
+.book-ov{position:fixed;inset:0;z-index:300;background:rgba(14,16,30,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 12px}
+.book-ov .book-stage{background:none;padding:0;width:100%}
+.book-ov .book-ctl{color:#fff;margin-top:14px}
+.book-ov .book-ctl button{border-color:rgba(255,255,255,.6);color:#fff}
+.book-ov .book-ctl button:hover{background:#fff;color:var(--navy)}
+.book-ov.at-start .bk-prev,.book-ov.at-end .bk-next{opacity:.25;pointer-events:none}
+.book-ov .bk-x{position:absolute;top:10px;right:16px;background:none;border:none;color:#fff;font-size:34px;line-height:1;cursor:pointer;z-index:2}
