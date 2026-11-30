@@ -264,8 +264,8 @@ def art_card(a, lang='ko'):
 def work_item(w, lang='ko'):
     import re as _re
     title = tx(w, 'title', lang) or ''
-    who = (nm(w['artist'], lang) + ' ') if w.get('artist') else ''
-    t = (f'《{title}》' if lang == 'ko' else f'<i>{title}</i>') if title else ''
+    who = (nm(w['artist'], lang) + (', ' if title else '')) if w.get('artist') else ''
+    t = (f'〈{title}〉' if lang == 'ko' else f'<i>{title}</i>') if title else ''
     yr = f', {tx(w, "year", lang)}' if w.get('year') else ''
     head_txt = _re.sub(r'<[^>]+>', '', f'{who}{t}{yr}').strip()
     sub = ' · '.join(x for x in (tx(w, 'medium', lang) if w.get('medium') else '', tx(w, 'size', lang) if w.get('size') else '') if x)
