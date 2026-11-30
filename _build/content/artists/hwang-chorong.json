@@ -288,5 +288,13 @@
  ],
  "press_outlets_en": {
   "가톨릭신문": "Catholic Times"
+ },
+ "card": {
+  "src": "/images/artists/hwang-chorong/card-work.jpg",
+  "pos": "center"
+ },
+ "portrait": {
+  "src": "/images/artists/hwang-chorong/portrait-work.jpg",
+  "pos": "center"
  }
 }

@@ -13,6 +13,23 @@
   ],
   "w": 480
  },
+ "/images/artists/hwang-chorong/card-work.jpg": {
+  "h": 1000,
+  "v": [
+   400,
+   750
+  ],
+  "w": 750
+ },
+ "/images/artists/hwang-chorong/portrait-work.jpg": {
+  "h": 870,
+  "v": [
+   400,
+   800,
+   1160
+  ],
+  "w": 1160
+ },
  "/images/artists/jeong-kwangbok/portrait-th.jpg": {
   "h": 640,
   "v": [
@@ -42,6 +59,24 @@
    400
   ],
   "w": 560
+ },
+ "/images/artists/kim-intae/card-work.jpg": {
+  "h": 1500,
+  "v": [
+   400,
+   800,
+   1125
+  ],
+  "w": 1125
+ },
+ "/images/artists/kim-intae/portrait-work.jpg": {
+  "h": 1201,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1601
  },
  "/images/artists/noh-sangdong/portrait-th.jpg": {
   "h": 640,

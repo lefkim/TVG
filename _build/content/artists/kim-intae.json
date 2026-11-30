@@ -23,5 +23,13 @@
   "Prugio Hanam Hills Park (2021)",
   "Shilla Stay Samseong (2020)",
   "Raemian Jangwi (2020)"
- ]
+ ],
+ "card": {
+  "src": "/images/artists/kim-intae/card-work.jpg",
+  "pos": "center"
+ },
+ "portrait": {
+  "src": "/images/artists/kim-intae/portrait-work.jpg",
+  "pos": "center"
+ }
 }
