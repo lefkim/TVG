@@ -243,6 +243,13 @@ def aname(a, lang):
     return ' '.join(w.capitalize() for w in a['name_en'].split()) if lang == 'en' else a['name_ko']
 def etitle(e, lang): return tx(e, 'title', lang)
 def esub(e, lang): return tx(e, 'subtitle', lang) or ''
+def ewho(e, lang):
+    names = [aname(BYSLUG[p], lang) if p in BYSLUG else nm(p, lang) for p in (e.get('participants') or [])]
+    s = ' · '.join(names)
+    cur = next((v for k, v in (e.get('info') or []) if k == '기획'), None)
+    if cur:
+        s += (f' (기획: {cur})' if lang != 'en' else f' (Curated by {nm(cur, lang)})')
+    return s or esub(e, lang)
 
 # ─────────────────────────── 부품
 def exh_row(e, lang='ko'):
@@ -250,7 +257,7 @@ def exh_row(e, lang='ko'):
             f'<div class="top"><span class="yr">{period(e)}</span>'
             f'<span class="ty">{TYPE.get(e["type"], "")}</span></div>'
             f'<div class="ti">{etitle(e, lang)}</div>'
-            f'<div class="ar">{esub(e, lang)}</div></a>')
+            f'<div class="ar">{ewho(e, lang)}</div></a>')
 
 def art_card(a, lang='ko'):
     p = a.get('card') or {}
@@ -329,7 +336,7 @@ def page_home(lang='ko'):
             notice = f'<div class="notice"><span class="nbadge">{u["soon"]}</span>\n    <span>{txt}</span></div>\n  '
         meta = (f'    <div class="hero-meta wide"><div class="status">{STATUS[phase(e)]}</div>\n'
                 f'      <h1 class="exh">{etitle(e, lang)}</h1>\n'
-                f'      <div class="who">{esub(e, lang)}<br>{period(e)}</div>\n'
+                f'      <div class="who">{ewho(e, lang)}<br>{period(e)}</div>\n'
                 f'      <a href="{L(lang, "/exhibitions/" + e["slug"] + "/")}" class="more mt">{u["see"]}</a></div>')
         if h.get('mode') == 'poster':
             pimg = img(h.get("src"), h.get("ratio", "1838/2600"), "center", etitle(e, lang), lazy=False, sizes="(min-width:700px) 400px, 76vw")
