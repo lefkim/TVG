@@ -25,11 +25,11 @@
   "Raemian Jangwi (2020)"
  ],
  "card": {
-  "src": "/images/artists/kim-intae/card-work.jpg",
+  "src": "/images/artists/kim-intae/card.jpg",
   "pos": "center"
  },
  "portrait": {
-  "src": "/images/artists/kim-intae/portrait-work.jpg",
+  "src": "/images/artists/kim-intae/portrait.jpg",
   "pos": "center"
  }
 }

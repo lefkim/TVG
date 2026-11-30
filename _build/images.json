@@ -67,6 +67,14 @@
   ],
   "w": 1125
  },
+ "/images/artists/kim-intae/card.jpg": {
+  "h": 1200,
+  "v": [
+   400,
+   800
+  ],
+  "w": 900
+ },
  "/images/artists/kim-intae/portrait-work.jpg": {
   "h": 1201,
   "v": [
@@ -75,6 +83,16 @@
    1400
   ],
   "w": 1601
+ },
+ "/images/artists/kim-intae/portrait.jpg": {
+  "h": 1478,
+  "v": [
+   400,
+   800,
+   1400,
+   1970
+  ],
+  "w": 1970
  },
  "/images/artists/noh-sangdong/portrait-th.jpg": {
   "h": 640,
