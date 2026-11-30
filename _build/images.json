@@ -1899,15 +1899,6 @@
   ],
   "w": 654
  },
- "/images/exhibitions/2025-12-hwang-changbae/work-2.jpg": {
-  "h": 1229,
-  "v": [
-   400,
-   800,
-   1400
-  ],
-  "w": 1404
- },
  "/images/exhibitions/2025-12-hwang-changbae/work-3.jpg": {
   "h": 1406,
   "v": [
@@ -1917,6 +1908,16 @@
    2080
   ],
   "w": 2080
+ },
+ "/images/exhibitions/2025-12-hwang-changbae/work-4.jpg": {
+  "h": 1469,
+  "v": [
+   400,
+   800,
+   1400,
+   2173
+  ],
+  "w": 2173
  },
  "/images/exhibitions/2025-12-hwang-changbae/work-5.jpg": {
   "h": 1665,
