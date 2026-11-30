@@ -458,12 +458,13 @@ def page_exhibition(e, prev, nxt, lang='ko'):
         body += (f'<section class="block wide" style="padding-top:0"><span class="eyebrow">Works</span><div class="works"{vw}>'
                  + ''.join(work_item(w, lang) for w in works) + '</div></section>')
     if installs:
-        cap = f'{title} {u["inst_cap"]}'
+        cap = f'{title} {("현장" if lang == "ko" else "on site") if e.get("external") else u["inst_cap"]}'
         ivs = ''.join(img(s, '3/2', 'center', cap, cls='bcd'[i % 3], sizes='(min-width:700px) 50vw, 100vw', zoom=cap)
                       for i, s in enumerate(installs))
         credit = nm(e.get('photo_credit') or '', lang)
         note = (f'<p class="note">사진 ⓒ {credit}</p>' if lang == 'ko' else f'<p class="note">Photos ⓒ {credit}</p>') if credit else ''
-        body += f'<section class="block tight wide"><span class="eyebrow">Installation Views</span><div class="installs">{ivs}</div>{note}</section>'
+        ilab = ('현장 기록' if lang == 'ko' else 'On Site') if e.get('external') else 'Installation Views'
+        body += f'<section class="block tight wide"><span class="eyebrow">{ilab}</span><div class="installs">{ivs}</div>{note}</section>'
     body += book_section(e, lang)
     for s in e.get('artist_sections') or []:
         a = BYSLUG[s]

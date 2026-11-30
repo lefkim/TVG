@@ -28,32 +28,7 @@
  ],
  "lead_ko": "대구 봉산문화회관에서 열린 노상동 개인전 《전면화》입니다. 같은 높이의 공중에서 일정한 간격으로 먹을 떨어뜨리고 획을 내리긋는 ‘전면화(前面畵)’ 연작을 선보였습니다. 테오화랑은 전시 기획과 서문으로 참여했습니다.",
  "lead_en": "Front Painting, a solo exhibition by Noh Sangdong at the Bongsan Cultural Center in Daegu. It presented his Front Painting (前面畵) series—ink let fall from a fixed height at regular intervals, with strokes drawn down through it. TVG Gallery took part as curator and wrote the exhibition essay.",
- "works": [
-  {
-   "image": "/images/exhibitions/2024-04-noh-bongsan/work-0to1.jpg",
-   "artist": "노상동",
-   "title": "0 to 1",
-   "year": "2024",
-   "medium": "캔버스에 먹",
-   "medium_en": "Ink on canvas",
-   "size": "53 × 45 cm"
-  },
-  {
-   "image": "/images/exhibitions/2024-04-noh-bongsan/work-a.jpg",
-   "artist": "노상동",
-   "hide": true
-  },
-  {
-   "image": "/images/exhibitions/2024-04-noh-bongsan/work-b.jpg",
-   "artist": "노상동",
-   "hide": true
-  },
-  {
-   "image": "/images/exhibitions/2024-04-noh-bongsan/work-c.jpg",
-   "artist": "노상동",
-   "hide": true
-  }
- ],
+ "works": [],
  "info": [
   [
    "기획",
