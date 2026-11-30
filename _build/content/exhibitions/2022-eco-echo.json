@@ -48,7 +48,8 @@
    "medium_en": "Digital painting",
    "year": "2021",
    "size": "70 × 70 cm",
-   "scale": "0.88"
+   "scale": "0.88",
+   "hide": true
   },
   {
    "image": "/images/exhibitions/2022-eco-echo/dp-02.jpg",
@@ -77,7 +78,8 @@
    "medium_en": "Digital painting",
    "year": "2021",
    "size": "70 × 70 cm",
-   "scale": "0.88"
+   "scale": "0.88",
+   "hide": true
   },
   {
    "image": "/images/exhibitions/2022-eco-echo/dp-05.jpg",
