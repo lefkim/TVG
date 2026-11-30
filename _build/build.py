@@ -245,7 +245,7 @@ def etitle(e, lang): return tx(e, 'title', lang)
 def esub(e, lang): return tx(e, 'subtitle', lang) or ''
 def ewho(e, lang):
     names = [aname(BYSLUG[p], lang) if p in BYSLUG else nm(p, lang) for p in (e.get('participants') or [])]
-    s = ' · '.join(names)
+    s = '<br>'.join(' · '.join(names[i:i + 4]) for i in range(0, len(names), 4))
     cur = next((v for k, v in (e.get('info') or []) if k == '기획'), None)
     if cur:
         s += (f' (기획: {cur})' if lang != 'en' else f' (Curated by {nm(cur, lang)})')
