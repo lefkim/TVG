@@ -372,7 +372,7 @@ def page_home(lang='ko'):
   <section class="block tight mid sec-about">
     <span class="eyebrow">About</span>
     <p class="lead">{lead}</p>
-    <a href="{L(lang, '/about/')}" class="more mt">{u['about']}</a>
+    <a href="{L(lang, '/about/')}" class="more mt">{'화랑 소개 더 보기' if lang == 'ko' else 'Read more'}</a>
   </section>
   <section class="block wide sec-visit">
     <span class="eyebrow">Visit</span>
