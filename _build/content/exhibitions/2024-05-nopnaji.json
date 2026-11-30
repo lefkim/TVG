@@ -13,7 +13,7 @@
  "artists": [
   "kim-chungjung"
  ],
- "lead_ko": "이번 전시에서는 1977년 작 〈숨쉬는 돌〉을 비롯하여 시대를 앞선 조형 감각과 혼신의 힘으로 제작된 브론즈, 나무, 대리석, 혼합 재료 작품들이 그 자체로 살아 있음의 생명력을 뿜어냅니다.",
+ "lead_ko": "이번 전시에서는 1977년 작 〈숨 쉬는 돌〉을 비롯하여 시대를 앞선 조형 감각과 혼신의 힘으로 제작된 브론즈, 나무, 대리석, 혼합 재료 작품들이 그 자체로 살아 있음의 생명력을 뿜어냅니다.",
  "installs": [
   "/images/exhibitions/2024-05-nopnaji/view-02.jpg",
   "/images/exhibitions/2024-05-nopnaji/view-03.jpg",
@@ -61,11 +61,11 @@
   {
    "image": "/images/exhibitions/2024-05-nopnaji/work-breathing.jpg",
    "artist": "김청정",
-   "title": "숨쉬는 돌",
+   "title": "숨 쉬는 돌",
    "title_en": "Breathing Stone",
    "year": "1977",
-   "medium": "복합재료에 채색",
-   "medium_en": "Paint on mixed media",
+   "medium": "시멘트에 채색",
+   "medium_en": "Paint on cement",
    "size": "23 × 18 × 17 cm"
   },
   {
