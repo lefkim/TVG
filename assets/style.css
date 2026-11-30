@@ -722,3 +722,123 @@ a.r{color:inherit}
 .book-ov.at-start .bk-prev,.book-ov.at-end .bk-next{opacity:.25;pointer-events:none}
 .book-ov .bk-x{position:absolute;top:10px;right:16px;background:none;border:none;color:#fff;font-size:34px;line-height:1;cursor:pointer;z-index:2}
 .book-ctl .bk-big{width:auto;height:38px;padding:0 16px;white-space:nowrap;font-size:12px;letter-spacing:.1em;margin-left:6px}
+
+/* desktop: larger small text (2026-11-30) */
+@media(min-width:1000px){
+.util{font-size:13px}
+.util button{font-size:13px}
+.panel a{font-size:13.5px}
+.panel a em{font-size:11px}
+.eyebrow{font-size:11px}
+.more{font-size:11px}
+.ph::after{font-size:10px}
+.notice{font-size:13px}
+.nbadge{font-size:11px}
+.dday{font-size:10.5px}
+.prep-sub{font-size:13px}
+.status{font-size:10.5px}
+.who{font-size:14px}
+.tag{font-size:10px}
+.exh-card .sub{font-size:13px}
+.arc-row .yr{font-size:12px}
+.arc-row .ty{font-size:10.5px}
+.arc-row .ar{font-size:13px}
+.art-card .kn{font-size:15.5px}
+.art-card .en{font-size:11px}
+.art-card .yr{font-size:11.5px}
+.serif-body{font-size:15px}
+.note{font-size:12.5px}
+.cap{font-size:13px}
+.cap b{font-size:14px}
+.coll{font-size:10.5px}
+.inq{font-size:11px}
+.stmt p{font-size:15px}
+.stmt .by{font-size:12.5px}
+.tbl .k{font-size:11px}
+.tbl .v{font-size:14px}
+.cv-block h4{font-size:10.5px}
+.cv-block ul{font-size:14px}
+.cv-block li span{font-size:12.5px}
+.quote p{font-size:15.5px}
+.quote footer{font-size:12.5px}
+.together .r{font-size:14.5px}
+.together .r span:first-child{font-size:12.5px}
+.together .r span:last-child{font-size:10.5px}
+.prog-row h4{font-size:15.5px}
+.prog-row .d{font-size:13px}
+.prog-row .when{font-size:12.5px}
+.principle .n{font-size:12.5px}
+.principle h4{font-size:15.5px}
+.principle p{font-size:14px}
+.people .nm{font-size:15px}
+.people .ti{font-size:12px}
+.form-mock label{font-size:10.5px}
+.form-mock .field{font-size:14px}
+.form-mock .opts div{font-size:14.5px}
+.btn-mock{font-size:11.5px}
+.g-item .nm{font-size:15.5px}
+.g-item .walk{font-size:12px}
+.g-item .ds{font-size:13.5px}
+.g-item .ds em{font-size:10.5px}
+.g-item .nm::after{font-size:14.5px}
+.g-more .ad{font-size:13.5px}
+.g-more .ad b{font-size:13.5px}
+.mapbtn{font-size:11px}
+.g-intro{font-size:14px}
+.g-cta span{font-size:13.5px}
+.stamp{font-size:12px}
+.steps .s .n{font-size:14.5px}
+.steps .s .t{font-size:14.5px}
+.chk span{font-size:13.5px}
+.fname{font-size:13px}
+.fnav a{font-size:13.5px}
+.fcopy{font-size:12.5px}
+.a-en{font-size:13px}
+.a-en2{font-size:13.5px}
+.g-note{font-size:13.5px}
+.prep-note{font-size:15px}
+.prep-box p{font-size:15px}
+.prep-box p.w{font-size:14px}
+.exl .l{font-size:11px}
+.exl .d{font-size:12.5px}
+.ex-head .who{font-size:14px}
+.acc-note p{font-size:15.5px}
+.tbl .v .tone{font-size:13px}
+.maplinks a{font-size:12.5px}
+.tnote{font-size:13.5px}
+.pr-row .dt{font-size:12.5px}
+.pr-row .ou{font-size:12.5px}
+.pr-row .ti{font-size:15.5px}
+.cvfold summary .lb{font-size:11.5px}
+.lead.sub{font-size:15.5px}
+.imcap{font-size:12.5px}
+.p-row .ti{font-size:11.5px}
+.sign .dt{font-size:13.5px}
+.stnote .nt{font-size:13px}
+.stnote .poem span{font-size:15px}
+.stnote cite{font-size:12px}
+#lb .cap{font-size:12.5px}
+.next .who{font-size:14.5px}
+.next .op{font-size:14.5px}
+.next .op span{font-size:11px}
+.epi cite{font-size:13px}
+.stmt .stsec{font-size:11px}
+.stmt .pull{font-size:15.5px}
+.stmt .pull cite{font-size:12.5px}
+.pos .lb{font-size:10.5px}
+.g-more .tx{font-size:15px}
+.orig summary .lb{font-size:13.5px}
+.obody p{font-size:15px}
+.obody .osrc{font-size:12.5px}
+.g-intro p{font-size:15.5px}
+.g-intro .itail{font-size:13.5px}
+.g-intro .inote{font-size:15px}
+.pcred{font-size:12px}
+.wv-cap{font-size:13px}
+.wv-cap b{font-size:15px}
+.wv-n{font-size:11.5px}
+.wv-note p{font-size:15px}
+.book-ctl{font-size:13.5px}
+.book-ctl .bk-big{font-size:13.5px}
+.arc-row{grid-template-columns:200px 70px 1fr 290px}
+}
