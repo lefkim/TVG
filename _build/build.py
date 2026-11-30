@@ -122,7 +122,7 @@ def head(title, desc, path, lang='ko', alternates=None, extra_style=''):
             f'<meta property="og:type" content="website">\n'
             f'<meta property="og:locale" content="{"ko_KR" if lang == "ko" else "en_US"}">\n'
             f'<meta property="og:url" content="{url}">\n'
-            f'<meta property="og:image" content="{BASE}/assets/og.png">\n'
+            f'<meta property="og:image" content="{BASE}/assets/og-tvg.png">\n'
             f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
             f'<meta property="og:image:alt" content="{site}">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n'
