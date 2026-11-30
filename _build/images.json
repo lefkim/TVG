@@ -100,12 +100,14 @@
   "w": 1440
  },
  "/images/exhibitions/2021-12-chil/poster.jpg": {
-  "h": 1181,
+  "h": 2576,
   "v": [
    400,
-   800
+   800,
+   1400,
+   1822
   ],
-  "w": 1181
+  "w": 1822
  },
  "/images/exhibitions/2021-12-chil/view-01.jpg": {
   "h": 1733,
