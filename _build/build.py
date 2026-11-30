@@ -631,8 +631,8 @@ def page_about():
 def page_about_en():
     E = ABOUT_EN
     ps = '<hr class="sep">'.join(('<p class="first">' if i == 0 else '<p>') + t + '</p>' for i, t in enumerate(E['paras']))
-    s = E['sign']
-    sign = f'<div class="sign"><div class="dt">{s["date"]}</div><div class="who">{s["who"]}</div></div>'
+    s = E.get('sign')
+    sign = f'<div class="sign"><div class="dt">{s["date"]}</div><div class="who">{s["who"]}</div></div>' if s else ''
     more = ''.join(f'<hr class="sep"><h3>{sec["title"]}</h3>' + ''.join(f'<p>{p}</p>' for p in sec['paras']) for sec in E['sections'])
     if E.get('note'): more += f'<p class="note-ko">{E["note"]}</p>'
     body = f'''<section class="block wide">
