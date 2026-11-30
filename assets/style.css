@@ -711,3 +711,5 @@ a.r{color:inherit}
 .bk-num{min-width:84px;text-align:center;font-variant-numeric:tabular-nums}
 .book-cap{text-align:center;margin-top:12px}
 @media(max-width:700px){.book-hint{display:none}.book-fallback{width:100%;margin:0}}
+.quote + .quote{border-top:0}
+.by + .quote{margin-top:34px}

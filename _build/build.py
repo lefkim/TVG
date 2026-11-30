@@ -28,7 +28,9 @@ ABOUT_EN = load('about_en.json')
 VISIT  = load('visit.json')
 GUIDE  = load('guide.json')
 RENTAL = load('rental.json')
-EXH    = sorted(loadall('exhibitions'), key=lambda e: e['start'], reverse=True)
+ALLX   = sorted(loadall('exhibitions'), key=lambda e: e['start'], reverse=True)
+EXH    = [e for e in ALLX if not e.get('external')]
+PROJ   = [e for e in ALLX if e.get('external')]
 ART    = sorted(loadall('artists'), key=lambda a: a['order'])
 BYSLUG = {a['slug']: a for a in ART}
 BASE   = SITE['url'].rstrip('/')
@@ -243,6 +245,8 @@ def aname(a, lang):
     return ' '.join(w.capitalize() for w in a['name_en'].split()) if lang == 'en' else a['name_ko']
 def etitle(e, lang): return tx(e, 'title', lang)
 def esub(e, lang): return tx(e, 'subtitle', lang) or ''
+def evenue(e, lang):
+    return (e.get('venue_en') or 'TVG Gallery') if lang == 'en' else (e.get('venue_ko') or e.get('venue_html') or '테오화랑')
 def ewho(e, lang):
     names = [aname(BYSLUG[p], lang) if p in BYSLUG else nm(p, lang) for p in (e.get('participants') or [])]
     s = '<br>'.join(' · '.join(names[i:i + 4]) for i in range(0, len(names), 4))
@@ -255,9 +259,9 @@ def ewho(e, lang):
 def exh_row(e, lang='ko'):
     return (f'<a href="{L(lang, "/exhibitions/" + e["slug"] + "/")}" class="arc-row">'
             f'<div class="top"><span class="yr">{period(e)}</span>'
-            f'<span class="ty">{TYPE.get(e["type"], "")}</span></div>'
+            f'<span class="ty">{"Project" if e.get("external") else TYPE.get(e["type"], "")}</span></div>'
             f'<div class="ti">{etitle(e, lang)}</div>'
-            f'<div class="ar">{ewho(e, lang)}</div></a>')
+            f'<div class="ar">{ewho(e, lang)}{("<br>" + evenue(e, lang)) if e.get("external") else ""}</div></a>')
 
 def art_card(a, lang='ko'):
     p = a.get('card') or {}
@@ -386,6 +390,13 @@ def page_exhibitions(lang='ko'):
   <h1 class="pg">{U[lang]['exh_pg']}</h1>
   <div class="arc">{rows}</div>
 </section>'''
+    if PROJ:
+        pr = ''.join(exh_row(e, lang) for e in PROJ)
+        lab = '외부 기획 &nbsp;PROJECTS' if lang == 'ko' else 'PROJECTS'
+        note = ('테오화랑이 기획하거나 글을 쓴 외부 전시입니다.' if lang == 'ko' else 'Exhibitions outside the gallery curated or written by TVG Gallery.')
+        body += f'''<section class="block wide" style="padding-top:0"><span class="eyebrow">{lab}</span><p class="note" style="margin:6px 0 14px">{note}</p>
+  <div class="arc">{pr}</div>
+</section>'''
     if lang == 'ko': page('/exhibitions/', '전시 — 테오화랑', '테오화랑 전시 아카이브', body, 'exhibitions', pair=True)
     else: page('/en/exhibitions/', 'Exhibitions — TVG Gallery', 'Exhibition archive of TVG Gallery, Seoul', body, 'exhibitions', lang='en', pair=True)
 
@@ -409,7 +420,7 @@ def page_exhibition(e, prev, nxt, lang='ko'):
     u = U[lang]; ph = phase(e); h = e.get('hero') or {}
     title = etitle(e, lang)
     body = f'''<section class="ex-head wide">
-    <div class="status past">{STATUS[ph]}</div>
+    <div class="status past">{('Project · ' + evenue(e, lang)) if e.get('external') else STATUS[ph]}</div>
     <h1 class="exh">{title}</h1>
     <div class="who">{esub(e, lang)}<br>{period(e)}{u['ended'] if ph == 'past' else ''}</div>
   </section>'''
@@ -483,7 +494,7 @@ def page_exhibition(e, prev, nxt, lang='ko'):
         else:
             body += (f'<section class="block narrow stmt"><span class="eyebrow" style="border-top:none;padding-top:0">Critical Text</span>'
                      f'<p class="note" style="margin-bottom:18px">In Korean.</p><div lang="ko">{c["html"]}</div></section>')
-    venue = (e.get('venue_en') or 'TVG Gallery') if lang == 'en' else (e.get('venue_html') or '테오화랑')
+    venue = (e.get('venue_en') or 'TVG Gallery') if lang == 'en' else (e.get('venue_html') or e.get('venue_ko') or '테오화랑')
     rows = [(u['dates'], period(e)), (u['venue'], venue)]
     who = []
     for p in e.get('participants') or []:
@@ -517,7 +528,7 @@ def page_artists(lang='ko'):
 
 def page_artist(a, lang='ko'):
     u = U[lang]
-    mine = [e for e in EXH if a['slug'] in (e.get('artists') or []) or a['slug'] in (e.get('participants') or [])]
+    mine = [e for e in ALLX if a['slug'] in (e.get('artists') or []) or a['slug'] in (e.get('participants') or [])]
     name = aname(a, lang)
     p = a.get('portrait') or {}
     pic = img(p['src'], '4/3', p.get('pos', 'center 22%'), name, lazy=False, sizes='(min-width:700px) 360px, 100vw') if p.get('src') else ''
@@ -551,7 +562,7 @@ def page_artist(a, lang='ko'):
     aw = [dict(w) for w in (a.get('works') or [])]
     have = {w.get('image') for w in aw}
     extra = []
-    for e in EXH:
+    for e in ALLX:
         solo = e.get('type') == 'solo' and (e.get('artists') or []) == [a['slug']]
         for w in e.get('works') or []:
             if w.get('hide') or w.get('image') in have: continue
@@ -575,7 +586,7 @@ def page_artist(a, lang='ko'):
             t = etitle(e, lang)
             return f'《{t}》' if lang == 'ko' else f'<i>{t}</i>'
         rows = ''.join(f'<a class="r" href="{L(lang, "/exhibitions/" + e["slug"] + "/")}"><span>{e["start"][:4]}</span>'
-                       f'<span>{ttl(e)}</span><span>{TYPE.get(e["type"], "")}</span></a>' for e in mine)
+                       f'<span>{ttl(e)}</span><span>{"Project" if e.get("external") else TYPE.get(e["type"], "")}</span></a>' for e in mine)
         body += f'<section class="block tight mid"><span class="eyebrow">{u["together"]}</span>\n  <div class="together">{rows}</div></section>'
     col = a.get('collections_en') if lang == 'en' and a.get('collections_en') else a.get('collections', [])
     pub = a.get('public_works_en') if lang == 'en' and a.get('public_works_en') else a.get('public_works', [])
@@ -749,6 +760,8 @@ if __name__ == '__main__':
         if lang == 'ko': page_guide()
         for i, e in enumerate(EXH):
             page_exhibition(e, EXH[i + 1] if i + 1 < len(EXH) else None, EXH[i - 1] if i > 0 else None, lang)
+        for i, e in enumerate(PROJ):
+            page_exhibition(e, PROJ[i + 1] if i + 1 < len(PROJ) else None, PROJ[i - 1] if i > 0 else None, lang)
         for a in ART: page_artist(a, lang)
     write_sitemap()
     if _dirty and not CHECK:
