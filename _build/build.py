@@ -405,7 +405,7 @@ def book_section(e, lang):
     if not B: return ''
     import json as _j
     pages = [f"{B['dir']}{i:02d}.jpg" for i in range(B['n'])]
-    data = _j.dumps({'pages': pages, 'w': B['w'], 'h': B['h'], 'hard': B.get('hard', []), 'blank': B.get('blank', [])})
+    data = _j.dumps({'pages': pages, 'w': B['w'], 'h': B['h'], 'hard': B.get('hard', []), 'blank': B.get('blank', []), **({'off': B['off']} if 'off' in B else {}), **({'total': B['total']} if 'total' in B else {})})
     t = (B.get('title_en') if lang == 'en' else B.get('title')) or ''
     eb = 'Booklet' if lang == 'en' else '전시 책자'
     hint = 'Drag a corner or use the arrows to turn the pages.' if lang == 'en' else '모서리를 끌거나 화살표를 눌러 넘겨 보세요.'

@@ -99,8 +99,8 @@ if(ko){ko.onclick=()=>{if(!go('ko'))lang('ko')};en.onclick=()=>{if(!go('en'))lan
     var d=JSON.parse(el.getAttribute('data-book'));
     var stage=el.querySelector('.book-stage'), num=el.querySelector('.bk-num');
     if(stage.clientWidth<560){ /* single-page view: drop the blank inside covers */
-      d.pages=d.pages.filter(function(_,i){return d.blank.indexOf(i)<0}); d.hard=[0,d.pages.length-1]; d.blank=[]; d.off=0;
-    } else d.off=1;
+      d.pages=d.pages.filter(function(_,i){return d.blank.indexOf(i)<0}); d.hard=[0,d.pages.length-1]; d.blank=[]; d.off=0; d.total=0;
+    } else d.off=('off' in d)?d.off:1;
     var host=document.createElement('div'); host.className='book-flip';
     d.pages.forEach(function(src,i){
       var p=document.createElement('div'); p.className='bk-pg'+(d.blank.indexOf(i)>=0?' blank':'');
@@ -118,7 +118,7 @@ if(ko){ko.onclick=()=>{if(!go('ko'))lang('ko')};en.onclick=()=>{if(!go('en'))lan
     function upd(){var i=pf.getCurrentPageIndex(), land=pf.getOrientation()==='landscape';
       var ks=(land&&i>0&&i<N-1)?[i,i+1]:[i];
       var t=ks.map(pn).filter(function(x){return x!=null});
-      num.textContent=t.join('–')+(t[0]===L[0]||t[0]===L[1]?'':' / '+(N-2-2*d.off));
+      num.textContent=t.join('–')+(t[0]===L[0]||t[0]===L[1]?'':' / '+(d.total||(N-2-2*d.off)));
       el.classList.toggle('at-start',i===0); el.classList.toggle('at-end',ks[ks.length-1]>=N-1);}
     pf.on('flip',upd); pf.on('changeOrientation',upd); upd();
     el.querySelector('.bk-prev').onclick=function(){pf.flipPrev()};

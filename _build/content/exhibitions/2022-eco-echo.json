@@ -65,5 +65,26 @@
  "subtitle_en": "Kim Chungjung",
  "statement_html_en": "<blockquote class=\"epi\"><span>Endless time, with no place of beginning and no place of end</span><span>The weight of a being lighter than down, and the measure of a life weighed against the cosmos itself</span><span>The tremor of wind lingering on a leaf</span><span>Empty air holding rising smoke</span><span>The real and the illusory of things caught on the face of a mirror</span><span>What does it mean to live?</span><span>Beyond the passing, ash-grey scene of life’s turmoil, the meaning of being across time</span><span>Where are we, and where are we going?</span><cite>— Kim Chungjung</cite></blockquote><p>In October and November 2022, TVG Gallery presents <i>eco echo</i>, an exhibition by Kim Chungjung. Since beginning his career in the late 1960s and early 1970s as a member of the Korean Avant-Garde Association (AG), Kim has built a world firmly his own, showing an experimental spirit ahead of its time across abstract sculpture, mixed-media installation and digital painting. The twenty-two digital paintings and the bronze and wooden works shown here carry to us, as the voice of his artist’s note does, the questions that never leave his mind.</p><p>With <i>eco echo</i>, Kim puts forward digital painting as a medium. On the gallery walls, viewers meet the square, the essence of the flat plane and in itself a symbol of a world, in a new material form. Yet the first thing to say about this work, by an artist who has long worked in three dimensions, is that these smooth, luminous squares hold an infinite, three-dimensional space-time. They do so through a weave of pixelated light and color and a many-layered formal language, and they do so through the subjects the artist has placed within them. Kim’s digital paintings show the world around us, and they also unfold within themselves an infinite time and space that our eyes cannot perceive. Branches in spring flower, autumn leaves covering cold ground, the rush of water, light shimmering over everything: these let us know a changing world, the ecology and cycles of nature. The abstract forms, for their part, grow out of the reflection that has driven all of his work so far, on becoming and vanishing, beginning and end, the real and the illusory, and being itself, and they show the depth and breadth a new medium can reach. What should be stressed above all, though, is that such work cannot come from realizing these themes alone. It is the result of an unwaveringly intense artistic spirit probing the essential nature of the digital medium, and it may be called the arrival of a digital aesthetic rarely seen today.</p><p>And so everything that comes into relation within Kim Chungjung’s world at last resounds: it echoes. This echo can be spoken of again as change, correspondence, cycle and return, all of these at once. Perhaps the artist is speaking of the meeting and answering of one thing with another within this world, of one thing changed by another, of the cycle and return of one thing or of everything. We who are fated, as living beings, to swim through this world alone and together can, we believe, gladly take this message of echo to heart.</p>",
  "lead_ko": "1960년대 말부터 추상 조각과 미디어 설치, 디지털 회화를 넘나들어 온 김청정의 개인전입니다. 디지털 페인팅 22점과 브론즈, 나무 소재의 입체 작품으로, 매끄럽게 빛나는 사각의 평면 안에 생성과 소멸, 실상과 허상에 대한 오랜 질문을 펼쳐 보였습니다.",
- "lead_en": "A solo exhibition by Kim Chungjung, who since the late 1960s has moved across abstract sculpture, mixed-media installation and digital painting. In twenty-two digital paintings and works in bronze and wood, he unfolded long-held questions of creation and extinction, the real and the illusory, within smooth, luminous square surfaces."
+ "lead_en": "A solo exhibition by Kim Chungjung, who since the late 1960s has moved across abstract sculpture, mixed-media installation and digital painting. In twenty-two digital paintings and works in bronze and wood, he unfolded long-held questions of creation and extinction, the real and the illusory, within smooth, luminous square surfaces.",
+ "book": {
+  "title": "《eco echo》 전시 책자",
+  "title_en": "<i>eco echo</i>, exhibition booklet",
+  "dir": "/images/books/2022-eco-echo/",
+  "n": 30,
+  "w": 900,
+  "h": 1152,
+  "blank": [
+   7,
+   9,
+   24,
+   26,
+   28
+  ],
+  "hard": [
+   0,
+   29
+  ],
+  "off": -1,
+  "total": 28
+ }
 }
