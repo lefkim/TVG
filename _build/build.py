@@ -531,7 +531,7 @@ def page_artist(a, lang='ko'):
     body = f'''<section class="block wide" style="padding-top:34px"><div class="art-head{'' if pic else ' nopic'}">
   {pic}
   <div><h1 class="exh" style="margin-bottom:6px">{name}</h1>
-    <div class="a-en2">{sub}</div>
+    <div class="a-en2">{sub}{(' · b. ' + str(a['born'])) if a.get('born') else ''}</div>
     {lead}</div>
 </div></section>'''
     # 전시 전경: 이 작가가 참여한 전시의 설치 사진 (최근 전시부터, 최대 6장)
@@ -549,7 +549,7 @@ def page_artist(a, lang='ko'):
                       for i, (s, e) in enumerate(views))
         body += f'<section class="block tight wide"><span class="eyebrow">{u["views"]}</span><div class="installs">{ivs}</div></section>'
     if a.get('works'):
-        body += ('<section class="block wide" style="padding-top:0"><span class="eyebrow">Works</span><div class="works">'
+        body += ('<section class="block wide" style="padding-top:0"><span class="eyebrow">Works</span><div class="works"' + (' data-viewer' if len(a['works']) >= 3 else '') + '>'
                  + ''.join(work_item(w, lang) for w in a['works']) + '</div></section>')
     for _e in [x for x in EXH if a['slug'] in (x.get('artists') or []) and x.get('book')]:
         body += book_section(_e, lang)

@@ -3,7 +3,7 @@
  "order": 1,
  "name_ko": "김청정",
  "name_en": "KIM CHUNGJUNG",
- "born": null,
+ "born": "1941",
  "card": {
   "src": "/images/artists/kim-chungjung/portrait-th.jpg",
   "pos": "center 28%"
@@ -14,10 +14,95 @@
  },
  "lead_ko": [
   "김청정은 1960년대 말과 70년대 초 한국아방가르드협회(AG)의 일원으로 활동을 시작한 이래, 추상 조각에서부터 미디어 혼용 설치, 디지털 회화에 이르기까지 시대를 앞서는 실험 정신을 선보이며 독자적인 세계를 형성해온 작가입니다.",
+  "1968년 부산의 ‘이후작가전’으로 첫발을 뗀 그는 1977년 시멘트로 빚은 〈숨 쉬는 돌〉, 1980년대의 나무 조각, 브론즈와 대리석의 절제된 조각을 거쳐 2009년에는 돌과 철 사이로 LED 빛이 새어 나오는 작업을 선보였습니다. 1981년 제16회 상파울로 비엔날레에 참여했고, 1999년 김세중조각상을 받았습니다.",
   "그의 작업은 평면과 입체, 빛과 색, 생명성과 추상성을 넘나들며, 시각적 장엄함보다 내면의 진동을 중심에 둡니다. 디지털이라는 새로운 매체를 통해 시공간과 존재에 대한 근원적 질문을 제기하며, 기술의 수단을 예술적 탐구로 전환시키는 작가 정신이 돋보입니다."
  ],
  "cv_pdf": "/files/artists/kim-chungjung-cv.pdf",
  "works": [
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-breathing.jpg",
+   "title": "숨 쉬는 돌",
+   "title_en": "Breathing Stone",
+   "year": "1977",
+   "medium": "시멘트에 채색",
+   "medium_en": "Paint on cement",
+   "size": "23 × 18 × 17 cm"
+  },
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-story.jpg",
+   "title": "돌 이야기",
+   "title_en": "Stone Story",
+   "year": "1980",
+   "medium": "브론즈",
+   "medium_en": "Bronze",
+   "size": "73 × 30 × 18 cm"
+  },
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-who.jpg",
+   "title": "나는 누구인가",
+   "title_en": "Who Am I",
+   "year": "1984",
+   "medium": "테라코타",
+   "medium_en": "Terracotta",
+   "size": "28 × 23 × 12 cm"
+  },
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-talk.jpg",
+   "title": "말걸다 연작",
+   "title_en": "Speaking To series",
+   "year": "1990",
+   "medium": "복합재료",
+   "medium_en": "Mixed media",
+   "size": "각 17 × 32 × 17 cm",
+   "size_en": "17 × 32 × 17 cm each"
+  },
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-winA.jpg",
+   "title": "창밖 풍경 A",
+   "title_en": "Landscape Outside the Window A",
+   "year": "1993",
+   "medium": "복합재료",
+   "medium_en": "Mixed media",
+   "size": "50 × 12 × 62 cm"
+  },
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-winB.jpg",
+   "title": "창밖 풍경 B",
+   "title_en": "Landscape Outside the Window B",
+   "year": "1993",
+   "medium": "복합재료",
+   "medium_en": "Mixed media",
+   "size": "50 × 8 × 61 cm"
+  },
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-cycleA.jpg",
+   "title": "순환 A",
+   "title_en": "Circulation A",
+   "year": "1995",
+   "medium": "브론즈",
+   "medium_en": "Bronze",
+   "size": "67 × 20 × 14 cm"
+  },
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-dice.jpg",
+   "title": "주사위 놀이",
+   "title_en": "Dice Game",
+   "year": "2000",
+   "medium": "대리석, 황동",
+   "medium_en": "Marble, brass",
+   "size": "각 50 × 50 × 50 cm",
+   "size_en": "50 × 50 × 50 cm each"
+  },
+  {
+   "image": "/images/exhibitions/2024-05-nopnaji/work-gold.jpg",
+   "title": "이것은 황금이 아닙니다",
+   "title_en": "This Is Not Gold",
+   "year": "1977 ‘만들어진 돌’, 2010 재해석",
+   "medium": "복합기법",
+   "medium_en": "Mixed technique",
+   "size": "H 19 cm",
+   "year_en": "1977 “Made Stone”, reinterpreted 2010"
+  },
   {
    "image": "/images/exhibitions/2022-eco-echo/work-message2.jpg",
    "title": "message 2",
@@ -37,7 +122,7 @@
  ],
  "collections": [
   "국립현대미술관",
-  "부산시립미술관"
+  "부산시립미술관 — 〈표본된 구체〉, 〈비움과 채움 5〉"
  ],
  "public_works": [
   "서울 올림픽공원",
@@ -63,13 +148,13 @@
   {
    "date": "2022.10.06",
    "outlet": "부산일보",
-   "title": "[BMA 컬렉션, 미술관 보고(寶庫) 들여다보기] 187. 순수한 원으로 전환된 선택된 사물, 김청정 '표본된 구체'",
+   "title": "BMA 컬렉션 187. 순수한 원으로 전환된 선택된 사물, 김청정 '표본된 구체'",
    "url": "https://www.busan.com/view/busan/view.php?code=20221005000036"
   },
   {
    "date": "2020.06.03",
    "outlet": "부산일보",
-   "title": "[BMA 컬렉션, 미술관 보고(寶庫) 들여다보기] 66. 환원과 회기의 미학, 김청정의 ‘비움과 채움 5’",
+   "title": "BMA 컬렉션 66. 환원과 회기의 미학, 김청정의 ‘비움과 채움 5’",
    "url": "https://www.busan.com/view/busan/view.php?code=2020060318554900921"
   },
   {
@@ -216,11 +301,12 @@
  ],
  "lead_en": [
   "Kim Chungjung began working in the late 1960s and early 1970s as a member of the Korean Avant-Garde Association (AG). Since then—from abstract sculpture to mixed-media installation and digital painting—he has built a world of his own with a spirit of experiment ahead of its time.",
+  "Beginning with the <i>Ihu</i> Artists Exhibition in Busan in 1968, he moved from <i>Breathing Stone</i> (1977), shaped in cement, through wood carvings in the 1980s and restrained sculptures in bronze and marble, to works shown in 2009 in which LED light seeps out between stone and steel. He took part in the 16th São Paulo Biennial in 1981 and received the Kim Se-choong Sculpture Award in 1999.",
   "His work moves between flat and three-dimensional, light and color, the organic and the abstract, putting inner vibration ahead of visual grandeur. Through the new medium of the digital, he raises fundamental questions about time, space and being, turning the means of technology into artistic inquiry."
  ],
  "collections_en": [
   "National Museum of Modern and Contemporary Art, Korea",
-  "Busan Museum of Art"
+  "Busan Museum of Art — <i>Specimen Sphere</i>, <i>Emptying and Filling 5</i>"
  ],
  "public_works_en": [
   "Olympic Park, Seoul",
