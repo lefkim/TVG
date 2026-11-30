@@ -50,7 +50,7 @@
  "press": [
   {
    "date": "2023.01.28",
-   "outlet": "중앙일보",
+   "outlet": "중앙선데이",
    "title": "철공소서 조각한 김청정, 첨단 기법으로 미니멀 아트 구현",
    "url": "https://www.joongang.co.kr/article/25136457"
   },
@@ -226,7 +226,8 @@
   "중앙일보": "JoongAng Ilbo",
   "조세일보": "Joseilbo",
   "부산일보": "Busan Ilbo",
-  "연합뉴스": "Yonhap News"
+  "연합뉴스": "Yonhap News",
+  "중앙선데이": "JoongAng Sunday"
  },
  "cv_en": [
   [
