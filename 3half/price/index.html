@@ -93,7 +93,7 @@ const G=[
   [22,"You have a knife smell","석고, 퍼티, 아크릴릭 물감, 아크릴릭 필러, 레진, 시멘트, 점토","30×18.5×11cm",2025,2000000],
   [23,"With me","석고, 퍼티, 아크릴릭 물감, 아크릴릭 필러, 레진, 초","12×11.5×1.8cm",2021,1000000],
   [24,"I am so sad","석고, 퍼티, 아크릴릭 물감, 아크릴릭 필러, 레진, 시멘트, 점토","36.5×39×10.5cm",2025,2500000],
-  [25,"Daily Bread Episode","석고, 퍼티, 아크릴릭 물감, 아크릴릭 필러, 레진, 시멘트, 점토","","",1000000]]]
+  [25,"What's your beef?","석고, 퍼티, 아크릴릭 물감, 아크릴릭 필러, 레진, 시멘트, 점토",null,2025,1500000]]]
 ];
 const SOLD=new Set([]);
 const IMG=new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25]);
@@ -101,7 +101,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const won=v=>typeof v==="number"?(v/10000).toLocaleString("ko-KR")+"만 원":v;
 const row=([n,t,m,s,y,p,k])=>{
  const key=k||n;
- const d=[m,s||"개별 크기",y].filter(Boolean).map(esc).join(", ");
+ const d=[m,s===null?null:(s||"개별 크기"),y].filter(Boolean).map(esc).join(", ");
  const sold=SOLD.has(n);
  const nfs=p==="NFS",ask=p==="ASK";
  const price=sold?'<span class="dot"></span>판매':(nfs?"비매":(ask?"개별 문의":(p==null?"가격 문의":(Array.isArray(p)?p.map(esc).join("<br>"):esc(won(p))))));
