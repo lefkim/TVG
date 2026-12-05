@@ -1,6 +1,0 @@
-{
-  "redirects": [
-    { "source": "/3half/price", "destination": "https://claude.ai/artifact/RMv3GJjHFLbBfmXxpVAm7M", "permanent": false },
-    { "source": "/3half/price/", "destination": "https://claude.ai/artifact/RMv3GJjHFLbBfmXxpVAm7M", "permanent": false }
-  ]
-}
