@@ -106,7 +106,7 @@ const row=([n,t,m,s,y,p,k])=>{
  const nfs=p==="NFS",ask=p==="ASK";
  const price=sold?'<span class="dot"></span>판매':(nfs?"비매":(ask?"개별 문의":(p==null?"가격 문의":(Array.isArray(p)?p.map(esc).join("<br>"):esc(won(p))))));
  const cls=sold?"p sold":(p==null||nfs||ask?"p q":"p");
- const th=(k||IMG.has(n))?`<div class="th"><img src="thumbs/${key}.jpg" alt="" loading="lazy"></div>`:'<div class="th"></div>';
+ const th=(k||IMG.has(n))?`<div class="th"><img src="/3half/price/thumbs/${key}.jpg" alt="" loading="lazy"></div>`:'<div class="th"></div>';
  return `<div class="row"><div class="n">${n}</div>${th}<div><div class="t">〈${esc(t)}〉</div><div class="d">${d}</div></div><div class="${cls}">${price}</div></div>`;
 };
 document.getElementById("list").innerHTML=G.map(([a,ws])=>`<section class="grp"><h2>${esc(a)}</h2>${ws.map(row).join("")}</section>`).join("");
