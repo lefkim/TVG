@@ -1,0 +1,2076 @@
+{
+ "/images/artists/ahn-jongyeon/portrait-th.jpg": {
+  "h": 640,
+  "v": [
+   400
+  ],
+  "w": 480
+ },
+ "/images/artists/hong-seongdeok/portrait-th.jpg": {
+  "h": 640,
+  "v": [
+   400
+  ],
+  "w": 480
+ },
+ "/images/artists/hwang-chorong/card-work.jpg": {
+  "h": 1067,
+  "v": [
+   400,
+   800
+  ],
+  "w": 800
+ },
+ "/images/artists/hwang-chorong/portrait-work.jpg": {
+  "h": 900,
+  "v": [
+   400,
+   800,
+   1200
+  ],
+  "w": 1200
+ },
+ "/images/artists/jeong-kwangbok/portrait-th.jpg": {
+  "h": 765,
+  "v": [
+   400
+  ],
+  "w": 556
+ },
+ "/images/artists/jeong-kwangbok/portrait.jpg": {
+  "h": 765,
+  "v": [
+   400
+  ],
+  "w": 556
+ },
+ "/images/artists/kim-chungjung/portrait-th.jpg": {
+  "h": 600,
+  "v": [
+   400
+  ],
+  "w": 450
+ },
+ "/images/artists/kim-chungjung/portrait.jpg": {
+  "h": 407,
+  "v": [
+   400
+  ],
+  "w": 560
+ },
+ "/images/artists/kim-intae/card-work.jpg": {
+  "h": 1500,
+  "v": [
+   400,
+   800,
+   1125
+  ],
+  "w": 1125
+ },
+ "/images/artists/kim-intae/card.jpg": {
+  "h": 760,
+  "v": [
+   400
+  ],
+  "w": 570
+ },
+ "/images/artists/kim-intae/portrait-work.jpg": {
+  "h": 1201,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1601
+ },
+ "/images/artists/kim-intae/portrait.jpg": {
+  "h": 428,
+  "v": [
+   400
+  ],
+  "w": 570
+ },
+ "/images/artists/noh-sangdong/portrait-th.jpg": {
+  "h": 640,
+  "v": [
+   400
+  ],
+  "w": 480
+ },
+ "/images/artists/seol-mingi/portrait-th.jpg": {
+  "h": 640,
+  "v": [
+   400
+  ],
+  "w": 480
+ },
+ "/images/artists/seol-mingi/portrait.jpg": {
+  "h": 936,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1440
+ },
+ "/images/exhibitions/2021-12-chil/poster.jpg": {
+  "h": 2576,
+  "v": [
+   400,
+   800,
+   1400,
+   1822
+  ],
+  "w": 1822
+ },
+ "/images/exhibitions/2021-12-chil/view-01.jpg": {
+  "h": 1733,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2600
+ },
+ "/images/exhibitions/2021-12-chil/view-02.jpg": {
+  "h": 1733,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2600
+ },
+ "/images/exhibitions/2021-12-chil/view-03.jpg": {
+  "h": 1734,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2600
+ },
+ "/images/exhibitions/2021-12-chil/view-04.jpg": {
+  "h": 1733,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2600
+ },
+ "/images/exhibitions/2021-12-chil/view-05.jpg": {
+  "h": 1733,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2600
+ },
+ "/images/exhibitions/2021-12-chil/view-06.jpg": {
+  "h": 1733,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2600
+ },
+ "/images/exhibitions/2021-12-chil/view-07.jpg": {
+  "h": 1733,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2600
+ },
+ "/images/exhibitions/2021-12-chil/view-08.jpg": {
+  "h": 1733,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2600
+ },
+ "/images/exhibitions/2021-12-chil/view-09.jpg": {
+  "h": 2600,
+  "v": [
+   400,
+   800,
+   1400,
+   1733
+  ],
+  "w": 1733
+ },
+ "/images/exhibitions/2021-12-chil/view-10.jpg": {
+  "h": 2600,
+  "v": [
+   400,
+   800,
+   1400,
+   1733
+  ],
+  "w": 1733
+ },
+ "/images/exhibitions/2021-12-chil/view-11.jpg": {
+  "h": 1733,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2600
+ },
+ "/images/exhibitions/2021-12-chil/work-01.jpg": {
+  "h": 1733,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2600
+ },
+ "/images/exhibitions/2021-12-chil/work-02.jpg": {
+  "h": 2600,
+  "v": [
+   400,
+   800,
+   1400,
+   1733
+  ],
+  "w": 1733
+ },
+ "/images/exhibitions/2021-12-chil/work-03.jpg": {
+  "h": 2400,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1592
+ },
+ "/images/exhibitions/2021-12-chil/work-04.jpg": {
+  "h": 1595,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2022-eco-echo/dp-01.jpg": {
+  "h": 778,
+  "v": [
+   400,
+   778
+  ],
+  "w": 778
+ },
+ "/images/exhibitions/2022-eco-echo/dp-02.jpg": {
+  "h": 960,
+  "v": [
+   400,
+   800
+  ],
+  "w": 960
+ },
+ "/images/exhibitions/2022-eco-echo/dp-03.jpg": {
+  "h": 534,
+  "v": [
+   400
+  ],
+  "w": 516
+ },
+ "/images/exhibitions/2022-eco-echo/dp-04.jpg": {
+  "h": 276,
+  "v": [
+   276
+  ],
+  "w": 276
+ },
+ "/images/exhibitions/2022-eco-echo/dp-05.jpg": {
+  "h": 777,
+  "v": [
+   400,
+   791
+  ],
+  "w": 791
+ },
+ "/images/exhibitions/2022-eco-echo/dp-06.jpg": {
+  "h": 960,
+  "v": [
+   400,
+   800
+  ],
+  "w": 960
+ },
+ "/images/exhibitions/2022-eco-echo/dp-08.jpg": {
+  "h": 1166,
+  "v": [
+   400,
+   800,
+   1170
+  ],
+  "w": 1170
+ },
+ "/images/exhibitions/2022-eco-echo/dp-09.jpg": {
+  "h": 1172,
+  "v": [
+   400,
+   800,
+   1170
+  ],
+  "w": 1170
+ },
+ "/images/exhibitions/2022-eco-echo/dp-10.jpg": {
+  "h": 1168,
+  "v": [
+   400,
+   800,
+   1170
+  ],
+  "w": 1170
+ },
+ "/images/exhibitions/2022-eco-echo/poster.jpg": {
+  "h": 1440,
+  "v": [
+   400,
+   800
+  ],
+  "w": 1019
+ },
+ "/images/exhibitions/2022-eco-echo/view-01.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2022-eco-echo/view-02.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2022-eco-echo/view-03.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2022-eco-echo/view-04.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2022-eco-echo/view-05.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2022-eco-echo/view-06.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2022-eco-echo/view-07.jpg": {
+  "h": 1597,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2022-eco-echo/work-chaejip.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2022-eco-echo/work-message2.jpg": {
+  "h": 378,
+  "v": [
+   394
+  ],
+  "w": 394
+ },
+ "/images/exhibitions/2022-eco-echo/work-message3.jpg": {
+  "h": 418,
+  "v": [
+   400
+  ],
+  "w": 418
+ },
+ "/images/exhibitions/2023-04-beolpan/0320_view02.jpg": {
+  "h": 1267,
+  "v": [
+   400,
+   800,
+   1400,
+   1901
+  ],
+  "w": 1901
+ },
+ "/images/exhibitions/2023-04-beolpan/0320_view03.jpg": {
+  "h": 1267,
+  "v": [
+   400,
+   800,
+   1400,
+   1901
+  ],
+  "w": 1901
+ },
+ "/images/exhibitions/2023-04-beolpan/0320_view04.jpg": {
+  "h": 1256,
+  "v": [
+   400,
+   800,
+   1400,
+   1882
+  ],
+  "w": 1882
+ },
+ "/images/exhibitions/2023-04-beolpan/0320_view05.jpg": {
+  "h": 1267,
+  "v": [
+   400,
+   800,
+   1400,
+   1901
+  ],
+  "w": 1901
+ },
+ "/images/exhibitions/2023-04-beolpan/0320_view09.jpg": {
+  "h": 1267,
+  "v": [
+   400,
+   800,
+   1400,
+   1901
+  ],
+  "w": 1901
+ },
+ "/images/exhibitions/2023-04-beolpan/0320_view12.jpg": {
+  "h": 1267,
+  "v": [
+   400,
+   800,
+   1400,
+   1901
+  ],
+  "w": 1901
+ },
+ "/images/exhibitions/2023-04-beolpan/0320_view13.jpg": {
+  "h": 2400,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1600
+ },
+ "/images/exhibitions/2023-04-beolpan/work-sagwan.jpg": {
+  "h": 668,
+  "v": [
+   400,
+   800
+  ],
+  "w": 1336
+ },
+ "/images/exhibitions/2023-04-beolpan/work-san.jpg": {
+  "h": 1596,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/poster.jpg": {
+  "h": 1512,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1512
+ },
+ "/images/exhibitions/2023-04-chilhwa/view-01.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/view-02.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/view-03.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/view-04.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/view-05.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/view-06.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/view-07.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/view-08.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/view-09.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-01.jpg": {
+  "h": 1770,
+  "v": [
+   400,
+   800,
+   1400,
+   2130
+  ],
+  "w": 2130
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-02.jpg": {
+  "h": 1746,
+  "v": [
+   400,
+   800,
+   1400,
+   2124
+  ],
+  "w": 2124
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-03.jpg": {
+  "h": 1736,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-04.jpg": {
+  "h": 1704,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-05.jpg": {
+  "h": 2184,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1440
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-06.jpg": {
+  "h": 2400,
+  "v": [
+   400,
+   800,
+   1400,
+   2030
+  ],
+  "w": 2030
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-07.jpg": {
+  "h": 1686,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-08.jpg": {
+  "h": 2025,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1695
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-09.jpg": {
+  "h": 2010,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1686
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-10.jpg": {
+  "h": 910,
+  "v": [
+   400,
+   800
+  ],
+  "w": 1228
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-11.jpg": {
+  "h": 946,
+  "v": [
+   400,
+   800
+  ],
+  "w": 1284
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-12.jpg": {
+  "h": 1920,
+  "v": [
+   400,
+   800,
+   1400,
+   1866
+  ],
+  "w": 1866
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-13.jpg": {
+  "h": 1717,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2576
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-14.jpg": {
+  "h": 1717,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2576
+ },
+ "/images/exhibitions/2023-04-chilhwa/work-15.jpg": {
+  "h": 2076,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2268
+ },
+ "/images/exhibitions/2023-09-20230902/view-01.jpg": {
+  "h": 1597,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-09-20230902/view-02.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-09-20230902/view-03.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-09-20230902/view-04.jpg": {
+  "h": 2400,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1600
+ },
+ "/images/exhibitions/2023-09-20230902/view-05.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-09-20230902/view-06.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-09-20230902/view-07.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-09-20230902/work-202302121040.jpg": {
+  "h": 2235,
+  "v": [
+   400,
+   800,
+   1400,
+   1982
+  ],
+  "w": 1982
+ },
+ "/images/exhibitions/2023-09-20230902/work-jogak.jpg": {
+  "h": 1098,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-09-20230902/work-neglect.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-10-project-hongsan/view-01.jpg": {
+  "h": 1349,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-10-project-hongsan/view-02.jpg": {
+  "h": 1349,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-10-project-hongsan/view-03.jpg": {
+  "h": 1349,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-10-project-hongsan/view-04.jpg": {
+  "h": 1349,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-10-project-hongsan/view-05.jpg": {
+  "h": 1349,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-10-project-hongsan/view-06.jpg": {
+  "h": 1349,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-10-project-hongsan/view-07.jpg": {
+  "h": 1349,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-10-project-hongsan/view-08.jpg": {
+  "h": 1349,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-10-project-hongsan/view-09.jpg": {
+  "h": 1349,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-10-project-hongsan/view-hero.jpg": {
+  "h": 1448,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2576
+ },
+ "/images/exhibitions/2023-10-project-hongsan/work-art-in-dragon.jpg": {
+  "h": 2400,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1601
+ },
+ "/images/exhibitions/2023-10-project-hongsan/work-creature-us.jpg": {
+  "h": 2400,
+  "v": [
+   400,
+   800,
+   1400,
+   1727
+  ],
+  "w": 1727
+ },
+ "/images/exhibitions/2023-10-project-hongsan/work-dog-bird.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2023-10-project-hongsan/work-drawing.jpg": {
+  "h": 1382,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1440
+ },
+ "/images/exhibitions/2023-10-project-hongsan/work-love-of-family.jpg": {
+  "h": 2048,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1406
+ },
+ "/images/exhibitions/2024-02-when-that-light/view-01.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-02-when-that-light/view-02.jpg": {
+  "h": 1599,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-02-when-that-light/view-03.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-02-when-that-light/view-04.jpg": {
+  "h": 1599,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-02-when-that-light/view-05.jpg": {
+  "h": 1599,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-02-when-that-light/view-06.jpg": {
+  "h": 1599,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-02-when-that-light/view-07.jpg": {
+  "h": 2400,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1600
+ },
+ "/images/exhibitions/2024-02-when-that-light/view-08.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-02-when-that-light/view-09.jpg": {
+  "h": 2400,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1600
+ },
+ "/images/exhibitions/2024-02-when-that-light/work-bible.jpg": {
+  "h": 1900,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-02-when-that-light/work-metahuman.jpg": {
+  "h": 1901,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-03-front-painting/view_02.jpg": {
+  "h": 1200,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1800
+ },
+ "/images/exhibitions/2024-03-front-painting/view_03.jpg": {
+  "h": 1200,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1800
+ },
+ "/images/exhibitions/2024-03-front-painting/view_04.jpg": {
+  "h": 1200,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1800
+ },
+ "/images/exhibitions/2024-03-front-painting/view_08.jpg": {
+  "h": 1200,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1800
+ },
+ "/images/exhibitions/2024-03-front-painting/view_09.jpg": {
+  "h": 1200,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1800
+ },
+ "/images/exhibitions/2024-03-front-painting/view_13.jpg": {
+  "h": 1200,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1800
+ },
+ "/images/exhibitions/2024-03-front-painting/view_17.jpg": {
+  "h": 1800,
+  "v": [
+   400,
+   800
+  ],
+  "w": 1201
+ },
+ "/images/exhibitions/2024-03-front-painting/work-0to1.jpg": {
+  "h": 1800,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1483
+ },
+ "/images/exhibitions/2024-03-front-painting/work-cube-of-heart.jpg": {
+  "h": 1165,
+  "v": [
+   400,
+   800,
+   1170
+  ],
+  "w": 1170
+ },
+ "/images/exhibitions/2024-04-noh-bongsan/poster.jpg": {
+  "h": 2576,
+  "v": [
+   400,
+   800,
+   1400,
+   1750
+  ],
+  "w": 1750
+ },
+ "/images/exhibitions/2024-04-noh-bongsan/view-01.jpg": {
+  "h": 1080,
+  "v": [
+   400,
+   800,
+   1300
+  ],
+  "w": 1300
+ },
+ "/images/exhibitions/2024-04-noh-bongsan/view-02.jpg": {
+  "h": 1080,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1440
+ },
+ "/images/exhibitions/2024-04-noh-bongsan/view-03.jpg": {
+  "h": 1512,
+  "v": [
+   400,
+   800,
+   1400,
+   2016
+  ],
+  "w": 2016
+ },
+ "/images/exhibitions/2024-05-nopnaji/view-01.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-05-nopnaji/view-02.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-05-nopnaji/view-03.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-05-nopnaji/view-04.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-05-nopnaji/view-05.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-05-nopnaji/view-06.jpg": {
+  "h": 1597,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-05-nopnaji/view-07.jpg": {
+  "h": 1598,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-05-nopnaji/work-breathing.jpg": {
+  "h": 836,
+  "v": [
+   400,
+   800
+  ],
+  "w": 836
+ },
+ "/images/exhibitions/2024-05-nopnaji/work-cycleA.jpg": {
+  "h": 775,
+  "v": [
+   400,
+   800,
+   1170
+  ],
+  "w": 1170
+ },
+ "/images/exhibitions/2024-05-nopnaji/work-dice.jpg": {
+  "h": 775,
+  "v": [
+   400,
+   800,
+   1170
+  ],
+  "w": 1170
+ },
+ "/images/exhibitions/2024-05-nopnaji/work-gold.jpg": {
+  "h": 1165,
+  "v": [
+   400,
+   800,
+   1170
+  ],
+  "w": 1170
+ },
+ "/images/exhibitions/2024-05-nopnaji/work-story.jpg": {
+  "h": 1165,
+  "v": [
+   400,
+   800,
+   1170
+  ],
+  "w": 1170
+ },
+ "/images/exhibitions/2024-05-nopnaji/work-talk.jpg": {
+  "h": 775,
+  "v": [
+   400,
+   800,
+   1170
+  ],
+  "w": 1170
+ },
+ "/images/exhibitions/2024-05-nopnaji/work-who.jpg": {
+  "h": 775,
+  "v": [
+   400,
+   800,
+   1170
+  ],
+  "w": 1170
+ },
+ "/images/exhibitions/2024-05-nopnaji/work-winA.jpg": {
+  "h": 1165,
+  "v": [
+   400,
+   800,
+   1170
+  ],
+  "w": 1170
+ },
+ "/images/exhibitions/2024-05-nopnaji/work-winB.jpg": {
+  "h": 1165,
+  "v": [
+   400,
+   800,
+   1170
+  ],
+  "w": 1170
+ },
+ "/images/exhibitions/2024-10-digital-circuit/poster.jpg": {
+  "h": 1697,
+  "v": [
+   400,
+   800
+  ],
+  "w": 1200
+ },
+ "/images/exhibitions/2024-10-digital-circuit/view-01.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-10-digital-circuit/view-02.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-10-digital-circuit/view-03.jpg": {
+  "h": 1464,
+  "v": [
+   400,
+   800,
+   1400,
+   2197
+  ],
+  "w": 2197
+ },
+ "/images/exhibitions/2024-10-digital-circuit/view-04.jpg": {
+  "h": 1447,
+  "v": [
+   400,
+   800,
+   1400,
+   2170
+  ],
+  "w": 2170
+ },
+ "/images/exhibitions/2024-10-digital-circuit/view-05.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-10-digital-circuit/view-06.jpg": {
+  "h": 1456,
+  "v": [
+   400,
+   800,
+   1400,
+   2185
+  ],
+  "w": 2185
+ },
+ "/images/exhibitions/2024-10-digital-circuit/view-hero.jpg": {
+  "h": 1255,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2232
+ },
+ "/images/exhibitions/2024-10-digital-circuit/work-02.jpg": {
+  "h": 1488,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2232
+ },
+ "/images/exhibitions/2024-10-digital-circuit/work-03.jpg": {
+  "h": 1488,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2232
+ },
+ "/images/exhibitions/2024-10-digital-circuit/work-04.jpg": {
+  "h": 1601,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-10-digital-circuit/work-05.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-10-digital-circuit/work-06.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-10-digital-circuit/work-07.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-10-digital-circuit/work-08.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-10-digital-circuit/work-09.jpg": {
+  "h": 1601,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-10-digital-circuit/work-10.jpg": {
+  "h": 1488,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2232
+ },
+ "/images/exhibitions/2024-10-digital-circuit/work-11.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-10-digital-circuit/work-cheon-buncheong.jpg": {
+  "h": 2400,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-10-digital-circuit/work-cheon-celadon.jpg": {
+  "h": 2400,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-10-digital-circuit/work-cheon-moonjar.jpg": {
+  "h": 2400,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-12-hwang-chorong/poster.jpg": {
+  "h": 1093,
+  "v": [
+   400,
+   773
+  ],
+  "w": 773
+ },
+ "/images/exhibitions/2024-12-hwang-chorong/view-01.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-12-hwang-chorong/view-02.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-12-hwang-chorong/view-03.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-12-hwang-chorong/view-06.jpg": {
+  "h": 2016,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1512
+ },
+ "/images/exhibitions/2024-12-hwang-chorong/view-07.jpg": {
+  "h": 2016,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1512
+ },
+ "/images/exhibitions/2024-12-hwang-chorong/work-01.jpg": {
+  "h": 2400,
+  "v": [
+   400,
+   800,
+   1400,
+   1913
+  ],
+  "w": 1913
+ },
+ "/images/exhibitions/2024-12-hwang-chorong/work-02.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-12-hwang-chorong/work-07.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-12-hwang-chorong/work-10.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2024-12-hwang-chorong/work-11.jpg": {
+  "h": 1600,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2400
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/view-01.jpg": {
+  "h": 1717,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2576
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/view-02.jpg": {
+  "h": 1717,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2576
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/view-03.jpg": {
+  "h": 1717,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2576
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/view-04.jpg": {
+  "h": 2021,
+  "v": [
+   400,
+   800,
+   1400,
+   2021
+  ],
+  "w": 2021
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/view-05.jpg": {
+  "h": 1788,
+  "v": [
+   400,
+   800,
+   1400,
+   2047
+  ],
+  "w": 2047
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/view-06.jpg": {
+  "h": 1717,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2576
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/view-07.jpg": {
+  "h": 1717,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2576
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/work-fish.jpg": {
+  "h": 1717,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2576
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/work-jeon-soul.jpg": {
+  "h": 1100,
+  "v": [
+   400,
+   800
+  ],
+  "w": 800
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/work-kimintae-untitled.jpg": {
+  "h": 1717,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2576
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/work-kimjinseok-dot.jpg": {
+  "h": 1558,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1557
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/work-kwon-drip-a.jpg": {
+  "h": 1176,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1584
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/work-kwon-drip-b.jpg": {
+  "h": 1176,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1586
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/work-kwon-rainbow.jpg": {
+  "h": 1115,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1442
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/work-kwon-veiled.jpg": {
+  "h": 1070,
+  "v": [
+   400,
+   800,
+   1399
+  ],
+  "w": 1399
+ },
+ "/images/exhibitions/2025-06-project-hongsan-2/work-lee-cave.jpg": {
+  "h": 820,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1578
+ },
+ "/images/exhibitions/2025-12-hwang-changbae/poster.jpg": {
+  "h": 1458,
+  "v": [
+   400,
+   800
+  ],
+  "w": 1031
+ },
+ "/images/exhibitions/2025-12-hwang-changbae/view-01.jpg": {
+  "h": 1932,
+  "v": [
+   400,
+   800,
+   1400,
+   2200
+  ],
+  "w": 2576
+ },
+ "/images/exhibitions/2025-12-hwang-changbae/view-04.jpg": {
+  "h": 1120,
+  "v": [
+   400,
+   800,
+   1400,
+   2072
+  ],
+  "w": 2072
+ },
+ "/images/exhibitions/2025-12-hwang-changbae/work-1.jpg": {
+  "h": 539,
+  "v": [
+   400
+  ],
+  "w": 654
+ },
+ "/images/exhibitions/2025-12-hwang-changbae/work-3.jpg": {
+  "h": 1406,
+  "v": [
+   400,
+   800,
+   1400,
+   2080
+  ],
+  "w": 2080
+ },
+ "/images/exhibitions/2025-12-hwang-changbae/work-4.jpg": {
+  "h": 1469,
+  "v": [
+   400,
+   800,
+   1400,
+   2173
+  ],
+  "w": 2173
+ },
+ "/images/exhibitions/2025-12-hwang-changbae/work-5.jpg": {
+  "h": 1665,
+  "v": [
+   400,
+   800,
+   1250
+  ],
+  "w": 1250
+ },
+ "/images/exhibitions/2025-12-hwang-changbae/work-6.jpg": {
+  "h": 1435,
+  "v": [
+   400,
+   800,
+   1400,
+   2033
+  ],
+  "w": 2033
+ },
+ "/images/exhibitions/2025-12-hwang-changbae/work-7.jpg": {
+  "h": 2135,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1614
+ },
+ "/images/exhibitions/2026-09-wave/poster.jpg": {
+  "h": 1800,
+  "v": [
+   400,
+   800
+  ],
+  "w": 1273
+ },
+ "/images/exhibitions/2026-09-wave/view01.jpg": {
+  "h": 2200,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1762
+ },
+ "/images/exhibitions/2026-09-wave/view02.jpg": {
+  "h": 2200,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1762
+ },
+ "/images/exhibitions/2026-09-wave/view03.jpg": {
+  "h": 959,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1440
+ },
+ "/images/exhibitions/2026-09-wave/view04.jpg": {
+  "h": 1327,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1440
+ },
+ "/images/exhibitions/2026-09-wave/view05.jpg": {
+  "h": 1440,
+  "v": [
+   400,
+   800
+  ],
+  "w": 1153
+ },
+ "/images/exhibitions/2026-09-wave/view06.jpg": {
+  "h": 1440,
+  "v": [
+   400,
+   800
+  ],
+  "w": 1154
+ },
+ "/images/exhibitions/2026-12-3half/poster.jpg": {
+  "h": 1448,
+  "v": [
+   400,
+   800
+  ],
+  "w": 1086
+ },
+ "/images/exhibitions/2026-12-flowers-and-cats/poster.png": {
+  "h": 2382,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1684
+ },
+ "/images/exhibitions/2026-12-flowers-and-cats/view-01.jpg": {
+  "h": 1440,
+  "v": [
+   400,
+   800,
+   1400,
+   2160
+  ],
+  "w": 2160
+ },
+ "/images/exhibitions/2026-12-flowers-and-cats/view-02.jpg": {
+  "h": 1440,
+  "v": [
+   400,
+   800,
+   1400,
+   2160
+  ],
+  "w": 2160
+ },
+ "/images/exhibitions/2026-12-flowers-and-cats/view-03.jpg": {
+  "h": 1440,
+  "v": [
+   400,
+   800,
+   1400,
+   2160
+  ],
+  "w": 2160
+ },
+ "/images/exhibitions/2026-12-flowers-and-cats/view-04.jpg": {
+  "h": 1440,
+  "v": [
+   400,
+   800,
+   1400,
+   2160
+  ],
+  "w": 2160
+ },
+ "/images/space/plan.jpg": {
+  "h": 1797,
+  "v": [
+   400,
+   800,
+   1400
+  ],
+  "w": 1800
+ }
+}
